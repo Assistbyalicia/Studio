@@ -24,7 +24,7 @@ async function dossier(token,nom,parent){
   if(id){try{localStorage.setItem(ck,id);}catch(e){}}
   return id;
 }
-async function envoyer(token,blob,nom){var creer=localStorage.getItem('studio-gdrive-creer')==='1'; var fid=localStorage.getItem('studio-gdrive-folder-id'); var cible=(!creer&&fid)?fid:await dossier(token,dossierNom(),'root'); var meta={name:nom,mimeType:'image/png'};if(cible)meta.parents=[cible];var body=new FormData();body.append('metadata',new Blob([JSON.stringify(meta)],{type:'application/json'}));body.append('file',blob,nom);var r=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',{method:'POST',headers:{Authorization:'Bearer '+token},body:body});return r.ok;}
+async function envoyer(token,blob,nom){var creer=localStorage.getItem('studio-gdrive-creer')==='1'; var fid=localStorage.getItem('studio-gdrive-folder-id'); var cible; if(creer){ cible = fid ? await dossier(token,dossierNom(),fid) : await dossier(token,dossierNom(),'root'); } else { cible = fid || await dossier(token,dossierNom(),'root'); } var meta={name:nom,mimeType:'image/png'};if(cible)meta.parents=[cible];var body=new FormData();body.append('metadata',new Blob([JSON.stringify(meta)],{type:'application/json'}));body.append('file',blob,nom);var r=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',{method:'POST',headers:{Authorization:'Bearer '+token},body:body});return r.ok;}
 function jetonBrut(cb){function lancer(){try{var c=google.accounts.oauth2.initTokenClient({client_id:cid(),scope:'https://www.googleapis.com/auth/drive.file',callback:function(r){r.error?cb(null,r.error):cb(r.access_token);}});c.requestAccessToken();}catch(e){cb(null,String(e));}}if(window.google&&google.accounts){lancer();return;}var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=lancer;s.onerror=function(){cb(null,'Impossible de charger Google.');};document.head.appendChild(s);}
 document.getElementById('gdSend').onclick=async function(){
   var btn=this; hint('Génération de la slide…');
@@ -104,6 +104,6 @@ try{gdNomIn.value=localStorage.getItem('studio-gdrive-nom')||'slide';}catch(e){g
 var gdSemLab=document.createElement('label'); gdSemLab.style.cssText='display:flex;align-items:center;gap:6px;font-size:12px;margin:6px 0;';
 var gdSemCb=document.createElement('input'); gdSemCb.type='checkbox'; gdSemCb.id='gdSemaine'; gdSemCb.checked=(localStorage.getItem('studio-gdrive-creer')==='1');
 gdSemCb.addEventListener('change',function(){try{localStorage.setItem('studio-gdrive-creer',gdSemCb.checked?'1':'0');}catch(e){}});
-gdSemLab.appendChild(gdSemCb); gdSemLab.appendChild(document.createTextNode('Créer le dossier (nom ci-dessus) pour envoyer dedans'));
+gdSemLab.appendChild(gdSemCb); gdSemLab.appendChild(document.createTextNode('Créer un dossier portant le nom ci-dessus, dans le dossier choisi'));
 if(sb){sb.parentNode.insertBefore(gdNomIn,sb);sb.parentNode.insertBefore(gdSemLab,sb);}
 })();
