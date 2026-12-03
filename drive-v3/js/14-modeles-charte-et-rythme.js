@@ -408,7 +408,8 @@ const THUMBS={"cover_m12": "assets/ee5296406c29.jpg", "cover_m13": "assets/8faa8
 const TH=k=>THUMBS[k.replace(/[|\s]/g,"_")]||"";
 function showTab(k){const g=document.getElementById('modelGrid');if(!g)return;g.querySelectorAll('.mg-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===k));g.querySelectorAll('.mg-panel').forEach(p=>p.hidden=p.dataset.tab!==k);}
 function tabOf(label){
-  if(['Mes couvertures','Post','Carrousel','Simple','Photo plein cadre'].includes(label))return 'Couverture';
+  if(label==='Mes couvertures')return 'Stories';
+  if(['Post','Carrousel','Simple','Photo plein cadre'].includes(label))return 'Couverture';
   if(label==='Pages simples')return 'Contenu';
   if(label==='Avis et notes'||label.includes('Preuve'))return 'Preuve et avis';
   if(label.includes('Fin'))return 'Fin et CTA';
