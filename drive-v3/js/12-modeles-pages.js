@@ -151,7 +151,7 @@ const PAGES = {
   <div style="position:absolute;left:0;right:0;top:${VY(560)}px;bottom:0;background:linear-gradient(180deg,rgba(var(--c-fond-rgb),0) 0%,var(--c-fond) 220px,var(--c-fond) 100%);"></div>
   ${PH(v,i,t,true,true)}
   <div style="position:absolute;left:90px;right:90px;top:${VY(740)}px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;">
-    <span style="font:700 30px/1 var(--f-txt);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--c-acc2);padding:14px 26px;border-radius:100px;">${B(d,'p1m_tag','Il y a 3 ans')}</span>
+    ${B(d,'p1m_tag','Il y a 3 ans',null,`display:inline-block;position:relative;font:700 30px/1 var(--f-txt);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--c-acc2);padding:14px 26px;border-radius:100px;`)}
     <div style="font:800 82px/1.08 var(--f-titre);letter-spacing:-.04em;color:${DS.ink};margin-top:18px;">${B(d,'p1m_t1','Je faisais tout toute seule')}</div>
     <div style="font:300 60px/1.2 var(--f-titre);letter-spacing:-.02em;color:${DS.ink};">${B(d,'p1m_t2','et je publiais tard le soir,')} <span style="font:700 58px/1 var(--f-accent);letter-spacing:0;color:${a.c};">${B(d,'p1m_em','épuisée.')}</span></div>
   </div>`);},
@@ -392,14 +392,14 @@ const PAGES = {
   ${PH(v,i,t,false)}
   ${PTITRE(d,'p1k','Mon tableau','de','contenus',a,180)}
   <div style="position:absolute;left:90px;right:90px;top:${VY(450)}px;height:${VY(760)}px;border-radius:30px;overflow:hidden;border:2px solid var(--c-ligne);background:#fff;box-shadow:0 24px 50px rgba(var(--c-ink-rgb),.14);">${shot}</div>
-  ${PKEEP(d,'p1k_tag')?`<div style="position:absolute;right:60px;top:${VY(400)}px;transform:rotate(6deg);background:${a.c};color:#fff;font:600 34px/1.2 var(--f-txt);padding:20px 32px;border-radius:24px;box-shadow:0 0 30px rgba(${a.rgb},.45);white-space:nowrap;">${B(d,'p1k_tag',"prêt 1 mois à l'avance")}</div>`:''}`);},
+  ${PKEEP(d,'p1k_tag')?`${B(d,'p1k_tag',"prêt 1 mois à l'avance",null,`display:inline-block;position:relative;position:absolute;right:60px;top:${VY(400)}px;transform:rotate(6deg);background:${a.c};color:#fff;font:600 34px/1.2 var(--f-txt);padding:20px 32px;border-radius:24px;box-shadow:0 0 30px rgba(${a.rgb},.45);white-space:nowrap;`)}`:''}`);},
 
 /* ---------- Fin ---------- */
 '1r':(d,v,i,t)=>{const a=ACC(d,'fuchsia');return PW(DS.warm,`
   <div style="position:absolute;left:50%;top:52%;width:1000px;height:900px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(${a.rgb},.22) 0%,transparent 66%);"></div>
   ${PH(v,i,t,false)}
   <div style="position:absolute;left:90px;right:90px;top:${VY(280)}px;background:#fff;border:3px solid ${a.c};border-radius:44px;padding:90px 64px 70px;box-shadow:0 0 60px rgba(${a.rgb},.22);">
-    <span style="position:absolute;top:-38px;left:64px;background:${a.c};color:#fff;font:700 34px/1 var(--f-txt);letter-spacing:.1em;text-transform:uppercase;padding:20px 34px;border-radius:100px;box-shadow:0 0 26px rgba(${a.rgb},.5);white-space:nowrap;">${B(d,'p1r_tag','Astuce bonus ✨')}</span>
+    ${B(d,'p1r_tag','Astuce bonus ✨',null,`display:inline-block;position:relative;position:absolute;top:-38px;left:64px;background:${a.c};color:#fff;font:700 34px/1 var(--f-txt);letter-spacing:.1em;text-transform:uppercase;padding:20px 34px;border-radius:100px;box-shadow:0 0 26px rgba(${a.rgb},.5);white-space:nowrap;`)}
     <div style="font:300 70px/1.1 var(--f-titre);letter-spacing:-.03em;color:${DS.ink};">${B(d,'p1r_t1','Garde un fichier')}</div>
     <div style="font:700 104px/1.1 var(--f-accent);color:${a.c};margin-top:10px;">${B(d,'p1r_em','« ma voix »')}</div>
     <div style="font:400 44px/1.5 var(--f-txt);color:${DS.mid};margin-top:50px;">${B(d,'p1r_txt',"Tes expressions, tes mots bannis, 3 posts dont tu es fière. Colle-le au début de chaque conversation. L'IA démarre directement avec ton ton.")}</div>
@@ -437,7 +437,7 @@ const PAGES = {
     <div style="font:300 64px/1 var(--f-titre);letter-spacing:-.02em;color:#fff;">${B(d,'p2g_t1',"Maintenant, plus qu'à")}</div>
     ${PCONT(d,'p2g_big','ENREGISTRER',124,9,'margin-top:24px;white-space:nowrap;line-height:1.1;')}
     <div style="position:relative;margin-top:50px;background:rgba(var(--c-acc-rgb),.18);border:2px solid rgba(var(--c-acc-rgb),.7);border-radius:24px;padding:40px 56px;font:500 46px/1.4 var(--f-txt);color:#fff;">${B(d,'p2g_txt','ce post et le <b>tester</b> dans tes prochaines stories.')}
-      ${PKEEP(d,'p2g_tag')?`<span style="position:absolute;right:-40px;bottom:-56px;transform:rotate(-7deg);background:var(--c-acc2);color:#fff;font:600 38px/1 var(--f-accent);padding:18px 30px;border-radius:14px;white-space:nowrap;box-shadow:0 0 26px rgba(var(--c-acc2-rgb),.5);">${B(d,'p2g_tag','et abonne-toi !')}</span>`:''}
+      ${PKEEP(d,'p2g_tag')?`${B(d,'p2g_tag','et abonne-toi !',null,`display:inline-block;position:relative;position:absolute;right:-40px;bottom:-56px;transform:rotate(-7deg);background:var(--c-acc2);color:#fff;font:600 38px/1 var(--f-accent);padding:18px 30px;border-radius:14px;white-space:nowrap;box-shadow:0 0 26px rgba(var(--c-acc2-rgb),.5);`)}`:''}
     </div>
   </div>
   ${PH(v,i,t,true)}`,true),
@@ -697,7 +697,7 @@ Object.assign(PAGES,{
     return out?`<div style="align-self:flex-end;max-width:720px;background:var(--c-acc);border-radius:40px 40px 10px 40px;padding:28px 36px;font:500 40px/1.4 var(--f-txt);color:#fff;">${B(d,'p3c_msgs.'+k+'.text',m.text)}</div>`
       :`<div style="align-self:flex-start;max-width:720px;background:#fff;border:2px solid var(--c-ligne);border-radius:40px 40px 40px 10px;padding:28px 36px;font:500 40px/1.4 var(--f-txt);color:${DS.ink};">${B(d,'p3c_msgs.'+k+'.text',m.text)}</div>`;}).join('');
   return PW(DS.pale,`${PDOUBLE()}${PH(v,i,t,false)}
-  <div data-titre="1" style="position:absolute;left:90px;right:90px;top:${VY(220)}px;display:flex;align-items:center;gap:24px;"><span style="font:700 70px/1.1 var(--f-accent);color:${DS.ink};">${B(d,'p3c_t','Reçu en DM')}</span>${d.p3c_tag===''?'':`<span style="font:600 30px/1 var(--f-txt);color:#fff;background:var(--c-acc2);padding:14px 22px;border-radius:100px;white-space:nowrap;">${B(d,'p3c_tag','cette semaine')}</span>`}</div>
+  <div data-titre="1" style="position:absolute;left:90px;right:90px;top:${VY(220)}px;display:flex;align-items:center;gap:24px;"><span style="font:700 70px/1.1 var(--f-accent);color:${DS.ink};">${B(d,'p3c_t','Reçu en DM')}</span>${d.p3c_tag===''?'':`${B(d,'p3c_tag','cette semaine',null,`display:inline-block;position:relative;font:600 30px/1 var(--f-txt);color:#fff;background:var(--c-acc2);padding:14px 22px;border-radius:100px;white-space:nowrap;`)}`}</div>
   <div style="position:absolute;left:90px;right:90px;top:${VY(400)}px;display:flex;flex-direction:column;gap:24px;">
     <div style="display:flex;align-items:center;gap:18px;margin-bottom:6px;"><span style="width:70px;height:70px;border-radius:50%;background:var(--c-ligne);"></span><span style="font:700 34px/1 var(--f-txt);color:${DS.ink};">${B(d,'p3c_nom','Prénom')}</span></div>
     ${bulles}
@@ -732,7 +732,7 @@ Object.assign(PAGES,{
   return PW(DS.warm,`${PGRID(DS.warm,false,.11)}${PDOUBLE()}${PH(v,i,t,false)}
   <div style="position:absolute;left:90px;right:90px;top:${VY(220)}px;font:700 32px/1 var(--f-txt);letter-spacing:.14em;text-transform:uppercase;color:var(--c-acc2);">${B(d,'p3f_kick',"L'outil de la semaine")}</div>
   <div style="position:absolute;left:90px;right:90px;top:${VY(300)}px;background:#fff;border:3px solid var(--c-acc2);border-radius:44px;padding:56px 56px 40px;box-shadow:0 0 50px rgba(var(--c-acc2-rgb),.25),0 20px 44px rgba(var(--c-ink-rgb),.08);">
-    ${PKEEP(d,'p3f_tag')?`<span style="position:absolute;top:-30px;right:50px;transform:rotate(7deg);background:var(--c-acc);color:#fff;font:600 32px/1 var(--f-accent);padding:16px 26px;border-radius:14px;box-shadow:0 0 26px rgba(var(--c-acc-rgb),.5);">${B(d,'p3f_tag','mon chouchou')}</span>`:''}
+    ${PKEEP(d,'p3f_tag')?`${B(d,'p3f_tag','mon chouchou',null,`display:inline-block;position:relative;position:absolute;top:-30px;right:50px;transform:rotate(7deg);background:var(--c-acc);color:#fff;font:600 32px/1 var(--f-accent);padding:16px 26px;border-radius:14px;box-shadow:0 0 26px rgba(var(--c-acc-rgb),.5);`)}`:''}
     <div style="display:flex;align-items:center;gap:36px;margin-bottom:30px;"><span style="flex:none;width:170px;height:170px;border-radius:40px;background:var(--c-acc2);display:flex;align-items:center;justify-content:center;font-size:90px;">${B(d,'p3f_ico','✨')}</span>
       <div data-titre="1" style="display:flex;flex-direction:column;gap:12px;"><span style="font:800 110px/1 var(--f-titre);letter-spacing:-.05em;color:${DS.ink};">${B(d,'p3f_nom','Claude')}</span><span style="font:400 34px/1 var(--f-txt);color:${DS.blue};">${B(d,'p3f_type','assistant IA')}</span></div></div>
     ${lig('p3f_pq','Pour quoi','Écrire, réécrire, trier tes idées en vrac')}${lig('p3f_px','Prix','Version gratuite pour commencer')}
