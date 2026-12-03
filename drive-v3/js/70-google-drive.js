@@ -26,7 +26,7 @@ document.getElementById('gdSend').onclick=async function(){
   }catch(e){hint('Erreur : '+e.message,true);}
 };
 var ex=document.querySelector('.ptab-pane[data-pane="export"]'); var gdBox=document.getElementById('gdId'); if(ex&&gdBox){ex.appendChild(gdBox.closest('details'));}
-if(gdBox&&gdBox.closest('details')) gdBox.closest('details').style.display='none';
+if(gdBox) gdBox.style.display='none'; var gdSaveBtn=document.getElementById('gdSave'); if(gdSaveBtn) gdSaveBtn.style.display='none';
 var dIn=document.createElement('input');dIn.id='gdDossier';dIn.placeholder='Nom du dossier Drive';dIn.style.cssText='width:100%;margin:6px 0;font-size:12px;padding:5px 8px;box-sizing:border-box;';try{dIn.value=localStorage.getItem(KEYD)||'visuels claude';}catch(e){dIn.value='visuels claude';}var sb=document.getElementById('gdSend');if(sb)sb.parentNode.insertBefore(dIn,sb);
 
 /* Choisir un dossier existant : Google Picker (accès accordé au dossier choisi). */
