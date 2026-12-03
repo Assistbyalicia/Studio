@@ -305,7 +305,7 @@ details.sec[open]>summary::after{content:"−"}
 .mg-panel[hidden]{display:none}
 .mg-grp{grid-column:1/-1;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--light);margin-top:4px}
 .mg-panel button{font-size:11px;font-weight:600;padding:6px 6px 7px;border:1px solid var(--grey);border-radius:10px;background:#fff;color:inherit;cursor:pointer;text-align:center;line-height:1.3}
-.mg-panel button::before{content:"";display:block;height:92px;border-radius:6px;margin-bottom:5px;background:var(--th,linear-gradient(135deg,var(--ui,#3A4F62),#c9d3dd)) center top/cover no-repeat}
+.mg-panel button::before{content:"";display:block;height:auto;aspect-ratio:4/5;border-radius:6px;margin-bottom:5px;background:var(--th,linear-gradient(135deg,var(--ui,#3A4F62),#c9d3dd)) center/contain no-repeat}
 .mg-panel button:hover{border-color:var(--ui,#3A4F62)}
 .mg-panel button.active{background:var(--ui);border-color:var(--ui);color:#fff}
 .ptabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
