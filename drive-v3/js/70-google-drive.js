@@ -105,5 +105,8 @@ var gdSemLab=document.createElement('label'); gdSemLab.style.cssText='display:fl
 var gdSemCb=document.createElement('input'); gdSemCb.type='checkbox'; gdSemCb.id='gdSemaine'; gdSemCb.checked=(localStorage.getItem('studio-gdrive-creer')==='1');
 gdSemCb.addEventListener('change',function(){try{localStorage.setItem('studio-gdrive-creer',gdSemCb.checked?'1':'0');}catch(e){}});
 gdSemLab.appendChild(gdSemCb); gdSemLab.appendChild(document.createTextNode('Créer un dossier portant le nom ci-dessus, dans le dossier choisi'));
-if(sb){sb.parentNode.insertBefore(gdNomIn,sb);sb.parentNode.insertBefore(gdSemLab,sb);}
+var dEl=document.getElementById('gdDossier');
+if(sb){sb.parentNode.insertBefore(gdNomIn,sb);sb.parentNode.insertBefore(gdSemLab,sb);if(dEl)sb.parentNode.insertBefore(dEl,sb);}
+function majDossier(){ if(dEl) dEl.style.display=gdSemCb.checked?'':'none'; }
+majDossier(); gdSemCb.addEventListener('change',majDossier);
 })();
