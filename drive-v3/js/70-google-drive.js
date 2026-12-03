@@ -7,7 +7,7 @@ document.getElementById('gdSave').onclick=function(){var v=inp.value.trim();if(!
 var KEYD='studio-gdrive-dossier';function dossierNom(){var v=document.getElementById('gdDossier');var n=(v&&v.value.trim())||'visuels claude';try{localStorage.setItem(KEYD,n);}catch(e){}return n;}
 function semaineISO(d){var t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));t.setUTCDate(t.getUTCDate()+4-(t.getUTCDay()||7));var a=new Date(Date.UTC(t.getUTCFullYear(),0,1));var s=Math.ceil(((t-a)/86400000+1)/7);return t.getUTCFullYear()+'-S'+String(s).padStart(2,'0');}
 async function dossier(token,nom,parent){var auth={Authorization:'Bearer '+token};var q="name='"+nom.replace(/'/g,"\\'")+"' and mimeType='application/vnd.google-apps.folder' and '"+parent+"' in parents and trashed=false";var r=await fetch('https://www.googleapis.com/drive/v3/files?fields=files(id)&q='+encodeURIComponent(q),{headers:auth});if(r.ok){var j=await r.json();if(j.files&&j.files[0])return j.files[0].id;}var c=await fetch('https://www.googleapis.com/drive/v3/files?fields=id',{method:'POST',headers:Object.assign({},auth,{'Content-Type':'application/json'}),body:JSON.stringify({name:nom,mimeType:'application/vnd.google-apps.folder',parents:[parent]})});return c.ok?(await c.json()).id:null;}
-async function envoyer(token,blob,nom){var racine=await dossier(token,dossierNom(),'root');var sem=racine&&await dossier(token,semaineISO(new Date()),racine);var meta={name:nom,mimeType:'image/png'};if(sem)meta.parents=[sem];var body=new FormData();body.append('metadata',new Blob([JSON.stringify(meta)],{type:'application/json'}));body.append('file',blob,nom);var r=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',{method:'POST',headers:{Authorization:'Bearer '+token},body:body});return r.ok;}
+async function envoyer(token,blob,nom){var fid=localStorage.getItem('studio-gdrive-folder-id'); var racine=fid||await dossier(token,dossierNom(),'root');var sem=racine&&await dossier(token,semaineISO(new Date()),racine);var meta={name:nom,mimeType:'image/png'};if(sem)meta.parents=[sem];var body=new FormData();body.append('metadata',new Blob([JSON.stringify(meta)],{type:'application/json'}));body.append('file',blob,nom);var r=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',{method:'POST',headers:{Authorization:'Bearer '+token},body:body});return r.ok;}
 function jeton(cb){function lancer(){try{var c=google.accounts.oauth2.initTokenClient({client_id:cid(),scope:'https://www.googleapis.com/auth/drive.file',callback:function(r){r.error?cb(null,r.error):cb(r.access_token);}});c.requestAccessToken();}catch(e){cb(null,String(e));}}if(window.google&&google.accounts){lancer();return;}var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=lancer;s.onerror=function(){cb(null,'Impossible de charger Google.');};document.head.appendChild(s);}
 document.getElementById('gdSend').onclick=async function(){
   var btn=this; hint('Génération de la slide…');
@@ -27,4 +27,26 @@ document.getElementById('gdSend').onclick=async function(){
 };
 var ex=document.querySelector('.ptab-pane[data-pane="export"]'); var gdBox=document.getElementById('gdId'); if(ex&&gdBox){ex.appendChild(gdBox.closest('details'));}
 var dIn=document.createElement('input');dIn.id='gdDossier';dIn.placeholder='Nom du dossier Drive';dIn.style.cssText='width:100%;margin:6px 0;font-size:12px;padding:5px 8px;box-sizing:border-box;';try{dIn.value=localStorage.getItem(KEYD)||'visuels claude';}catch(e){dIn.value='visuels claude';}var sb=document.getElementById('gdSend');if(sb)sb.parentNode.insertBefore(dIn,sb);
+
+/* Choisir un dossier existant : Google Picker (accès accordé au dossier choisi). */
+var KEYF='studio-gdrive-folder-id', KEYK='studio-gdrive-api-key';
+var pIn=document.createElement('input'); pIn.id='gdApiKey'; pIn.placeholder='Clé API Google (pour choisir un dossier)'; pIn.style.cssText='width:100%;margin:6px 0;font-size:12px;padding:5px 8px;box-sizing:border-box;';
+try{pIn.value=localStorage.getItem(KEYK)||'';}catch(e){}
+var pBtn=document.createElement('button'); pBtn.type='button'; pBtn.textContent='Choisir le dossier dans Drive'; pBtn.className=(sb&&sb.className)||''; pBtn.style.cssText='width:100%;margin-bottom:6px;';
+if(sb){sb.parentNode.insertBefore(pIn,sb);sb.parentNode.insertBefore(pBtn,sb);}
+function loadPicker(cb){ if(window.google&&google.picker){cb();return;} var sc=document.createElement('script'); sc.src='https://apis.google.com/js/api.js'; sc.onload=function(){ gapi.load('picker',{callback:cb}); }; document.head.appendChild(sc); }
+pBtn.onclick=function(){
+  var key=(pIn.value||'').trim(); if(!key){hint('Clé API vide.',true);return;}
+  try{localStorage.setItem(KEYK,key);}catch(e){}
+  hint('Ouverture du sélecteur Google…');
+  jeton(function(tok,err){
+    if(!tok){hint('Connexion Google refusée : '+err,true);return;}
+    loadPicker(function(){
+      var view=new google.picker.DocsView(google.picker.ViewId.FOLDERS).setSelectFolderEnabled(true).setIncludeFolders(true).setMimeTypes('application/vnd.google-apps.folder');
+      new google.picker.PickerBuilder().addView(view).setOAuthToken(tok).setDeveloperKey(key).setCallback(function(d){
+        if(d.action===google.picker.Action.PICKED&&d.docs&&d.docs[0]){ try{localStorage.setItem(KEYF,d.docs[0].id);}catch(e){} hint('Dossier choisi : '+d.docs[0].name+' ✓'); }
+      }).build().setVisible(true);
+    });
+  });
+};
 })();
