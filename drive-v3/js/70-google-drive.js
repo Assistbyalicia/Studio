@@ -17,7 +17,7 @@ async function dossier(token,nom,parent){
   if(id){try{localStorage.setItem(ck,id);}catch(e){}}
   return id;
 }
-async function envoyer(token,blob,nom){var fid=localStorage.getItem('studio-gdrive-folder-id'); var racine=fid||await dossier(token,dossierNom(),'root');var sem=racine&&await dossier(token,semaineISO(new Date()),racine);var meta={name:nom,mimeType:'image/png'};if(sem)meta.parents=[sem];var body=new FormData();body.append('metadata',new Blob([JSON.stringify(meta)],{type:'application/json'}));body.append('file',blob,nom);var r=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',{method:'POST',headers:{Authorization:'Bearer '+token},body:body});return r.ok;}
+async function envoyer(token,blob,nom){var fid=localStorage.getItem('studio-gdrive-folder-id'); var racine=fid||await dossier(token,dossierNom(),'root');var semOn=localStorage.getItem('studio-gdrive-semaine')!=='0'; var sem=(semOn&&racine)?await dossier(token,semaineISO(new Date()),racine):null; var cible=sem||racine; var meta={name:nom,mimeType:'image/png'};if(cible)meta.parents=[cible];var body=new FormData();body.append('metadata',new Blob([JSON.stringify(meta)],{type:'application/json'}));body.append('file',blob,nom);var r=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',{method:'POST',headers:{Authorization:'Bearer '+token},body:body});return r.ok;}
 function jeton(cb){function lancer(){try{var c=google.accounts.oauth2.initTokenClient({client_id:cid(),scope:'https://www.googleapis.com/auth/drive.file',callback:function(r){r.error?cb(null,r.error):cb(r.access_token);}});c.requestAccessToken();}catch(e){cb(null,String(e));}}if(window.google&&google.accounts){lancer();return;}var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=lancer;s.onerror=function(){cb(null,'Impossible de charger Google.');};document.head.appendChild(s);}
 document.getElementById('gdSend').onclick=async function(){
   var btn=this; hint('Génération de la slide…');
@@ -26,7 +26,7 @@ document.getElementById('gdSend').onclick=async function(){
     var slide=document.getElementById('sl'+cur);
     var canvas=await html2canvas(slide,{scale:3,width:FORMATS[CONFIG.format].dw,height:FORMATS[CONFIG.format].dh,useCORS:true,allowTaint:true,backgroundColor:null,logging:false});
     var blob=await new Promise(function(res){canvas.toBlob(res,'image/png');});
-    var nom='slide-'+String(cur+1).padStart(2,'0')+'-'+SLIDES[cur].type+'.png';
+    var nom=prefixe()+'-'+String(cur+1).padStart(2,'0')+'-'+SLIDES[cur].type+'.png';
     hint('Ouverture de la fenêtre Google…');
     jeton(async function(tok,err){
       if(!tok){hint('Connexion Google refusée : '+err,true);return;}
@@ -79,7 +79,7 @@ sbAll.onclick=async function(){
         var slide=document.getElementById('sl'+i);
         var canvas=await html2canvas(slide,{scale:3,width:FORMATS[CONFIG.format].dw,height:FORMATS[CONFIG.format].dh,useCORS:true,allowTaint:true,backgroundColor:null,logging:false});
         var blob=await new Promise(function(res){canvas.toBlob(res,'image/png');});
-        var nom='slide-'+String(i+1).padStart(2,'0')+'-'+SLIDES[i].type+'.png';
+        var nom=prefixe()+'-'+String(i+1).padStart(2,'0')+'-'+SLIDES[i].type+'.png';
         var ok=await envoyer(tok,blob,nom);
         if(!ok) throw new Error('envoi refusé pour la slide '+(i+1));
         n++;
@@ -89,4 +89,14 @@ sbAll.onclick=async function(){
     go(orig);
   });
 };
+
+/* Nom des fichiers et choix du sous-dossier par semaine. */
+function prefixe(){var v=document.getElementById('gdNom');var n=(v&&v.value.trim())||'slide';try{localStorage.setItem('studio-gdrive-nom',n);}catch(e){}return n.replace(/[\\\/:*?"<>|]/g,'-');}
+var gdNomIn=document.createElement('input'); gdNomIn.id='gdNom'; gdNomIn.placeholder='Nom des fichiers (ex. carrousel-semaine)'; gdNomIn.style.cssText='width:100%;margin:6px 0;font-size:12px;padding:5px 8px;box-sizing:border-box;';
+try{gdNomIn.value=localStorage.getItem('studio-gdrive-nom')||'slide';}catch(e){gdNomIn.value='slide';}
+var gdSemLab=document.createElement('label'); gdSemLab.style.cssText='display:flex;align-items:center;gap:6px;font-size:12px;margin:6px 0;';
+var gdSemCb=document.createElement('input'); gdSemCb.type='checkbox'; gdSemCb.id='gdSemaine'; gdSemCb.checked=(localStorage.getItem('studio-gdrive-semaine')!=='0');
+gdSemCb.addEventListener('change',function(){try{localStorage.setItem('studio-gdrive-semaine',gdSemCb.checked?'1':'0');}catch(e){}});
+gdSemLab.appendChild(gdSemCb); gdSemLab.appendChild(document.createTextNode('Ranger dans un sous-dossier par semaine'));
+if(sb){sb.parentNode.insertBefore(gdNomIn,sb);sb.parentNode.insertBefore(gdSemLab,sb);}
 })();
