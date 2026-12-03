@@ -106,7 +106,13 @@ var gdSemCb=document.createElement('input'); gdSemCb.type='checkbox'; gdSemCb.id
 gdSemCb.addEventListener('change',function(){try{localStorage.setItem('studio-gdrive-creer',gdSemCb.checked?'1':'0');}catch(e){}});
 gdSemLab.appendChild(gdSemCb); gdSemLab.appendChild(document.createTextNode('Créer un dossier portant le nom ci-dessus, dans le dossier choisi'));
 var dEl=document.getElementById('gdDossier');
-if(sb){sb.parentNode.insertBefore(gdNomIn,sb);sb.parentNode.insertBefore(gdSemLab,sb);if(dEl)sb.parentNode.insertBefore(dEl,sb);}
+var lblNom=document.createElement('div'); lblNom.textContent='Nom des slides envoyées'; lblNom.style.cssText='font-size:11px;font-weight:700;margin-top:6px;';
+var lblDos=document.createElement('div'); lblDos.textContent='Nom du dossier à créer (si la case est cochée)'; lblDos.style.cssText='font-size:11px;font-weight:700;margin-top:6px;';
+gdNomIn.placeholder='ex. carrousel-semaine';
+if(dEl) dEl.placeholder='ex. Carrousel semaine 49';
+if(sb){sb.parentNode.insertBefore(lblNom,sb);sb.parentNode.insertBefore(gdNomIn,sb);sb.parentNode.insertBefore(gdSemLab,sb);sb.parentNode.insertBefore(lblDos,sb);if(dEl)sb.parentNode.insertBefore(dEl,sb);}
+var lblDosRef=lblDos; function majDossier2(){ lblDosRef.style.display=gdSemCb.checked?'':'none'; }
+majDossier2(); gdSemCb.addEventListener('change',majDossier2);
 function majDossier(){ if(dEl) dEl.style.display=gdSemCb.checked?'':'none'; }
 majDossier(); gdSemCb.addEventListener('change',majDossier);
 })();
