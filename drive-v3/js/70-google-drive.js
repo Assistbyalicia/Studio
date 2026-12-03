@@ -31,7 +31,9 @@ var dIn=document.createElement('input');dIn.id='gdDossier';dIn.placeholder='Nom 
 /* Choisir un dossier existant : Google Picker (accès accordé au dossier choisi). */
 var KEYF='studio-gdrive-folder-id', KEYK='studio-gdrive-api-key';
 var pIn=document.createElement('input'); pIn.id='gdApiKey'; pIn.placeholder='Clé API Google (pour choisir un dossier)'; pIn.style.cssText='width:100%;margin:6px 0;font-size:12px;padding:5px 8px;box-sizing:border-box;';
-try{pIn.value=localStorage.getItem(KEYK)||'';}catch(e){}
+var DEFKEY='AIzaSyCLoL9IcZ73WQp_RKeN5kMmEvQL8w_UgpU';
+try{pIn.value=localStorage.getItem(KEYK)||DEFKEY;}catch(e){pIn.value=DEFKEY;}
+pIn.style.display='none';
 var pBtn=document.createElement('button'); pBtn.type='button'; pBtn.textContent='Choisir le dossier dans Drive'; pBtn.className=(sb&&sb.className)||''; pBtn.style.cssText='width:100%;margin-bottom:6px;';
 if(sb){sb.parentNode.insertBefore(pIn,sb);sb.parentNode.insertBefore(pBtn,sb);}
 function loadPicker(cb){ if(window.google&&google.picker){cb();return;} var sc=document.createElement('script'); sc.src='https://apis.google.com/js/api.js'; sc.onload=function(){ gapi.load('picker',{callback:cb}); }; document.head.appendChild(sc); }
