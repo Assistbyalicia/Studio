@@ -25,6 +25,8 @@ const PAGE_TEXT={
   '3f':{t:['p3f_nom'],x:['p3f_px']}, '3e':{t:['p3e_big'],x:['p3e_txt']}, 'pp':{t:['pp_t'],x:['pp_txt']},
   'im':{t:['im_t'],x:['im_em']}, 'cm':{t:['cm_t1'],x:['cm_t4']}
 };
+/* Pastille d'un modèle : le champ de la pastille (page : tag ; couverture : eyebrow pre). */
+function pillOf(d){ if(!d) return null; if(d.type==='page') return PAGE_TAG[d.variant]||null; if(d.type==='cover'){const m=COVER_MAP[d.variant||'classic']; return (m&&m.pre&&m.pre[0])||null;} return null; }
 const PAGE_TAG={'1m':'p1m_tag','1k':'p1k_tag','1r':'p1r_tag','2g':'p2g_tag','3f':'p3f_tag','3c':'p3c_tag'};
 function textFieldsOf(d){ if(!d) return null; return d.type==='page' ? (PAGE_TEXT[d.variant]||null) : (TEXT_FIELDS[d.type]||null); }
 
@@ -45,14 +47,14 @@ document.getElementById('model').addEventListener('change',e=>{
   const T0=FOLD?mv(old,FOLD.t):undefined, X0=FOLD?mv(old,FOLD.x):undefined;
   const t1=T0!=null?T0:t0, x1=X0!=null?X0:x0;
   /* Pastille (tag) des pages : reprise d'un modèle à l'autre comme le titre. */
-  { const tagO=(FOLD&&old.type==='page')?PAGE_TAG[old.variant]:null, tagN=(d.type==='page')?PAGE_TAG[d.variant]:null;
-    if(tagN){ const tv=tagO?mv(old,[tagO]):undefined; if(tv!=null) d[tagN]=tv; } }
   if(FNEW){
     if(t1!=null) (FNEW.t||[]).slice(0,1).forEach(k=>{d[k]=t1;});
     if(x1!=null) (FNEW.x||[]).slice(0,1).forEach(k=>{d[k]=x1;});
   }
   else if(d.type==='cover'){ if(old.type!=='cover' && (t1!=null||x1!=null)) coverApply(d,{pre:'',before:t1||'',accent:'',after:'',sub:x1||''}); }
   else {d.title??=t0; d.text??=x0;}
+  { const pO=pillOf(old), pN=pillOf(d);
+    if(pN){ const tv=pO?mv(old,[pO]):undefined; if(tv!=null) d[pN]=tv; } }
   Object.keys(old).forEach(k=>{if(d[k]===undefined&&typeof old[k]==='string'&&!/^(type|variant|bg|pos|accent|scrim|id$)/.test(k))d[k]=old[k];});
   buildSlides();save();});
 document.getElementById('pageVariant').addEventListener('change',e=>{const d=SLIDES[cur];d.variant=e.target.value;delete d.accent;buildSlides();save();});
@@ -318,6 +320,7 @@ function galleryDraft(val){
   const FN=textFieldsOf(d);
   if(FN){ if(T!=null&&FN.t[0]) d[FN.t[0]]=T; if(X!=null&&FN.x[0]) d[FN.x[0]]=X; }
   else if(d.type==='cover'){ if(T||X) coverApply(d,{pre:'',before:T||'',accent:'',after:'',sub:X||''}); }
+  { const pO=pillOf(src), pN=pillOf(d); if(pN&&pO&&src[pO]!=null) d[pN]=src[pO]; }
   return d;
 }
 function refreshLive(){
