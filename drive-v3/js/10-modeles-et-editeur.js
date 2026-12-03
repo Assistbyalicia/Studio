@@ -2211,6 +2211,35 @@ function refreshControls(){
   if(mu)mu.disabled=cur===0; if(md)md.disabled=cur===SLIDES.length-1;
 }
 document.getElementById('grid-on').addEventListener('change',e=>{CONFIG.grid=e.target.checked;buildSlides();save();});
+/* Champs texte de chaque modèle hors couvertures : t = champ du titre, x = champ du texte.
+   Au changement de modèle, le titre et le texte visibles sont repris dans les champs du nouveau modèle. */
+const TEXT_FIELDS={
+  texte:{t:['title'],x:['text']}, liste:{t:['listTitle'],x:[]}, checklist:{t:['listTitle'],x:[]},
+  process:{t:['processTitle'],x:[]}, citation:{t:['quote'],x:['author']}, stat:{t:['label'],x:['source']},
+  avap:{t:['avapTitle'],x:['before']}, split:{t:['topText'],x:['bottomText']}, comparaison:{t:['compTitle'],x:[]},
+  faq:{t:[],x:[]}, faqsplit:{t:['question'],x:['answer']}, miniblog:{t:['mbTitle'],x:['mbText']},
+  anecdote:{t:['anecText'],x:['anecEnd']}, note:{t:['lead'],x:['text']}, resultat:{t:['label'],x:['quote']},
+  cta:{t:['ctaTitle'],x:['ctaSub']}, ctaFollow:{t:['ctaTitle'],x:['ctaSub']}, ctaQuestion:{t:['question'],x:['etToi']},
+  imsg:{t:[],x:[]}, google:{t:[],x:[]}, igdm:{t:[],x:[]}
+};
+const PAGE_TEXT={
+  '1a':{t:['p1a_t1'],x:['p1a_txt']}, '2f':{t:['p2f_p1'],x:['p2f_p2']}, '1m':{t:['p1m_t1'],x:['p1m_t2']},
+  '1b':{t:['p1b_t1'],x:['p1b_txt']}, '1i':{t:['p1i_t1'],x:['p1i_txt']}, '1o':{t:['p1o_q'],x:['p1o_a']},
+  '1e':{t:['p1e_t'],x:['p1e_txt']}, '2d':{t:['p2d_titre'],x:['p2d_txt']}, '2e':{t:['p2e_titre'],x:['p2e_txt']},
+  '1j':{t:['p1j_t1'],x:['p1j_prompt']}, '1f':{t:['p1f_t1'],x:['p1f_t2']}, '1g':{t:['p1g_avant'],x:['p1g_apres']},
+  '1h':{t:['p1h_t1'],x:['p1h_t2']}, '1q':{t:['p1q_t1'],x:['p1q_t2']}, '1p':{t:['p1p_t1'],x:['p1p_t2']},
+  '1n':{t:['p1n_mot'],x:['p1n_def']}, '1d':{t:['p1d_t1'],x:['p1d_t2']}, '1c':{t:['p1c_q'],x:['p1c_aut']},
+  '1l':{t:['p1l_q'],x:['p1l_nom']}, '1k':{t:['p1k_t1'],x:['p1k_t2']}, '1r':{t:['p1r_t1'],x:['p1r_txt']},
+  '1s':{t:['p1s_t'],x:[]}, '1t':{t:['p1t_t1'],x:['p1t_t2']}, '2g':{t:['p2g_t1'],x:['p2g_txt']},
+  '2c':{t:['p2c_t1'],x:['p2c_t2']}, '2a':{t:['p2a_nom'],x:['p2a_txt']}, '2b':{t:['p2b_t1'],x:['p2b_t2']},
+  'tx':{t:['ptx_t1'],x:['ptx_txt']}, 'nt':{t:['pnt_lead'],x:['pnt_txt']}, 'ab':{t:['pab_t1'],x:['pab_txt']},
+  '3h':{t:['p3h_big'],x:['p3h_suite']}, '3a':{t:['p3a_t1'],x:['p3a_t2']}, '3b':{t:['p3b_t1'],x:['p3b_t2']},
+  '3g':{t:['p3g_t1'],x:['p3g_t2']}, '3d':{t:['p3d_t1'],x:['p3d_t2']}, '3c':{t:['p3c_t'],x:['p3c_nom']},
+  '3f':{t:['p3f_nom'],x:['p3f_px']}, '3e':{t:['p3e_big'],x:['p3e_txt']}, 'pp':{t:['pp_t'],x:['pp_txt']},
+  'im':{t:['im_t'],x:['im_em']}, 'cm':{t:['cm_t1'],x:['cm_t4']}
+};
+function textFieldsOf(d){ if(!d) return null; return d.type==='page' ? (PAGE_TEXT[d.variant]||null) : (TEXT_FIELDS[d.type]||null); }
+
 document.getElementById('model').addEventListener('change',e=>{
   const d=SLIDES[cur], v=e.target.value, old=Object.assign({},d);
   if(v.startsWith('cover|')){const nv=v.slice(6);
@@ -2223,13 +2252,15 @@ document.getElementById('model').addEventListener('change',e=>{
   const _m08t=[old.m08_pre,old.m08_acc,old.m08_fin].filter(Boolean).join(' ');
   let _pt,_px; if(old.type==='page'){const op='p'+old.variant; _pt=old[op+'_t2']??old[op+'_t1']??(old.variant==='pp'?old.pp_t:undefined); _px=old[op+'_txt']??(old.variant==='pp'?old.pp_txt:undefined);}
   const t0=old.title??old.ctaTitle??old.listTitle??(_m08t||undefined)??_pt, x0=old.text??old.sub??old.ctaSub??old.m08_sub??_px??undefined;
-  if(d.type==='cta'){d.ctaTitle??=t0; d.ctaSub??=x0;}
-  else if(d.type==='liste'){d.listTitle??=t0;}
-  else if(d.type==='cover'){d.title??=t0; d.sub??=x0;}
-  else if(d.type==='page'){const pfx='p'+d.variant;
-    d[pfx+'_t1']??=t0; d[pfx+'_txt']??=x0;
-    if(d.variant==='pp'){d.pp_t??=t0; d.pp_txt??=x0;}
-    if(d.variant==='1o'){d.p1o_q??=t0;}}
+  const FNEW=textFieldsOf(d), FOLD=textFieldsOf(old);
+  const mv=(o,keys)=>(keys||[]).map(k=>o[k]).find(x=>x!=null&&String(x).trim()!=='');
+  const T0=FOLD?mv(old,FOLD.t):undefined, X0=FOLD?mv(old,FOLD.x):undefined;
+  const t1=T0!=null?T0:t0, x1=X0!=null?X0:x0;
+  if(FNEW){
+    if(t1!=null) (FNEW.t||[]).slice(0,1).forEach(k=>{d[k]=t1;});
+    if(x1!=null) (FNEW.x||[]).slice(0,1).forEach(k=>{d[k]=x1;});
+  }
+  else if(d.type==='cover'){ if(old.type!=='cover' && (t1!=null||x1!=null)) coverApply(d,{pre:'',before:t1||'',accent:'',after:'',sub:x1||''}); }
   else {d.title??=t0; d.text??=x0;}
   Object.keys(old).forEach(k=>{if(d[k]===undefined&&typeof old[k]==='string'&&!/^(type|variant|bg|pos|accent|scrim|id$)/.test(k))d[k]=old[k];});
   buildSlides();save();});
