@@ -336,3 +336,10 @@ buildSlides=function(){ const r=_buildSlidesBase.apply(this,arguments); schedule
 window.addEventListener('load',()=>setTimeout(scheduleLive,300));
 window.addEventListener('resize',scheduleLive);
 document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-ptab]')) setTimeout(scheduleLive,60); });
+
+/* Option « Numéroter les visuels (1/1) » : décochée, le compteur disparaît (visuels hors carrousel). */
+(function(){
+  const cb=document.getElementById('numOn'); if(!cb) return;
+  cb.checked=!CONFIG.sansNum;
+  cb.addEventListener('change',e=>{CONFIG.sansNum=!e.target.checked; buildSlides(); save();});
+})();

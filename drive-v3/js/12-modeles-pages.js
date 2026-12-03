@@ -24,7 +24,7 @@ function ACC(d,def){
   const o=accSecondaire(d.accent||def||'principale');
   return o?{c:'var(--c-acc2)',t:'var(--c-acc2-txt)',rgb:'var(--c-acc2-rgb)',o:true}:{c:'var(--c-acc)',t:'var(--c-acc)',rgb:'var(--c-acc-rgb)',o:false};
 }
-function PNUM(i,t){return String(i+1).padStart(2,'0')+' / '+String(t).padStart(2,'0');}
+function PNUM(i,t){if(CONFIG.sansNum) return '';return String(i+1).padStart(2,'0')+' / '+String(t).padStart(2,'0');}
 /* Fond quadrillé : maille 72 px, lignes 2 px, estompé vers les bords par un
    voile radial de la couleur du fond (le mask-image ne passe pas à l'export). */
 function PGRID(fond,dark,op){

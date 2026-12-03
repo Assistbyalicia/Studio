@@ -263,6 +263,7 @@ function mix(a,b,t){const A=_hx(a),B=_hx(b);return '#'+A.map((v,i)=>Math.round(v
 function makeHeader(v,i,total,col,surPhoto){
   const c=col||v.acc;
   const lisible = surPhoto?';text-shadow:0 1px 6px rgba(6,24,36,.75), 0 0 2px rgba(6,24,36,.6)':'';
+  if(CONFIG.sansNum) return '';
   return `<div class="s-top"><span class="s-num" style="color:${c}${lisible}">${String(i+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}</span></div>`;
 }
 function makeFooter(v,i,total,light,type){
