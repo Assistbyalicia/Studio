@@ -19,12 +19,12 @@
 <link rel="stylesheet" href="04-header.css">
 <link rel="stylesheet" href="05-layout.css">
 </head>
-<body>
+<body class="tab-gallery">
 <div class="wrapper">
 
 <div class="panel">
-  <div class="ptabs"><button class="ptab" data-ptab="modeles">Modèles</button><button class="ptab" data-ptab="reglages">Réglages</button><button class="ptab active" data-ptab="export">Export</button><button class="ptab" data-ptab="charte">Charte</button><button class="ptab" data-ptab="photos">Photos</button></div>
-  <div class="ptab-pane" data-pane="modeles" hidden="">
+  <div class="ptabs"><button class="ptab active" data-ptab="modeles">Modèles</button><button class="ptab" data-ptab="reglages">Réglages</button><button class="ptab" data-ptab="export">Export</button><button class="ptab" data-ptab="charte">Charte</button><button class="ptab" data-ptab="photos">Photos</button></div>
+  <div class="ptab-pane" data-pane="modeles">
   <h2>Format</h2>
   <div class="fmtbtns">
     <button class="fmtbtn active" data-fmt="4:5">4:5</button>
@@ -108,7 +108,7 @@ La 1re ligne de chaque bloc devient le titre." style="width:100%;min-height:82px
   </details>
   <hr class="sep">
   </div>
-<div class="ptab-pane" data-pane="export">
+<div class="ptab-pane" data-pane="export" hidden="">
   <div class="actions">
   <button class="btn-ghost" id="reset" style="margin-bottom:4px;">↺ Réinitialiser mes corrections</button>
     <details class="sec anim-box" open=""><summary>Exporter</summary>
