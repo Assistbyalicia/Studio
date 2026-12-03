@@ -1,0 +1,7 @@
+body.tab-full{background:#262626 !important;}
+body.tab-full .panel{background:#1a1a1a !important;color:#e6e6e6 !important;border-radius:10px !important;}
+body.tab-full .panel *{font-family:Montserrat,sans-serif;}
+.ptabs{gap:6px !important;}
+.ptab{border-radius:6px !important;font-family:Montserrat,sans-serif !important;font-weight:600;padding:7px 12px !important;border:1px solid transparent !important;background:transparent !important;color:#bbb !important;}
+.ptab.active{background:#caff00 !important;border-color:#caff00 !important;color:#111 !important;}
+body.tab-full .panel details.sec,body.tab-full .panel .sec{border-color:#333 !important;}

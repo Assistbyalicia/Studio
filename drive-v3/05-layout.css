@@ -1,0 +1,24 @@
+body{background:#262626 !important;color:#eee;}
+.ptabs{background:#161616 !important;border-bottom:1px solid #333;padding:8px 14px !important;gap:6px !important;align-items:center;}
+.ptabs::before{content:"Studio · Assist by Alicia";font-weight:700;color:#CAFF00;font-size:14px;margin-right:18px;white-space:nowrap;}
+.ptab{border-radius:6px !important;font-size:13px !important;padding:7px 12px !important;color:#bbb !important;background:transparent !important;border:1px solid transparent !important;}
+.ptab.active{background:#CAFF00 !important;color:#111 !important;border-color:#CAFF00 !important;}
+.wrapper{background:#262626;}
+.panel{background:#1d1d1d !important;color:#eee !important;border:0 !important;border-right:1px solid #333 !important;border-radius:0 !important;box-shadow:none !important;width:360px !important;max-width:360px !important;min-height:calc(100vh - 110px);}
+.panel h2,.panel .lbl,.panel label{color:#bbb !important;}
+.panel input,.panel select,.panel textarea{background:#111 !important;color:#eee !important;border:1px solid #333 !important;border-radius:6px !important;}
+.panel details.sec summary{color:#CAFF00 !important;}
+.panel .mg-tab{background:transparent !important;color:#bbb !important;border-color:#333 !important;border-radius:6px !important;}
+.mg-tab.active{background:#CAFF00 !important;border-color:#CAFF00 !important;color:#111 !important;}
+.mg-panel button{background:#111 !important;color:#ddd !important;border:2px solid #333 !important;border-radius:8px !important;}
+.mg-panel button.on,.mg-panel button:hover{border-color:#CAFF00 !important;}
+.mg-grp{color:#CAFF00 !important;font-family:"League Spartan",Montserrat,sans-serif;letter-spacing:.06em;}
+h1,h2,h3{font-family:"League Spartan",Montserrat,sans-serif;}
+body.tab-gallery .wrapper>*:not(.panel){position:absolute !important;left:-20000px !important;top:0 !important;}
+body.tab-gallery .panel{width:100% !important;max-width:calc(100vw - 32px) !important;min-height:auto !important;border-right:0 !important;}
+body.tab-gallery .panel>.ptab-pane[data-pane="modeles"]>*:not(#modelGrid){display:none !important;}
+body.tab-gallery #modelGrid .mg-panel{grid-template-columns:repeat(auto-fill,minmax(180px,1fr)) !important;gap:12px !important;}
+body.tab-gallery #modelGrid .mg-panel button{padding:4px !important;}
+body.tab-gallery #modelGrid .mg-panel{max-height:none !important;overflow:visible !important;}
+#modelGrid .mg-panel[hidden]{display:none !important;}
+body.tab-gallery #modelGrid .mg-mv{display:none !important;}
