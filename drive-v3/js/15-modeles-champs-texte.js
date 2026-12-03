@@ -294,3 +294,45 @@ document.getElementById('dlVideo').onclick=async()=>{
   btn.disabled=false;btn.textContent='⬇ Vidéo MP4 (slide en cours)';
 };
 
+
+/* ---- Vignettes vivantes de la galerie Modèles : chaque modèle est rendu avec le texte de la slide en cours. ---- */
+(function(){
+  const st=document.createElement('style');
+  st.textContent='.mg-panel button.mg-lv::before{display:none !important}.mg-live{display:block;position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:6px;margin-bottom:5px;background:#eee}.mg-live>.mg-lvs{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}';
+  document.head.appendChild(st);
+})();
+function galleryDraft(val){
+  const src=SLIDES[cur]; const d=Object.assign({},src);
+  delete d.blk; delete d.posByModel; delete d.lastMk;
+  if(val.startsWith('cover|')){d.type='cover'; d.variant=val.slice(6);}
+  else if(val.startsWith('page|')){d.type='page'; d.variant=val.slice(5);}
+  else {d.type=val; delete d.variant;}
+  const mvv=(o,keys)=>(keys||[]).map(k=>o[k]).find(x=>x!=null&&String(x).trim()!=='');
+  let T,X;
+  if(src.type==='cover'){const c=coverExtract(src)||{}; T=[c.before,c.accent,c.after].filter(Boolean).join(' ')||undefined; X=c.sub||undefined;}
+  else {const F0=textFieldsOf(src); T=F0?mvv(src,F0.t):undefined; X=F0?mvv(src,F0.x):undefined; if(T==null) T=src.title??src.ctaTitle??src.listTitle; if(X==null) X=src.text??src.sub??src.ctaSub;}
+  const FN=textFieldsOf(d);
+  if(FN){ if(T!=null&&FN.t[0]) d[FN.t[0]]=T; if(X!=null&&FN.x[0]) d[FN.x[0]]=X; }
+  else if(d.type==='cover'){ if(T||X) coverApply(d,{pre:'',before:T||'',accent:'',after:'',sub:X||''}); }
+  return d;
+}
+function refreshLive(){
+  const g=document.getElementById('modelGrid'); if(!g) return;
+  const F=FORMATS[CONFIG.format||'4:5'];
+  g.querySelectorAll('.mg-panel button[data-val]').forEach(b=>{
+    let box=b.querySelector(':scope>.mg-live');
+    if(!box){ box=document.createElement('span'); box.className='mg-live'; b.insertBefore(box,b.firstChild); b.classList.add('mg-lv'); }
+    try{
+      const d=galleryDraft(b.dataset.val);
+      const s=(box.clientWidth||180)/F.dw;
+      box.innerHTML='<div class="mg-lvs" style="width:'+F.dw+'px;height:'+F.dh+'px;transform:scale('+s+');background:'+(darkBg(d.type)||CONFIG.fond)+';color:'+CONFIG.texte+'">'+buildHTML(d,CONFIG,0,1)+'</div>';
+    }catch(e){ box.innerHTML=''; }
+  });
+}
+let _lvT=null;
+function scheduleLive(){ clearTimeout(_lvT); _lvT=setTimeout(refreshLive,150); }
+const _buildSlidesBase=buildSlides;
+buildSlides=function(){ const r=_buildSlidesBase.apply(this,arguments); scheduleLive(); return r; };
+window.addEventListener('load',()=>setTimeout(scheduleLive,300));
+window.addEventListener('resize',scheduleLive);
+document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-ptab]')) setTimeout(scheduleLive,60); });
