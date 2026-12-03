@@ -25,6 +25,7 @@ const PAGE_TEXT={
   '3f':{t:['p3f_nom'],x:['p3f_px']}, '3e':{t:['p3e_big'],x:['p3e_txt']}, 'pp':{t:['pp_t'],x:['pp_txt']},
   'im':{t:['im_t'],x:['im_em']}, 'cm':{t:['cm_t1'],x:['cm_t4']}
 };
+const PAGE_TAG={'1m':'p1m_tag','1k':'p1k_tag','1r':'p1r_tag','2g':'p2g_tag','3f':'p3f_tag','3c':'p3c_tag'};
 function textFieldsOf(d){ if(!d) return null; return d.type==='page' ? (PAGE_TEXT[d.variant]||null) : (TEXT_FIELDS[d.type]||null); }
 
 document.getElementById('model').addEventListener('change',e=>{
@@ -43,6 +44,9 @@ document.getElementById('model').addEventListener('change',e=>{
   const mv=(o,keys)=>(keys||[]).map(k=>o[k]).find(x=>x!=null&&String(x).trim()!=='');
   const T0=FOLD?mv(old,FOLD.t):undefined, X0=FOLD?mv(old,FOLD.x):undefined;
   const t1=T0!=null?T0:t0, x1=X0!=null?X0:x0;
+  /* Pastille (tag) des pages : reprise d'un modèle à l'autre comme le titre. */
+  { const tagO=(FOLD&&old.type==='page')?PAGE_TAG[old.variant]:null, tagN=(d.type==='page')?PAGE_TAG[d.variant]:null;
+    if(tagN){ const tv=tagO?mv(old,[tagO]):undefined; if(tv!=null) d[tagN]=tv; } }
   if(FNEW){
     if(t1!=null) (FNEW.t||[]).slice(0,1).forEach(k=>{d[k]=t1;});
     if(x1!=null) (FNEW.x||[]).slice(0,1).forEach(k=>{d[k]=x1;});
