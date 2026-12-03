@@ -52,4 +52,31 @@ pBtn.onclick=function(){
     });
   });
 };
+
+/* Envoyer tout le carrousel : une seule connexion Google, une slide après l'autre. */
+var sbAll=document.createElement('button'); sbAll.type='button'; sbAll.textContent='Envoyer tout le carrousel vers Drive'; sbAll.className=(sb&&sb.className)||''; sbAll.style.cssText='width:100%;margin-bottom:6px;';
+if(sb){sb.parentNode.insertBefore(sbAll,sb);}
+sbAll.onclick=async function(){
+  var orig=cur; hint('Préparation du carrousel…');
+  try{await document.fonts.ready;}catch(e){}
+  jeton(async function(tok,err){
+    if(!tok){hint('Connexion Google refusée : '+err,true);return;}
+    var n=0;
+    try{
+      for(var i=0;i<SLIDES.length;i++){
+        go(i); await new Promise(function(r){setTimeout(r,250);});
+        hint('Envoi '+(i+1)+' / '+SLIDES.length+'…');
+        var slide=document.getElementById('sl'+i);
+        var canvas=await html2canvas(slide,{scale:3,width:FORMATS[CONFIG.format].dw,height:FORMATS[CONFIG.format].dh,useCORS:true,allowTaint:true,backgroundColor:null,logging:false});
+        var blob=await new Promise(function(res){canvas.toBlob(res,'image/png');});
+        var nom='slide-'+String(i+1).padStart(2,'0')+'-'+SLIDES[i].type+'.png';
+        var ok=await envoyer(tok,blob,nom);
+        if(!ok) throw new Error('envoi refusé pour la slide '+(i+1));
+        n++;
+      }
+      hint(n+' slides envoyées dans Drive ✓');
+    }catch(e){hint('Erreur : '+e.message,true);}
+    go(orig);
+  });
+};
 })();
