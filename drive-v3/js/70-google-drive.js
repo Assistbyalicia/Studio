@@ -97,6 +97,30 @@ sbAll.onclick=async function(){
   });
 };
 
+/* Charger la livraison Claude depuis livraison.json. */
+var livZone=document.createElement('div'); livZone.style.cssText='border-top:1px solid #ddd;margin:10px 0 6px;padding-top:10px;';
+var livLbl=document.createElement('div'); livLbl.textContent='Livraison Claude'; livLbl.style.cssText='font-size:11px;font-weight:700;margin-bottom:4px;';
+var livBtn=document.createElement('button'); livBtn.type='button'; livBtn.textContent='⬇ Charger la livraison Claude'; livBtn.style.cssText='width:100%;margin-bottom:4px;';
+var livHint=document.createElement('div'); livHint.style.cssText='font-size:11px;color:#888;';
+livBtn.onclick=async function(){
+  livHint.style.color=''; livHint.textContent='Chargement…';
+  try{
+    var r=await fetch('livraison.json?_='+Date.now());
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    var d=await r.json();
+    if(!d.slides||!d.slides.length){livHint.textContent='Aucune slide dans la livraison.';return;}
+    SLIDES.splice(0,SLIDES.length,...d.slides);
+    if(d.config) Object.assign(CONFIG,d.config);
+    if(typeof buildSlides==='function') buildSlides();
+    if(typeof save==='function') save();
+    livHint.textContent=d.slides.length+' slides chargées ✓';
+    if(d._note) livHint.title=d._note;
+  }catch(e){livHint.style.color='#e05';livHint.textContent='Erreur : '+e.message;}
+};
+livZone.appendChild(livLbl); livZone.appendChild(livBtn); livZone.appendChild(livHint);
+var exportPane=document.querySelector('.ptab-pane[data-pane="export"]');
+if(exportPane) exportPane.insertBefore(livZone,exportPane.firstChild);
+
 /* Nom des fichiers et choix du sous-dossier par semaine. */
 function prefixe(){var v=document.getElementById('gdNom');var n=(v&&v.value.trim())||'slide';try{localStorage.setItem('studio-gdrive-nom',n);}catch(e){}return n.replace(/[\\\/:*?"<>|]/g,'-');}
 var gdNomIn=document.createElement('input'); gdNomIn.id='gdNom'; gdNomIn.placeholder='Nom des fichiers (ex. carrousel-semaine)'; gdNomIn.style.cssText='width:100%;margin:6px 0;font-size:12px;padding:5px 8px;box-sizing:border-box;';
