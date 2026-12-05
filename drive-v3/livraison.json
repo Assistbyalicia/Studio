@@ -2,6 +2,20 @@
   "_note": "Claude met à jour ce fichier avec les publications à valider. Structure : tableau 'publications', chacune avec un titre, une section instagram (slides + legende) et une section linkedin (format + slides/post).",
   "publications": [
     {
+      "titre": "Reel 9 décembre : Tes process, ils sont écrits où ?",
+      "instagram": {
+        "slides": [
+          {
+            "type": "couverture",
+            "titre": "Tes process,",
+            "titleEm": "ils sont écrits où ?",
+            "sub": "Commente PROCESS pour la recevoir"
+          }
+        ],
+        "legende": "Tes process, ils sont écrits où ?\n\nSi tes process vivent dans ta tête, chaque relance ou chaque devis repart de zéro. Tu oublies une étape, tu perds du temps à te souvenir de l'ordre.\n\nUn process, c'est un nom, trois étapes et un responsable. Tu l'écris une fois, dans une seule page, et tu n'as plus à le chercher.\n\nCommente PROCESS en dessous, et je t'envoie la fiche gratuite en message privé.\n\n#process #organisation #entrepreneuriat"
+      }
+    },
+    {
       "titre": "Reel 8 décembre : Mon bureau suréquipé",
       "instagram": {
         "slides": [
