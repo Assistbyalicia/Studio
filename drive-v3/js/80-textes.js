@@ -121,7 +121,14 @@ function makeSection(label, data, reseau, pi){
     btn.style.cssText='width:100%;margin-top:8px;font-size:12px;';
     btn.onclick = function(){
       applySlidesToEditor(slides);
-      showHint('Slides ' + reseau + ' appliquées ✓');
+      var cap = data[capKey] || data.legende || data.post || '';
+      if(cap){
+        CAPTION = cap;
+        var ce = document.getElementById('caption');
+        if(ce) ce.innerText = cap;
+        if(typeof save === 'function') save();
+      }
+      showHint('Slides ' + reseau + ' et légende appliquées ✓');
     };
     wrap.appendChild(btn);
   }
