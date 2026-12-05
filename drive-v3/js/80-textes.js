@@ -164,8 +164,15 @@ function makeSection(label, data, reseau, pi){
     btn.textContent = '→ Appliquer dans l\'éditeur visuel';
     btn.style.cssText='width:100%;margin-top:8px;font-size:12px;';
     btn.onclick = function(){
-      applySlidesToEditor(slides);
-      showHint('Slides ' + reseau + ' appliquées ✓');
+      applySlidesToEditor(slides.map(versEditeur));
+      var cap = data[capKey] || data.legende || data.post || '';
+      if(cap){
+        CAPTION = cap;
+        var ce = document.getElementById('caption');
+        if(ce) ce.innerText = cap;
+        if(typeof save === 'function') save();
+      }
+      showHint('Slides ' + reseau + ' et légende appliquées ✓');
     };
     wrap.appendChild(btn);
   }
@@ -186,6 +193,23 @@ function makeField(label, value, onChange, tag, big){
   el.oninput = function(){ onChange(el.value); };
   row.appendChild(el);
   return row;
+}
+
+/* Traduit une slide de la livraison (couverture/titre) au format de l'éditeur (cover + variant, texte + title). */
+function versEditeur(sl){
+  var t = sl.type;
+  if(t==='couverture' || t==='cover'){
+    var v = sl.variant || 'm01';
+    var o = {type:'cover', variant:v};
+    o[v+'_t'] = sl.titre || sl.title || '';
+    if(sl.titleEm) o[v+'_acc'] = sl.titleEm;
+    if(sl.sub) o[v+'_sub'] = sl.sub;
+    return o;
+  }
+  if(t==='texte'){
+    return {type:'texte', title: sl.titre || sl.title || '', titleEm: sl.titleEm || '', text: sl.text || sl.body || ''};
+  }
+  return Object.assign({}, sl);
 }
 
 function applySlidesToEditor(slides){
