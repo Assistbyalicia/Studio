@@ -227,10 +227,12 @@ termGlobBtn.onclick = function(){
   });
   msg += '\n\nProgramme chaque publication avec la date et l\'heure de Notion correspondante.';
   function aprescopie(){
+    /* Stocker les titres validés pour les filtrer au rechargement */
+    var titresValides = pubs.map(function(p){ return p.titre||''; });
+    try{ localStorage.setItem('studio-livraison-valides', JSON.stringify(titresValides)); }catch(e){}
     currentData.publications = [];
     pane.querySelectorAll('details.sec').forEach(function(el){ el.remove(); });
     termGlobBtn.style.display = 'none';
-    try{ localStorage.setItem('studio-livraison-vide','1'); }catch(e){}
     showHint('Message copié — colle-le dans Claude ✓');
   }
   try{
@@ -249,27 +251,26 @@ loadBtn.onclick = async function(){
   loadBtn.disabled = true;
   loadBtn.textContent = 'Chargement…';
   try{
-    /* Si la livraison a été validée (Terminer cliqué), afficher vide une fois */
-    var vide = false;
-    try{ vide = localStorage.getItem('studio-livraison-vide')==='1'; }catch(e){}
-    if(vide){
-      try{ localStorage.removeItem('studio-livraison-vide'); }catch(e){}
-      currentData = {publications:[]};
-      dateInfo.textContent = '0 publication';
-      renderPubs(currentData);
-      termGlobBtn.style.display = 'none';
-      showHint('Livraison traitée — aucune nouvelle publication.');
-      return;
-    }
     var r = await fetch('livraison.json?_='+Date.now());
     if(!r.ok) throw new Error('HTTP '+r.status);
     var d = await r.json();
+    /* Filtrer les publications déjà validées */
+    var titresValides = [];
+    try{ titresValides = JSON.parse(localStorage.getItem('studio-livraison-valides')||'[]'); }catch(e){}
+    if(titresValides.length){
+      var avant = (d.publications||[]).length;
+      d.publications = (d.publications||[]).filter(function(p){ return titresValides.indexOf(p.titre||'') === -1; });
+      /* Si de nouvelles publications sont arrivées, effacer la liste de validation */
+      if(d.publications.length > 0){
+        try{ localStorage.removeItem('studio-livraison-valides'); }catch(e){}
+      }
+    }
     currentData = d;
     var nb = (d.publications||[]).length;
     dateInfo.textContent = nb + ' publication' + (nb>1?'s':'');
     renderPubs(d);
     termGlobBtn.style.display = nb ? '' : 'none';
-    if(!nb) showHint('Aucune publication dans la livraison.');
+    if(!nb) showHint('Livraison traitée — aucune nouvelle publication.');
     else showHint(nb + ' publication'+(nb>1?'s':'')+' chargée'+(nb>1?'s':'')+' ✓');
   }catch(e){
     showHint('Erreur : '+e.message, true);
