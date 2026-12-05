@@ -5,9 +5,29 @@
       "titre": "Reel 8 décembre : Mon bureau suréquipé",
       "instagram": {
         "slides": [
-          { "type": "couverture", "titre": "Mon bureau", "titleEm": "suréquipé", "sub": "je bosse dans le canapé" }
+          {
+            "type": "couverture",
+            "titre": "Mon bureau",
+            "titleEm": "suréquipé",
+            "sub": "je bosse dans le canapé"
+          }
         ],
         "legende": "J'ai un bureau, je bosse dans le canapé. Ça n'a rien de glamour, mais ça avance. Et toi, tu bosses où ?"
+      }
+    },
+    {
+      "titre": "Semaine EXPRESS (5 décembre) : post LinkedIn",
+      "linkedin": {
+        "format": "visuel-unique",
+        "slides": [
+          {
+            "type": "couverture",
+            "titre": "Tu passes plus de temps à maintenir",
+            "titleEm": "ton organisation ?",
+            "sub": "qu'à l'utiliser"
+          }
+        ],
+        "post": "Tu passes plus de temps à maintenir ton organisation qu'à l'utiliser ?\n\nCe n'est pas un problème de talent. C'est souvent un système qui n'a jamais été posé pour toi.\n\nExpress, c'est un système Notion sur mesure, posé en 7 jours, avec une formation en visio à J7.\n\n290 € TTC.\n\nTu veux savoir si ça colle à ta situation ? Envoie-moi EXPRESS en message privé, et je te réponds.\n\n#Notion #Organisation #Productivité"
       }
     }
   ]
