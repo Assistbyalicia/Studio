@@ -45,50 +45,6 @@ function renderPubs(data){
       block.appendChild(makeSection('💼 LinkedIn', pub.linkedin, 'linkedin', pi));
     }
 
-    /* Bouton Terminer */
-    var termBtn = document.createElement('button');
-    termBtn.type = 'button';
-    termBtn.textContent = '✓ Terminer — visuel envoyé dans Drive';
-    termBtn.style.cssText='width:100%;margin:10px 0 4px;font-size:12px;background:#1a2a14;color:#a8e063;border:1px solid #3a5a24;';
-    termBtn.onclick = (function(pub, block){
-      return function(){
-        /* Construit le message à coller dans Claude */
-        var nom = '';
-        try{ nom = localStorage.getItem('studio-gdrive-nom') || ''; }catch(e){}
-        var nbSlides = (pub.instagram && pub.instagram.slides) ? pub.instagram.slides.length : 0;
-        var fichiers = [];
-        if(nom && nbSlides){
-          for(var k=0; k<nbSlides; k++) fichiers.push(nom + (k>0 ? ' & '+(k+1) : '') + '.png');
-        }
-        var legende = (pub.instagram && pub.instagram.legende) || '';
-        var post = (pub.linkedin && pub.linkedin.post) || '';
-        var msg = 'Le visuel « ' + (pub.titre||'') + ' » est terminé et envoyé dans Drive.';
-        if(fichiers.length) msg += '\n\nFichiers Drive :\n' + fichiers.map(function(f){ return '- '+f; }).join('\n');
-        if(legende) msg += '\n\nLégende Instagram :\n' + legende;
-        if(post) msg += '\n\nPost LinkedIn :\n' + post;
-        msg += '\n\nProgramme avec la date et l\'heure de Notion pour cette publication.';
-        /* Copie dans le presse-papiers */
-        try{
-          navigator.clipboard.writeText(msg).then(function(){
-            showHint('Message copié — colle-le dans Claude ✓');
-          }).catch(function(){
-            var ta = document.createElement('textarea'); ta.value = msg;
-            ta.style.cssText='position:fixed;opacity:0;'; document.body.appendChild(ta);
-            ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-            showHint('Message copié — colle-le dans Claude ✓');
-          });
-        }catch(e){
-          showHint('Copie échouée — message dans la console', true);
-          console.log(msg);
-        }
-        /* Retire la publication de l'UI */
-        block.style.transition = 'opacity 0.4s';
-        block.style.opacity = '0';
-        setTimeout(function(){ block.remove(); }, 400);
-      };
-    })(pub, block);
-    block.appendChild(termBtn);
-
     pane.appendChild(block);
   });
 }
@@ -232,6 +188,46 @@ bar.appendChild(loadBtn);
 bar.appendChild(dateInfo);
 pane.appendChild(bar);
 
+/* ---- Bouton global Terminer ---- */
+var termGlobBtn = document.createElement('button');
+termGlobBtn.type = 'button';
+termGlobBtn.textContent = '✓ Terminer — copier le message de livraison';
+termGlobBtn.style.cssText='width:100%;margin:6px 0 8px;font-size:12px;background:#1a2a14;color:#a8e063;border:1px solid #3a5a24;';
+termGlobBtn.style.display = 'none';
+pane.appendChild(termGlobBtn);
+
+termGlobBtn.onclick = function(){
+  if(!currentData || !(currentData.publications||[]).length){ showHint('Aucune publication chargée.', true); return; }
+  var nom = '';
+  try{ var v=document.getElementById('gdNom'); nom=(v&&v.value.trim())||localStorage.getItem('studio-gdrive-nom')||''; }catch(e){}
+  var pubs = currentData.publications;
+  var msg = 'Les visuels sont terminés et envoyés dans Drive.\n';
+  pubs.forEach(function(pub){
+    var nbSlides = (pub.instagram && pub.instagram.slides) ? pub.instagram.slides.length : 0;
+    msg += '\n---\n« ' + (pub.titre||'sans titre') + ' »';
+    if(nom && nbSlides){
+      var fichiers = [];
+      for(var k=0;k<nbSlides;k++) fichiers.push(nom+(k>0?' & '+(k+1):'')+'.png');
+      msg += '\nFichiers Drive : ' + fichiers.join(', ');
+    }
+    var legende = (pub.instagram && pub.instagram.legende) || '';
+    var post = (pub.linkedin && pub.linkedin.post) || '';
+    if(legende) msg += '\nLégende Instagram :\n' + legende;
+    if(post) msg += '\nPost LinkedIn :\n' + post;
+  });
+  msg += '\n\nProgramme chaque publication avec la date et l\'heure de Notion correspondante.';
+  try{
+    navigator.clipboard.writeText(msg).then(function(){
+      showHint('Message copié — colle-le dans Claude ✓');
+    }).catch(function(){
+      var ta=document.createElement('textarea'); ta.value=msg;
+      ta.style.cssText='position:fixed;opacity:0;'; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      showHint('Message copié — colle-le dans Claude ✓');
+    });
+  }catch(e){ showHint('Copie échouée.', true); console.log(msg); }
+};
+
 var currentData = null;
 
 loadBtn.onclick = async function(){
@@ -245,6 +241,7 @@ loadBtn.onclick = async function(){
     var nb = (d.publications||[]).length;
     dateInfo.textContent = nb + ' publication' + (nb>1?'s':'');
     renderPubs(d);
+    termGlobBtn.style.display = nb ? '' : 'none';
     if(!nb) showHint('Aucune publication dans la livraison.');
     else showHint(nb + ' publication'+(nb>1?'s':'')+' chargée'+(nb>1?'s':'')+' ✓');
   }catch(e){
