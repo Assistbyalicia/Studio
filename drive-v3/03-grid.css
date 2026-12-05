@@ -1,0 +1,4 @@
+.mg-tab{border-radius:6px !important;}
+.mg-tab.active{background:#caff00 !important;border-color:#caff00 !important;color:#111 !important;}
+.mg-panel{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;}
+.mg-panel .mg-grp{grid-column:1/-1;}

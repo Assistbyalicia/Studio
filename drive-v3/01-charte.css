@@ -1,0 +1,92 @@
+@font-face{font-family:'Montserrat';font-weight:400;font-style:normal;font-display:swap;src:url(assets/fbe5ca0a2f8b.woff2) format('woff2');}
+@font-face{font-family:'Montserrat';font-weight:700;font-style:normal;font-display:swap;src:url(assets/9fb8ef5b3197.woff2) format('woff2');}
+@font-face{font-family:'Montserrat';font-weight:800;font-style:normal;font-display:swap;src:url(assets/a489af40bd82.woff2) format('woff2');}
+@font-face{font-family:'Montserrat';font-weight:900;font-style:normal;font-display:swap;src:url(assets/988b4c3eb0f6.woff2) format('woff2');}
+@font-face{font-family:'League Spartan';font-weight:700;font-style:normal;font-display:swap;src:url(assets/17d69e08fa46.woff2) format('woff2');}
+@font-face{font-family:'League Spartan';font-weight:800;font-style:normal;font-display:swap;src:url(assets/35eafafffa28.woff2) format('woff2');}
+@font-face{font-family:'Satisfy';font-weight:400;font-style:normal;font-display:swap;src:url(assets/2934509f712b.woff2) format('woff2');}
+.slide{font-family:'Montserrat',system-ui,Arial,sans-serif;}
+.cover-title,.s-title,.cta-title,.liste-title,.avap-title,.mb-title,.process-title,.process-step-title,.stat-num{font-family:'League Spartan',system-ui,Arial,sans-serif;}
+.mot-fort{font-family:'Satisfy',cursive;color:#c4fa07;}
+.s-title em{color:#ff4757 !important;}
+
+/* ===== Mes couvertures (27/11/2026) ===== */
+.m-cov *{box-sizing:border-box;text-wrap-style:auto !important;}
+.m-surligne{background-color:var(--c-acc);color:var(--c-fond);padding:0 12px .12em;}
+.m-surligne.m-ligne{-webkit-box-decoration-break:clone;box-decoration-break:clone;}
+.m-photo-20 img{object-position:center 20% !important;}
+.m-sorc{flex:1;box-sizing:border-box;border:3px dashed rgba(255,255,255,.45);border-bottom:none;border-radius:16px 16px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:26px;line-height:1.5;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);}
+.m-sorc span{font-size:20px;letter-spacing:.04em;text-transform:none;}
+
+/* ===== Mes pages intérieures : fond uni, une idée par page, ni quadrillage ni motif ===== */
+.slide:is(.layout-texte,.layout-liste,.layout-process,.layout-checklist,.layout-citation,.layout-stat,.m-cta).ia-grid::before{display:none !important;}
+.slide:is(.layout-texte,.layout-liste,.layout-process,.layout-checklist,.layout-citation,.layout-stat) .s-top{justify-content:center;padding-top:37px;}
+.slide:is(.layout-texte,.layout-liste,.layout-process,.layout-checklist,.layout-citation,.layout-stat) .s-num{color:var(--c-acc2) !important;font-size:9px;font-weight:700;letter-spacing:.14em;}
+.slide:is(.layout-texte,.layout-liste,.layout-process,.layout-checklist,.layout-citation,.layout-stat,.m-cta) .s-bot{border-top:none !important;padding:0 30px 20px;}
+.slide:is(.layout-texte,.layout-liste,.layout-process,.layout-checklist,.layout-citation,.layout-stat,.m-cta) .s-dots{display:none;}
+.slide:is(.layout-texte,.layout-liste,.layout-process,.layout-checklist,.layout-citation,.layout-stat,.m-cta) .s-handle{opacity:1;font-size:8px;font-weight:800;letter-spacing:.04em;}
+.slide.layout-texte .s-title{font-size:41px;line-height:1;text-transform:uppercase;letter-spacing:0;}
+.slide.layout-texte .s-text{font-size:13px;font-weight:400;line-height:1.4;max-width:262px;margin-top:4px;}
+.slide:is(.layout-liste,.layout-checklist) .liste-title,.slide.layout-process .process-title{font-size:32px;line-height:1.02;text-transform:uppercase;letter-spacing:0;margin-bottom:12px;}
+
+/* Page « Texte » des pages graphiques (bouton « + Slide » et « Répartir en slides ») */
+.slide .pgx.m-int{position:relative;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;padding:110px 90px 60px;background:var(--c-fond);color:var(--c-ink);font-family:var(--f-txt);}
+.m-int-leg{font-weight:700;font-size:26px;line-height:1.3;letter-spacing:.14em;color:var(--c-acc2);}
+.m-int-corps{flex:1;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.m-int-titre{font-family:var(--f-titre);font-weight:800;font-size:124px;line-height:.96;text-transform:uppercase;}
+.m-int-texte{margin-top:50px;max-width:780px;font-size:38px;line-height:1.35;}
+.m-int-sig{align-self:flex-start;display:flex;align-items:center;font-weight:800;font-size:24px;line-height:1.2;letter-spacing:.04em;}
+
+/* ===== Mon appel à l'action : titre en haut à gauche, sorcière en bas à droite ===== */
+.slide.m-cta .s-top{display:none;}
+.slide.m-cta > div:not(.s-top):not(.s-bot):not(.m-sorc){justify-content:flex-start !important;align-items:flex-start !important;text-align:left !important;padding:34px 30px 0 !important;gap:12px !important;}
+.slide.m-cta .cta-title{font-size:36px;line-height:1.1;text-transform:uppercase;letter-spacing:0;}
+.slide.m-cta .cta-sub{font-size:12px;font-weight:400;line-height:1.45;max-width:128px;margin-top:6px;}
+.slide.m-cta .cta-btn,.slide.m-cta > div:not(.s-top):not(.s-bot):not(.m-sorc) > span:not(.cta-handle){max-width:132px;}
+.slide.m-cta .cta-btn{color:var(--c-fond) !important;box-shadow:none !important;font-size:10px;font-weight:800;line-height:1.35;text-transform:uppercase;letter-spacing:.04em;padding:9px 14px;border-radius:18px;margin-top:2px;}
+.slide.m-cta .cta-title mark{background:var(--c-acc) !important;color:var(--c-fond);border-radius:999px;box-shadow:none !important;padding:0 .22em;}
+.slide.m-cta .cta-title mark::before,.slide.m-cta .cta-title mark::after{display:none;}
+.slide .m-sorc.m-sorc-cta{position:absolute;right:14px;bottom:0;width:174px;height:52%;flex:none;border-width:1px;border-radius:6px 6px 0 0;font-size:9px;}
+.slide .m-sorc.m-sorc-cta span{font-size:7px;}
+
+/* ===== Mes stories (30/11/2026) : modèles m12 à m21 ===== */
+.m-story .m-st-titre{display:block;font-family:var(--f-titre);font-weight:800;text-transform:uppercase;overflow-wrap:break-word;}
+.m-cov.m-story .m-st-titre,.m-cov.m-story .m-st-titre *{text-wrap-style:balance !important;}
+.m-story .m-st-ligne{display:block;}
+.m-story .m-st-hl{background-color:var(--c-acc);color:var(--c-fond);padding:.14em 14px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone;}
+.m-story .m-st-blanc{background-color:#fff;color:var(--c-fond);padding:.14em 14px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone;}
+/* pastille en ligne : sa hauteur suit les lettres, comme sur la maquette */
+.m-story .m-st-pill{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:var(--pill-bg,var(--c-acc));color:var(--c-fond);border-radius:999px;padding:.12em 34px 0;}
+.m-story .m-st-corail{color:var(--c-acc2);}
+.m-story .m-st-etiq{display:inline-block;background:var(--pill-bg,var(--c-acc));color:var(--c-fond);border-radius:999px;padding:12px 34px;font-weight:800;font-size:30px;line-height:normal;letter-spacing:.06em;text-transform:uppercase;}
+.m-story .m-st-sous{display:block;font-weight:700;line-height:1.38;}
+.m-story .m-st-motcle{background:var(--c-acc);color:var(--c-fond);border-radius:999px;padding:2px 22px;font-weight:900;white-space:nowrap;}
+.m-story .m-st-prix{display:block;font-family:var(--f-titre);font-weight:800;font-size:230px;line-height:1;text-transform:uppercase;color:var(--c-acc);white-space:nowrap;}
+.m-zone{width:100%;height:100%;box-sizing:border-box;border:3px dashed rgba(255,255,255,.5);border-radius:24px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-weight:700;font-size:28px;line-height:1.5;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75);}
+.m-zone-options{margin-top:22px;text-transform:none;letter-spacing:0;font-size:36px;line-height:1.7;}
+
+/* ===== Mes pages intérieures et mon appel à l'action en story (9:16) : une idée par page,
+   ni quadrillage ni motif, ni @ ni numéro ===== */
+.slide.m-story-int{background:var(--m-fond-int) center/100% 100% no-repeat;}
+.slide.m-story-cta{background:var(--m-fond-cta) center/100% 100% no-repeat;}
+.slide:is(.m-story-int,.m-story-cta).ia-grid::before{display:none !important;}
+.slide:is(.m-story-int,.m-story-cta) .s-top,.slide:is(.m-story-int,.m-story-cta) .s-bot{display:none !important;}
+.slide.m-story-int:not(.layout-page) > div:not(.s-top):not(.s-bot){padding:0 30px !important;}
+.slide.layout-texte.m-story-int .s-title{font-size:36px;line-height:1.22;text-align:center;}
+.slide.layout-texte.m-story-int .s-title em{font-style:normal;}
+/* le surlignage se pose sur le texte lui-même : ligne par ligne, à l'écran comme à l'export */
+.slide.layout-texte.m-story-int .s-title em [data-path]{background-color:var(--c-acc);color:var(--c-fond);padding:.14em 5px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone;}
+.slide.layout-texte.m-story-int .s-text{font-size:16.5px;font-weight:700;line-height:1.38;max-width:273px;margin:7px auto 0;text-align:center;}
+.slide .pgx.m-int:has(.m-int-corps) .m-int-corps{min-width:0;}
+.slide.m-story-int .pgx.m-int{background:transparent;padding:250px 90px;}
+.slide.m-story-int .m-int-leg,.slide.m-story-int .m-int-sig{display:none;}
+.slide.m-story-int .m-int-titre{font-size:108px;line-height:1.22;}
+.slide.m-story-int .m-int-titre [data-path="ptx_em"]{background-color:var(--c-acc);color:var(--c-fond);padding:.14em 14px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone;}
+.slide.m-story-int .m-int-texte{font-size:50px;font-weight:700;margin-top:60px;max-width:820px;}
+.slide.m-cta.m-story-cta > div:not(.s-top):not(.s-bot):not(.m-sorc){justify-content:center !important;align-items:center !important;text-align:center !important;padding:0 30px !important;gap:20px !important;}
+.slide.m-cta.m-story-cta .cta-title{font-size:37px;line-height:1.22;}
+.slide.m-cta.m-story-cta .cta-sub{font-size:18px;font-weight:700;line-height:1.38;max-width:273px;margin-top:0;}
+.slide.m-cta.m-story-cta .cta-btn,.slide.m-cta.m-story-cta > div:not(.s-top):not(.s-bot):not(.m-sorc) > span:not(.cta-handle){max-width:273px;}
+.slide.m-cta.m-story-cta .cta-btn{font-size:13px;padding:11px 20px;border-radius:999px;}
+.slide.m-cta.m-story-cta .cta-handle,.slide.m-cta.m-story-cta .cta-title > em{display:none !important;}
+.slide.m-cta.m-story-cta.m-sans-motcle .cta-btn{display:none !important;}

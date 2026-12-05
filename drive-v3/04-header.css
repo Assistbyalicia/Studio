@@ -1,0 +1,6 @@
+.ptabs{position:fixed;top:0;left:0;right:0;z-index:60;background:#111;margin:0;padding:10px 16px;border-radius:0;flex-wrap:nowrap;overflow-x:auto;}
+.ptab{flex:0 0 auto;}
+.wrapper{padding-top:58px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;max-width:100vw;box-sizing:border-box;}
+.wrapper>*{max-width:100%;}
+body.tab-export .wrapper>*:not(.panel):not(.rightcol){position:static !important;left:auto !important;}
+body.tab-export .rightcol{display:none !important;}
