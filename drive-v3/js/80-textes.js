@@ -228,7 +228,7 @@ termGlobBtn.onclick = function(){
   msg += '\n\nProgramme chaque publication avec la date et l\'heure de Notion correspondante.';
   function aprescopie(){
     currentData.publications = [];
-    renderPubs(currentData);
+    pane.querySelectorAll('details.sec').forEach(function(el){ el.remove(); });
     termGlobBtn.style.display = 'none';
     showHint('Message copié — colle-le dans Claude ✓');
   }
