@@ -1,4 +1,14 @@
 {
   "_note": "Claude met à jour ce fichier avec les publications à valider. Structure : tableau 'publications', chacune avec un titre, une section instagram (slides + legende) et une section linkedin (format + slides/post).",
-  "publications": []
+  "publications": [
+    {
+      "titre": "Reel 8 décembre : Mon bureau suréquipé",
+      "instagram": {
+        "slides": [
+          { "type": "couverture", "titre": "Mon bureau", "titleEm": "suréquipé", "sub": "je bosse dans le canapé" }
+        ],
+        "legende": "J'ai un bureau, je bosse dans le canapé. Ça n'a rien de glamour, mais ça avance. Et toi, tu bosses où ?"
+      }
+    }
+  ]
 }
