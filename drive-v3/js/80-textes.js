@@ -17,7 +17,12 @@ function showHint(msg, err){
 
 /* ---- Rendu des publications ---- */
 function renderPubs(data){
+  var hint = document.getElementById('txtHint');
+  var bar = pane.querySelector('div[style*="display:flex"]');
   pane.innerHTML = '';
+  if(hint) pane.appendChild(hint);
+  if(bar) pane.appendChild(bar);
+  pane.appendChild(termGlobBtn);
   var pubs = (data && Array.isArray(data.publications)) ? data.publications : [];
 
   if(!pubs.length){
