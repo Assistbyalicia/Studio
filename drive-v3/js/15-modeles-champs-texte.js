@@ -174,7 +174,8 @@ document.getElementById('dlPng').onclick=async()=>{
   try{
     await document.fonts.ready;
     const canvas=await html2canvas(slide,{scale:3,width:FORMATS[CONFIG.format].dw,height:FORMATS[CONFIG.format].dh,useCORS:true,allowTaint:true,backgroundColor:null,logging:false});
-    const a=document.createElement('a');a.download='slide-'+String(cur+1).padStart(2,'0')+'-'+SLIDES[cur].type+'.png';a.href=canvas.toDataURL('image/png');a.click();
+    var dlNom=(()=>{try{var v=document.getElementById('gdNom');return(v&&v.value.trim())||localStorage.getItem('studio-gdrive-nom')||'slide';}catch(e){return'slide';}})().replace(/[\\\/:*?"<>|]/g,'-');
+    const a=document.createElement('a');a.download=dlNom+(cur>0?' & '+(cur+1):'')+'.png';a.href=canvas.toDataURL('image/png');a.click();
     confirmEl.textContent='✓ '+canvas.width+' × '+canvas.height+' px';
   }catch(e){confirmEl.textContent='Erreur : '+e.message;}
   btn.disabled=false;btn.textContent='⬇ Seulement cette slide (PNG)';
@@ -203,7 +204,8 @@ document.getElementById('dlAll').onclick=async()=>{
     for(let i=0;i<SLIDES.length;i++){
       go(i); await new Promise(r=>setTimeout(r,140));
       const canvas=await html2canvas(document.getElementById('sl'+i),{scale:3,width:FORMATS[CONFIG.format].dw,height:FORMATS[CONFIG.format].dh,backgroundColor:null,useCORS:true,allowTaint:true,logging:false});
-      const a=document.createElement('a');a.download='slide-'+String(i+1).padStart(2,'0')+'-'+SLIDES[i].type+'.png';a.href=canvas.toDataURL('image/png');a.click();
+      var dlNomAll=(()=>{try{var v=document.getElementById('gdNom');return(v&&v.value.trim())||localStorage.getItem('studio-gdrive-nom')||'slide';}catch(e){return'slide';}})().replace(/[\\\/:*?"<>|]/g,'-');
+      const a=document.createElement('a');a.download=dlNomAll+(i>0?' & '+(i+1):'')+'.png';a.href=canvas.toDataURL('image/png');a.click();
       btn.textContent='Génération '+(i+1)+'/'+SLIDES.length+'...';
       await new Promise(r=>setTimeout(r,300));
     }
