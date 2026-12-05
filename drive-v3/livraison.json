@@ -29,6 +29,65 @@
         ],
         "post": "Tu passes plus de temps à maintenir ton organisation qu'à l'utiliser ?\n\nCe n'est pas un problème de talent. C'est souvent un système qui n'a jamais été posé pour toi.\n\nExpress, c'est un système Notion sur mesure, posé en 7 jours, avec une formation en visio à J7.\n\n290 € TTC.\n\nTu veux savoir si ça colle à ta situation ? Envoie-moi EXPRESS en message privé, et je te réponds.\n\n#Notion #Organisation #Productivité"
       }
+    },
+    {
+      "titre": "Winter is coming (6 décembre) : post LinkedIn",
+      "linkedin": {
+        "format": "visuel-unique",
+        "slides": [
+          {
+            "type": "couverture",
+            "titre": "Winter is coming,",
+            "titleEm": "ton système, il est prêt ?",
+            "sub": "le meilleur moment, c'est avant le rush"
+          }
+        ],
+        "post": "Les Stark l'ont dit, tout le monde se moquait.\n\nWinter is coming, et ton système, il est prêt ?\n\nLe meilleur moment pour poser ton organisation, c'est avant le rush.\n\nTon organisation tient, ou tu la rattrapes à chaque rush ? Dis-le-moi en commentaire.\n\n#Notion #Organisation #Productivité"
+      }
+    },
+    {
+      "titre": "Ce que le client voit (7 décembre) : carrousel LinkedIn",
+      "linkedin": {
+        "format": "carrousel",
+        "slides": [
+          {
+            "type": "couverture",
+            "titre": "Ton client voit ton",
+            "titleEm": "résultat.",
+            "sub": "Il ne voit jamais ce qu'il y a derrière."
+          },
+          {
+            "type": "texte",
+            "titre": "Les relances, les dossiers, les rappels :",
+            "titleEm": "tout ça se passe en coulisses",
+            "text": "Et ça prend du temps."
+          },
+          {
+            "type": "texte",
+            "titre": "Quand tout tient dans ta mémoire,",
+            "titleEm": "le jour où tu t'absentes",
+            "text": "le dossier attend."
+          },
+          {
+            "type": "texte",
+            "titre": "Tu n'as pas besoin de tout reprendre.",
+            "text": "Note les trois étapes que tu refais chaque semaine."
+          },
+          {
+            "type": "texte",
+            "titre": "Ça suffit pour voir",
+            "titleEm": "où tu perds du temps.",
+            "text": "Tu refais quoi chaque semaine sans y penser ?"
+          },
+          {
+            "type": "texte",
+            "titre": "Commente",
+            "titleEm": "AUDIT",
+            "text": "Je t'envoie le modèle pour repérer ces étapes."
+          }
+        ],
+        "post": "Ton client voit ton résultat. Il ne voit jamais ce qu'il y a derrière.\n\nLes relances, les dossiers, les rappels : tout ça se passe en coulisses. Et ça prend du temps.\n\nTu refais quoi chaque semaine sans y penser ? Commente AUDIT, je t'envoie le modèle pour repérer ces étapes.\n\n#Notion #Organisation #Productivité"
+      }
     }
   ]
 }
