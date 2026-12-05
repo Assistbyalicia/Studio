@@ -33,7 +33,7 @@ document.getElementById('gdSend').onclick=async function(){
     var slide=document.getElementById('sl'+cur);
     var canvas=await html2canvas(slide,{scale:3,width:FORMATS[CONFIG.format].dw,height:FORMATS[CONFIG.format].dh,useCORS:true,allowTaint:true,backgroundColor:null,logging:false});
     var blob=await new Promise(function(res){canvas.toBlob(res,'image/png');});
-    var nom=prefixe()+'-'+String(cur+1).padStart(2,'0')+'-'+SLIDES[cur].type+'.png';
+    var nom=prefixe()+(cur>0?' & '+(cur+1):'')+'.png';
     hint('Ouverture de la fenêtre Google…');
     jeton(async function(tok,err){
       if(!tok){hint('Connexion Google refusée : '+err,true);return;}
@@ -86,7 +86,7 @@ sbAll.onclick=async function(){
         var slide=document.getElementById('sl'+i);
         var canvas=await html2canvas(slide,{scale:3,width:FORMATS[CONFIG.format].dw,height:FORMATS[CONFIG.format].dh,useCORS:true,allowTaint:true,backgroundColor:null,logging:false});
         var blob=await new Promise(function(res){canvas.toBlob(res,'image/png');});
-        var nom=prefixe()+'-'+String(i+1).padStart(2,'0')+'-'+SLIDES[i].type+'.png';
+        var nom=prefixe()+(i>0?' & '+(i+1):'')+'.png';
         var ok=await envoyer(tok,blob,nom);
         if(!ok) throw new Error('envoi refusé pour la slide '+(i+1));
         n++;
