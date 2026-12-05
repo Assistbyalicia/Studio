@@ -230,6 +230,7 @@ termGlobBtn.onclick = function(){
     currentData.publications = [];
     pane.querySelectorAll('details.sec').forEach(function(el){ el.remove(); });
     termGlobBtn.style.display = 'none';
+    try{ localStorage.setItem('studio-livraison-vide','1'); }catch(e){}
     showHint('Message copié — colle-le dans Claude ✓');
   }
   try{
@@ -248,6 +249,18 @@ loadBtn.onclick = async function(){
   loadBtn.disabled = true;
   loadBtn.textContent = 'Chargement…';
   try{
+    /* Si la livraison a été validée (Terminer cliqué), afficher vide une fois */
+    var vide = false;
+    try{ vide = localStorage.getItem('studio-livraison-vide')==='1'; }catch(e){}
+    if(vide){
+      try{ localStorage.removeItem('studio-livraison-vide'); }catch(e){}
+      currentData = {publications:[]};
+      dateInfo.textContent = '0 publication';
+      renderPubs(currentData);
+      termGlobBtn.style.display = 'none';
+      showHint('Livraison traitée — aucune nouvelle publication.');
+      return;
+    }
     var r = await fetch('livraison.json?_='+Date.now());
     if(!r.ok) throw new Error('HTTP '+r.status);
     var d = await r.json();
