@@ -226,14 +226,18 @@ termGlobBtn.onclick = function(){
     if(post) msg += '\nPost LinkedIn :\n' + post;
   });
   msg += '\n\nProgramme chaque publication avec la date et l\'heure de Notion correspondante.';
+  function aprescopie(){
+    currentData.publications = [];
+    renderPubs(currentData);
+    termGlobBtn.style.display = 'none';
+    showHint('Message copié — colle-le dans Claude ✓');
+  }
   try{
-    navigator.clipboard.writeText(msg).then(function(){
-      showHint('Message copié — colle-le dans Claude ✓');
-    }).catch(function(){
+    navigator.clipboard.writeText(msg).then(aprescopie).catch(function(){
       var ta=document.createElement('textarea'); ta.value=msg;
       ta.style.cssText='position:fixed;opacity:0;'; document.body.appendChild(ta);
       ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-      showHint('Message copié — colle-le dans Claude ✓');
+      aprescopie();
     });
   }catch(e){ showHint('Copie échouée.', true); console.log(msg); }
 };
