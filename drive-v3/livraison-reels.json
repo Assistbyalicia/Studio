@@ -1,4 +1,21 @@
 {
   "_note": "Claude met à jour ce fichier avec les réels à valider.",
-  "reels": []
+  "reels": [
+    {
+      "titre": "Mon bureau suréquipé",
+      "script": "Je bosse dans le canapé... avec un bureau de ministre à côté.",
+      "legende": "Mon bureau suréquipé, je bosse dans le canapé 🛋️\n\nParce qu'avoir le bon setup ne veut pas dire s'en servir.\n\nToi aussi ? 👇\n\n#entrepreneuriat #organisation #freelance #travail #productivité",
+      "post": "On investit dans le bon matériel, les bons outils, le bon setup.\n\nEt au final on bosse depuis le canapé.\n\nParce que c'est là qu'on est bien.",
+      "couverture": {
+        "slides": [
+          {
+            "type": "couverture",
+            "variant": "m01",
+            "titre": "Mon bureau suréquipé",
+            "titleEm": "je bosse dans le canapé"
+          }
+        ]
+      }
+    }
+  ]
 }
