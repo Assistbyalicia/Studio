@@ -24,7 +24,7 @@ async function dossier(token,nom,parent){
   if(id){try{localStorage.setItem(ck,id);}catch(e){}}
   return id;
 }
-async function envoyer(token,blob,nom){var creer=localStorage.getItem('studio-gdrive-creer')==='1'; var fid=localStorage.getItem('studio-gdrive-folder-id'); var cible; if(creer){ cible = fid ? await dossier(token,dossierNom(),fid) : await dossier(token,dossierNom(),'root'); } else { cible = fid || await dossier(token,dossierNom(),'root'); } var meta={name:nom,mimeType:'image/png'};if(cible)meta.parents=[cible];var body=new FormData();body.append('metadata',new Blob([JSON.stringify(meta)],{type:'application/json'}));body.append('file',blob,nom);var r=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',{method:'POST',headers:{Authorization:'Bearer '+token},body:body});if(!r.ok){var tx=await r.text();throw new Error('Drive '+r.status+' : '+tx.slice(0,160));}return true;}
+async function envoyer(token,blob,nom){var creer=localStorage.getItem('studio-gdrive-creer')==='1'; var fid=localStorage.getItem('studio-gdrive-folder-id'); var cible; if(creer){ cible = fid ? await dossier(token,dossierNom(),fid) : await dossier(token,dossierNom(),'root'); } else { cible = fid || await dossier(token,dossierNom(),'root'); } var meta={name:nom,mimeType:'image/png'};if(cible)meta.parents=[cible];var body=new FormData();body.append('metadata',new Blob([JSON.stringify(meta)],{type:'application/json'}));body.append('file',blob,nom);var r=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{Authorization:'Bearer '+token},body:body});if(!r.ok){var tx=await r.text();throw new Error('Drive '+r.status+' : '+tx.slice(0,160));}var rj=await r.json();return rj.id||true;}
 function jetonBrut(cb){function lancer(){try{var c=google.accounts.oauth2.initTokenClient({client_id:cid(),scope:'https://www.googleapis.com/auth/drive.file',callback:function(r){r.error?cb(null,r.error):cb(r.access_token);}});c.requestAccessToken();}catch(e){cb(null,String(e));}}if(window.google&&google.accounts){lancer();return;}var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=lancer;s.onerror=function(){cb(null,'Impossible de charger Google.');};document.head.appendChild(s);}
 document.getElementById('gdSend').onclick=async function(){
   var btn=this; hint('Génération de la slide…');
@@ -37,7 +37,7 @@ document.getElementById('gdSend').onclick=async function(){
     hint('Ouverture de la fenêtre Google…');
     jeton(async function(tok,err){
       if(!tok){hint('Connexion Google refusée : '+err,true);return;}
-      try{var ok=await envoyer(tok,blob,nom);hint(ok?'Envoyée dans Drive (dossier « visuels claude ») ✓':'Échec de l\'envoi vers Drive.',!ok);}
+      try{var fid=await envoyer(tok,blob,nom);if(fid){var urls={};try{urls=JSON.parse(localStorage.getItem('studio-gdrive-last-urls')||'{}');}catch(e){}urls[nom]='https://drive.google.com/file/d/'+fid+'/view';try{localStorage.setItem('studio-gdrive-last-urls',JSON.stringify(urls));}catch(e){}hint('Envoyée dans Drive ✓');}else{hint('Échec de l\'envoi vers Drive.',true);}}
       catch(e){hint('Erreur : '+e.message,true);}
     });
   }catch(e){hint('Erreur : '+e.message,true);}
@@ -78,7 +78,7 @@ sbAll.onclick=async function(){
   try{await document.fonts.ready;}catch(e){}
   jeton(async function(tok,err){
     if(!tok){hint('Connexion Google refusée : '+err,true);return;}
-    var n=0;
+    var n=0; var urlMap={};
     try{
       for(var i=0;i<SLIDES.length;i++){
         go(i); await new Promise(function(r){setTimeout(r,250);});
@@ -87,10 +87,12 @@ sbAll.onclick=async function(){
         var canvas=await html2canvas(slide,{scale:3,width:FORMATS[CONFIG.format].dw,height:FORMATS[CONFIG.format].dh,useCORS:true,allowTaint:true,backgroundColor:null,logging:false});
         var blob=await new Promise(function(res){canvas.toBlob(res,'image/png');});
         var nom=prefixe()+(i>0?' & '+(i+1):'')+'.png';
-        var ok=await envoyer(tok,blob,nom);
-        if(!ok) throw new Error('envoi refusé pour la slide '+(i+1));
+        var fid=await envoyer(tok,blob,nom);
+        if(!fid) throw new Error('envoi refusé pour la slide '+(i+1));
+        if(typeof fid==='string') urlMap[nom]='https://drive.google.com/file/d/'+fid+'/view';
         n++;
       }
+      try{localStorage.setItem('studio-gdrive-last-urls',JSON.stringify(urlMap));}catch(e){}
       hint(n+' slides envoyées dans Drive ✓');
     }catch(e){hint('Erreur : '+e.message,true);}
     go(orig);
