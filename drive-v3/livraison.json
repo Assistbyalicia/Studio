@@ -92,15 +92,7 @@
     {
       "titre": "Mon bureau suréquipé (8 décembre) : post LinkedIn",
       "linkedin": {
-        "format": "visuel-unique",
-        "slides": [
-          {
-            "type": "couverture",
-            "titre": "Mon bureau",
-            "titleEm": "suréquipé,",
-            "sub": "je bosse dans le canapé"
-          }
-        ],
+        "format": "post-texte",
         "post": "J'ai un bureau, je bosse dans le canapé.\n\nÇa n'a rien de glamour, mais ça avance.\n\nEt toi, tu bosses où ?\n\n#Notion #Organisation #Productivité"
       }
     }
