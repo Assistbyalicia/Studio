@@ -205,6 +205,8 @@ termGlobBtn.onclick = function(){
   if(!currentData || !(currentData.publications||[]).length){ showHint('Aucune publication chargée.', true); return; }
   var nom = '';
   try{ var v=document.getElementById('gdNom'); nom=(v&&v.value.trim())||localStorage.getItem('studio-gdrive-nom')||''; }catch(e){}
+  var urlMap = {};
+  try{ urlMap=JSON.parse(localStorage.getItem('studio-gdrive-last-urls')||'{}'); }catch(e){}
   var pubs = currentData.publications;
   var msg = 'Les visuels sont terminés et envoyés dans Drive.\n';
   pubs.forEach(function(pub){
@@ -212,8 +214,11 @@ termGlobBtn.onclick = function(){
     msg += '\n---\n« ' + (pub.titre||'sans titre') + ' »';
     if(nom && nbSlides){
       var fichiers = [];
-      for(var k=0;k<nbSlides;k++) fichiers.push(nom+(k>0?' & '+(k+1):'')+'.png');
-      msg += '\nFichiers Drive : ' + fichiers.join(', ');
+      for(var k=0;k<nbSlides;k++){
+        var fn=nom+(k>0?' & '+(k+1):'')+'.png';
+        fichiers.push(urlMap[fn] ? fn+' → '+urlMap[fn] : fn);
+      }
+      msg += '\nFichiers Drive : ' + fichiers.join('\n');
     }
     var legende = (pub.instagram && pub.instagram.legende) || '';
     var post = (pub.linkedin && pub.linkedin.post) || '';
