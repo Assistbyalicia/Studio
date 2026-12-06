@@ -64,3 +64,4 @@ body:has(.ptab.active[data-ptab="photos"]) .wrapper>.rightcol{display:flex !impo
 .rightcol .photo-bloc{display:none;}
 body:has(.ptab.active[data-ptab="photos"]) .rightcol>.photo-bloc{display:block !important;}
 body:has(.ptab.active[data-ptab="photos"]) .rightcol>:not(.photo-bloc){display:none !important;}
+html body:has(.ptab.active[data-ptab="photos"]) .rightcol #secBloc,html body:has(.ptab.active[data-ptab="photos"]) .rightcol #blkBtns{display:none !important;}
