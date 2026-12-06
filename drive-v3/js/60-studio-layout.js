@@ -50,3 +50,9 @@ var cb=document.querySelector('.caption-box'),ex=document.querySelector('.ptab-p
   var hint=[].slice.call(pane.querySelectorAll('p.hint')).find(function(p){return /La photo ou la vidéo/.test(p.textContent);}); if(hint) b1.appendChild(hint);
   pane.querySelectorAll('details.sec, hr.sep').forEach(function(x){ if(!x.querySelector('input,select,button')) x.style.display='none'; else if(!x.querySelector('.row')) x.style.display='none'; });
 })();
+
+/* Libellés au-dessus des champs fichier de l'onglet Photos */
+(function(){
+  var libs={phAdd:'Ajouter à ma bibliothèque (pour plus tard)', bgFile:'Mettre en fond de la slide en cours', elFile:'Ajouter un élément décoratif sur la slide', avFile:'Photo de profil (fichier)'};
+  Object.keys(libs).forEach(function(id){var el=document.getElementById(id); if(!el||!el.parentNode) return; var t=document.createElement('div'); t.textContent=libs[id]; t.style.cssText='font-size:11px;font-weight:700;color:#e5e5e5;margin:4px 0 2px;'; el.parentNode.insertBefore(t,el);});
+})();
