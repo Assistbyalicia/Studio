@@ -105,6 +105,7 @@ pBtn.onclick=function(){
 var sbAll=document.createElement('button'); sbAll.type='button'; sbAll.textContent='Envoyer toutes les slides en PNG vers Drive'; sbAll.className=(sb&&sb.className)||''; sbAll.style.cssText='width:100%;margin-bottom:6px;';
 if(sb){sb.parentNode.insertBefore(sbAll,sb);}
 if(sbAll.parentNode){sbAll.parentNode.insertBefore(sbPdf,sbAll.nextSibling);}
+sbPdf.className=sbAll.className; sbPdf.style.cssText=sbAll.style.cssText;
 sbAll.onclick=async function(){
   var orig=cur; hint('Préparation du carrousel…');
   try{await document.fonts.ready;}catch(e){}
