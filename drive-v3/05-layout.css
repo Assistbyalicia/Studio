@@ -50,3 +50,5 @@ body:has(.ptab.active[data-ptab="textes"]) .rightcol>:not(#blkRow):not(#secBloc)
 #blkRow button{min-height:34px;}
 /* Onglet Réglages : colonne de droite visible (bloc sélectionné, calques, légende) */
 body:has(.ptab.active[data-ptab="reglages"]) .wrapper>.rightcol{display:flex !important;position:static !important;left:auto !important;}
+/* Réglages du texte (Bloc sélectionné) : dans la colonne de droite, visibles dans Textes et Réglages */
+html body .rightcol #secBloc{display:block !important;position:static !important;}
