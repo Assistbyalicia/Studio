@@ -22,3 +22,6 @@ body.tab-gallery #modelGrid .mg-panel button{padding:4px !important;}
 body.tab-gallery #modelGrid .mg-panel{max-height:none !important;overflow:visible !important;}
 #modelGrid .mg-panel[hidden]{display:none !important;}
 body.tab-gallery #modelGrid .mg-mv{display:none !important;}
+/* Même largeur de colonne de droite sur tous les onglets et en vue planche */
+body.tab-full .panel,body.planche .panel{width:360px !important;max-width:360px !important;min-width:0 !important;margin:0 !important;}
+body.planche .wrapper{justify-content:space-between !important;}
