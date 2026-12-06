@@ -41,6 +41,7 @@ var cb=document.querySelector('.caption-box'),ex=document.querySelector('.ptab-p
   var pane=document.querySelector('.ptab-pane[data-pane="photos"]'); if(!pane) return;
   function bloc(titre){var d=document.createElement('div');d.className='photo-bloc';d.style.cssText='margin:10px 0 4px;padding-top:8px;border-top:1px solid #333;';var h=document.createElement('div');h.textContent=titre;h.style.cssText='font-weight:800;color:#CAFF00;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px;';d.appendChild(h);pane.appendChild(d);return d;}
   var b1=bloc('1 · Mes photos et fond'), b2=bloc('2 · Cadrage et voile'), b3=bloc('3 · Emplacement et éléments');
+  var rcP=document.querySelector('.rightcol'); if(rcP){rcP.appendChild(b2);rcP.appendChild(b3);}
   var first=pane.firstElementChild; if(first) b1.insertBefore(first, b1.children[1]||null);
   function mv(id,dest){var el=document.getElementById(id); if(!el) return; var row=el.closest('.row')||el; dest.appendChild(row);}
   ['bgFile'].forEach(function(id){mv(id,b1);});

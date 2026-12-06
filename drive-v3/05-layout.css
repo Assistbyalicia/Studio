@@ -59,3 +59,8 @@ body:has(.ptab.active[data-ptab="reglages"]) .rightcol>#driveDroite{display:none
 .rightcol #gdHint{color:#e5e5e5;}
 /* Boutons Drive dans la colonne : fond clair, texte foncé (contraste) */
 #driveDroite button{background:#f4f4f4 !important;color:#111 !important;border:1px solid #bbb !important;}
+/* Onglet Photos : blocs 2 et 3 dans la colonne de droite */
+body:has(.ptab.active[data-ptab="photos"]) .wrapper>.rightcol{display:flex !important;position:static !important;left:auto !important;}
+.rightcol .photo-bloc{display:none;}
+body:has(.ptab.active[data-ptab="photos"]) .rightcol>.photo-bloc{display:block !important;}
+body:has(.ptab.active[data-ptab="photos"]) .rightcol>:not(.photo-bloc){display:none !important;}
