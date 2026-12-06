@@ -201,6 +201,44 @@
         ],
         "post": "Ce matin, j'ai compté mes recherches de la semaine dernière. Un fichier retrouvé, un message relu deux fois, un lien que j'avais perdu dans mes notes.\n\nUne vingtaine de minutes, en tout. Ça ne se voit pas, et pourtant ça s'accumule.\n\nLe plus efficace reste simple : une seule source, un nom clair, et on ne cherche plus.\n\nEt toi, tu cherches quoi le plus souvent ? Dis-le en commentaire.\n\n#Notion #Organisation #Productivité"
       }
+    },
+    {
+      "titre": "Story 1/3 · Chercher une info (10 déc.)",
+      "instagram": {
+        "slides": [
+          {
+            "type": "couverture",
+            "titre": "Tu as déjà passé vingt minutes à chercher un fichier ?"
+          }
+        ],
+        "legende": ""
+      }
+    },
+    {
+      "titre": "Story 2/3 · Chercher une info (10 déc.) : sondage",
+      "instagram": {
+        "slides": [
+          {
+            "type": "texte",
+            "titre": "Tu cherches quoi le plus souvent ?",
+            "text": "Un fichier / Un message ou une info dans tes notes"
+          }
+        ],
+        "legende": ""
+      }
+    },
+    {
+      "titre": "Story 3/3 · Chercher une info (10 déc.)",
+      "instagram": {
+        "slides": [
+          {
+            "type": "texte",
+            "titre": "Le carrousel est ici 👇",
+            "text": "Dis-moi en commentaire ce que tu cherches le plus souvent."
+          }
+        ],
+        "legende": ""
+      }
     }
   ]
 }
