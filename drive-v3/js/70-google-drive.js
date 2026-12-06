@@ -24,7 +24,7 @@ async function dossier(token,nom,parent){
   if(id){try{localStorage.setItem(ck,id);}catch(e){}}
   return id;
 }
-async function envoyer(token,blob,nom){var creer=localStorage.getItem('studio-gdrive-creer')==='1'; var fid=localStorage.getItem('studio-gdrive-folder-id'); var cible; if(creer){ cible = fid ? await dossier(token,dossierNom(),fid) : await dossier(token,dossierNom(),'root'); } else { cible = fid || await dossier(token,dossierNom(),'root'); } var meta={name:nom,mimeType:'image/png'};if(cible)meta.parents=[cible];var body=new FormData();body.append('metadata',new Blob([JSON.stringify(meta)],{type:'application/json'}));body.append('file',blob,nom);var r=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{Authorization:'Bearer '+token},body:body});if(!r.ok){var tx=await r.text();throw new Error('Drive '+r.status+' : '+tx.slice(0,160));}var rj=await r.json();return rj.id||true;}
+async function envoyer(token,blob,nom,mime){var creer=localStorage.getItem('studio-gdrive-creer')==='1'; var fid=localStorage.getItem('studio-gdrive-folder-id'); var cible; if(creer){ cible = fid ? await dossier(token,dossierNom(),fid) : await dossier(token,dossierNom(),'root'); } else { cible = fid || await dossier(token,dossierNom(),'root'); } var meta={name:nom,mimeType:mime||'image/png'};if(cible)meta.parents=[cible];var body=new FormData();body.append('metadata',new Blob([JSON.stringify(meta)],{type:'application/json'}));body.append('file',blob,nom);var r=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{Authorization:'Bearer '+token},body:body});if(!r.ok){var tx=await r.text();throw new Error('Drive '+r.status+' : '+tx.slice(0,160));}var rj=await r.json();return rj.id||true;}
 function jetonBrut(cb){function lancer(){try{var c=google.accounts.oauth2.initTokenClient({client_id:cid(),scope:'https://www.googleapis.com/auth/drive.file',callback:function(r){r.error?cb(null,r.error):cb(r.access_token);}});c.requestAccessToken();}catch(e){cb(null,String(e));}}if(window.google&&google.accounts){lancer();return;}var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=lancer;s.onerror=function(){cb(null,'Impossible de charger Google.');};document.head.appendChild(s);}
 document.getElementById('gdSend').onclick=async function(){
   var btn=this; hint('Génération de la slide…');
@@ -41,6 +41,37 @@ document.getElementById('gdSend').onclick=async function(){
       catch(e){hint('Erreur : '+e.message,true);}
     });
   }catch(e){hint('Erreur : '+e.message,true);}
+};
+var sbPdf=document.createElement('button'); sbPdf.type='button'; sbPdf.textContent='Envoyer le carrousel en PDF vers Drive'; sbPdf.className=(sb&&sb.className)||''; sbPdf.style.cssText='width:100%;margin-bottom:6px;';
+if(sb){sb.parentNode.insertBefore(sbPdf,sb);}
+sbPdf.onclick=async function(){
+  var orig=cur; hint('Préparation du PDF…');
+  try{await document.fonts.ready;}catch(e){}
+  if(!window.jspdf||!window.jspdf.jsPDF){hint('Bibliothèque PDF non chargée.',true);return;}
+  jeton(async function(tok,err){
+    if(!tok){hint('Connexion Google refusée : '+err,true);return;}
+    try{
+      var F=FORMATS[CONFIG.format]; var jsPDF=window.jspdf.jsPDF;
+      var pdf=new jsPDF({orientation:'portrait',unit:'px',format:[F.w,F.h]});
+      for(var i=0;i<SLIDES.length;i++){
+        go(i); await new Promise(function(r){setTimeout(r,250);});
+        hint('PDF '+(i+1)+' / '+SLIDES.length+'…');
+        var canvas=await html2canvas(document.getElementById('sl'+i),{scale:3,width:F.dw,height:F.dh,useCORS:true,allowTaint:true,backgroundColor:null,logging:false});
+        if(i>0) pdf.addPage([F.w,F.h],'portrait');
+        pdf.addImage(canvas.toDataURL('image/png'),'PNG',0,0,F.w,F.h);
+      }
+      var blob=pdf.output('blob');
+      var nom=prefixe()+'.pdf';
+      hint('Envoi du PDF vers Drive…');
+      var fid=await envoyer(tok,blob,nom,'application/pdf');
+      if(!fid) throw new Error('envoi refusé');
+      var urls={}; try{urls=JSON.parse(localStorage.getItem('studio-gdrive-last-urls')||'{}');}catch(e){}
+      if(typeof fid==='string') urls[nom]='https://drive.google.com/file/d/'+fid+'/view';
+      try{localStorage.setItem('studio-gdrive-last-urls',JSON.stringify(urls));}catch(e){}
+      hint('PDF '+SLIDES.length+' pages envoyé dans Drive ✓');
+    }catch(e){hint('Erreur : '+e.message,true);}
+    go(orig);
+  });
 };
 var ex=document.querySelector('.ptab-pane[data-pane="export"]'); var gdBox=document.getElementById('gdId'); if(ex&&gdBox){ex.appendChild(gdBox.closest('details'));}
 if(gdBox) gdBox.style.display='none'; var gdSaveBtn=document.getElementById('gdSave'); if(gdSaveBtn) gdSaveBtn.style.display='none';
