@@ -35,3 +35,17 @@ var cb=document.querySelector('.caption-box'),ex=document.querySelector('.ptab-p
     else if(e.key==='ArrowLeft'){e.preventDefault();go(Math.max(0,cur-1));}
   });
 })();
+
+/* Onglet Photos en trois blocs : 1 Mes photos et fond ; 2 Cadrage et voile ; 3 Emplacement et éléments */
+(function(){
+  var pane=document.querySelector('.ptab-pane[data-pane="photos"]'); if(!pane) return;
+  function bloc(titre){var d=document.createElement('div');d.className='photo-bloc';d.style.cssText='margin:10px 0 4px;padding-top:8px;border-top:1px solid #333;';var h=document.createElement('div');h.textContent=titre;h.style.cssText='font-weight:800;color:#CAFF00;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px;';d.appendChild(h);pane.appendChild(d);return d;}
+  var b1=bloc('1 · Mes photos et fond'), b2=bloc('2 · Cadrage et voile'), b3=bloc('3 · Emplacement et éléments');
+  var first=pane.firstElementChild; if(first) b1.insertBefore(first, b1.children[1]||null);
+  function mv(id,dest){var el=document.getElementById(id); if(!el) return; var row=el.closest('.row')||el; dest.appendChild(row);}
+  ['bgFile'].forEach(function(id){mv(id,b1);});
+  ['bgFit','scrimOp','scrimTone','scrimColor','voilePal','vsZoom','vsPX','vsPY'].forEach(function(id){mv(id,b2);});
+  ['vsSlotW','vsPhotoW','elFile','elSmall','avFile','avCover'].forEach(function(id){mv(id,b3);});
+  var hint=[].slice.call(pane.querySelectorAll('p.hint')).find(function(p){return /La photo ou la vidéo/.test(p.textContent);}); if(hint) b1.appendChild(hint);
+  pane.querySelectorAll('details.sec, hr.sep').forEach(function(x){ if(!x.querySelector('input,select,button')) x.style.display='none'; else if(!x.querySelector('.row')) x.style.display='none'; });
+})();
