@@ -14,8 +14,9 @@ body{background:#262626 !important;color:#eee;}
 .mg-panel button.on,.mg-panel button:hover{border-color:#CAFF00 !important;}
 .mg-grp{color:#CAFF00 !important;font-family:"League Spartan",Montserrat,sans-serif;letter-spacing:.06em;}
 h1,h2,h3{font-family:"League Spartan",Montserrat,sans-serif;}
-body.tab-gallery .wrapper>*:not(.panel){position:absolute !important;left:-20000px !important;top:0 !important;}
-body.tab-gallery .panel{width:100% !important;max-width:calc(100vw - 32px) !important;min-height:auto !important;border-right:0 !important;}
+/* Modèles : tiroir en bas de l'écran, l'éditeur reste visible au-dessus */
+body.tab-gallery .wrapper>*:not(.panel){position:static !important;left:auto !important;top:auto !important;}
+body.tab-gallery .panel{position:fixed !important;left:0 !important;right:0 !important;bottom:0 !important;top:auto !important;width:auto !important;max-width:none !important;height:44vh !important;min-height:0 !important;overflow:auto !important;border:0 !important;border-top:1px solid #333 !important;border-radius:0 !important;margin:0 !important;padding:12px 16px !important;box-sizing:border-box !important;z-index:60;box-shadow:0 -10px 30px rgba(0,0,0,.4);}
 body.tab-gallery .panel>.ptab-pane[data-pane="modeles"]>*:not(#modelGrid){display:none !important;}
 body.tab-gallery #modelGrid .mg-panel{grid-template-columns:repeat(auto-fill,minmax(180px,1fr)) !important;gap:12px !important;}
 body.tab-gallery #modelGrid .mg-panel button{padding:4px !important;}
@@ -34,3 +35,4 @@ body.planche .wrapper{justify-content:space-between !important;}
 /* Onglet Export : colonne de droite visible, avec seulement la section Google Drive */
 body:has(.ptab.active[data-ptab="export"]) .wrapper>.rightcol{display:flex !important;position:static !important;left:auto !important;}
 body:has(.ptab.active[data-ptab="export"]) .rightcol>:not(#driveDroite){display:none !important;}
+body.tab-gallery .rightcol{display:none !important;}
