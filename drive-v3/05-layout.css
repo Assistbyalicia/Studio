@@ -31,3 +31,6 @@ body.planche #secBloc{position:static !important;}
 body.planche .wrapper{justify-content:space-between !important;}
 /* Encadré « Mes retours pour Claude » retiré de l'éditeur (le code reste en place, rien ne casse) */
 #retours-box{display:none !important;}
+/* Onglet Export : colonne de droite visible, avec seulement la section Google Drive */
+body:has(.ptab.active[data-ptab="export"]) .wrapper>.rightcol{display:flex !important;position:static !important;left:auto !important;}
+body:has(.ptab.active[data-ptab="export"]) .rightcol>:not(#driveDroite){display:none !important;}

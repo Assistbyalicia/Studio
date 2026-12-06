@@ -151,3 +151,5 @@ majDossier2(); gdSemCb.addEventListener('change',majDossier2);
 function majDossier(){ if(dEl) dEl.style.display=gdSemCb.checked?'':'none'; }
 majDossier(); gdSemCb.addEventListener('change',majDossier);
 })();
+/* Export : la section Google Drive passe dans la colonne de droite, pour éviter de descendre dans le panneau */
+(function(){var rc=document.querySelector('.rightcol'),ex=document.querySelector('.ptab-pane[data-pane="export"]');if(!rc||!ex)return;var box=document.createElement('div');box.id='driveDroite';box.style.cssText='width:100%;';rc.appendChild(box);var d=[].slice.call(ex.querySelectorAll('details')).find(function(x){var sm=x.querySelector('summary');return sm&&/google drive/i.test(sm.textContent);});if(d)box.appendChild(d);})();
