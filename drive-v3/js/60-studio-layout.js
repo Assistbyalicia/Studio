@@ -4,3 +4,34 @@ var cb=document.querySelector('.caption-box'),ex=document.querySelector('.ptab-p
 })();
 /* Boutons de bloc (ajouter, supprimer, rétablir) : rangés dans l'onglet Réglages */
 (function(){var r=document.getElementById('blkAdd'),rg=document.querySelector('.ptab-pane[data-pane="reglages"]');if(r&&rg&&r.parentElement){rg.insertBefore(r.parentElement,rg.firstChild);}})();
+/* Audit : icônes retirées des boutons, slide réinitialisée déplacée dans Réglages, raccourcis, interrupteur « toutes les slides » pour les modèles */
+(function(){
+  var RE=/^[\s←-⇿■-◿☀-➿⬀-⯿＋️]+|^[\u{1F300}-\u{1FAFF}️\s]+/u;
+  function nettoie(){document.querySelectorAll('button').forEach(function(b){if(b.closest('#modelGrid')||b.children.length)return;var t=b.textContent,n=t.replace(RE,'');if(n!==t)b.textContent=n;});}
+  nettoie(); new MutationObserver(nettoie).observe(document.body,{childList:true,subtree:true,characterData:true});
+
+  var rg=document.querySelector('.ptab-pane[data-pane="reglages"]'), sr=document.getElementById('slReset');
+  if(rg&&sr) rg.insertBefore(sr,rg.firstChild);
+
+  var mp=document.querySelector('.ptab-pane[data-pane="modeles"]'), grid=document.getElementById('modelGrid');
+  if(mp&&grid){var lab=document.createElement('label');lab.style.cssText='font-size:12px;display:flex;gap:6px;align-items:center;margin:0 0 6px;';lab.innerHTML='<input type="checkbox" id="applyAllModel"> Appliquer à toutes les slides de même type';mp.insertBefore(lab,grid);}
+  var model=document.getElementById('model');
+  if(model) model.addEventListener('change',function(){
+    var cb=document.getElementById('applyAllModel'); if(!cb||!cb.checked||typeof SLIDES==='undefined') return;
+    var parts=model.value.split('|'), type=parts[0], variant=parts[1], cs=SLIDES[cur];
+    if(!cs||!variant) return;
+    SLIDES.forEach(function(d,j){ if(j!==cur && d.type===cs.type) d.variant=variant; });
+    buildSlides(); save(); go(cur);
+  });
+
+  document.addEventListener('keydown',function(e){
+    var t=e.target; if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if(e.metaKey||e.ctrlKey){
+      if(e.key==='d'||e.key==='D'){e.preventDefault();var d=document.getElementById('dupSlide');if(d)d.click();}
+      else if(e.key==='Backspace'||e.key==='Delete'){e.preventDefault();var s=document.getElementById('delSlide');if(s&&!s.disabled)s.click();}
+      return;
+    }
+    if(e.key==='ArrowRight'){e.preventDefault();go(Math.min(SLIDES.length-1,cur+1));}
+    else if(e.key==='ArrowLeft'){e.preventDefault();go(Math.max(0,cur-1));}
+  });
+})();

@@ -113,13 +113,13 @@ La 1re ligne de chaque bloc devient le titre." style="width:100%;min-height:82px
   <div class="actions">
   <button class="btn-ghost" id="reset" style="margin-bottom:4px;">↺ Réinitialiser mes corrections</button>
     <details class="sec anim-box" open=""><summary>Exporter</summary>
-    <button class="btn btn-primary" id="dlAll">⬇ Toutes les slides en PNG</button>
+    <div class="lbl" style="margin-top:4px">Télécharger</div><button class="btn btn-primary" id="dlAll">⬇ Toutes les slides en PNG</button>
     <button class="btn btn-secondary" id="dlPdf">⬇ Tout le carrousel en PDF</button>
     <button class="btn btn-secondary" id="dlPng">⬇ Seulement cette slide (PNG)</button>
     <button class="btn btn-secondary" id="dlCover">⬇ Cover LinkedIn (PNG, sans pagination)</button>
     <button class="btn btn-secondary" id="dlVideo">⬇ Vidéo MP4 (slide en cours)</button>
     <button class="btn btn-secondary" id="dlHtml">⬇ Le HTML complet (repost LinkedIn)</button>
-    <button class="btn btn-secondary" id="dlBase" style="border-color:var(--ui);color:var(--ui);margin-top:6px;">💾 Figer positions comme base</button>
+    <button class="btn btn-secondary" id="dlBase" style="border-color:var(--ui);color:var(--ui);margin-top:6px;">Enregistrer les positions</button>
     </details>
     <div class="anim-box">
     </div><div class="ptab-pane" data-pane="reglages" hidden=""><div class="row" style="gap:10px;flex-wrap:wrap"><label style="font-size:12px;display:inline-flex;align-items:center;gap:4px"><input type="checkbox" id="numOn" style="accent-color:var(--ui)" checked>Numéroter les visuels (1/1)</label></div><h3 class="sec" style="font-family:'League Spartan',Montserrat,sans-serif;color:#CAFF00;">Slides</h3><div class="row" style="gap:6px">
@@ -256,7 +256,7 @@ La 1re ligne de chaque bloc devient le titre." style="width:100%;min-height:82px
 
 
 </div><div class="rt-toolbar"><button class="b" data-cmd="bold" title="Gras">B</button><button class="i" data-cmd="italic" title="Italique">I</button><button class="u" data-cmd="underline" title="Souligné">U</button><button class="s" data-cmd="strikeThrough" title="Barré">S</button><button class="hl" data-cmd="mark" title="Surligné">A</button><input type="color" class="rt-col" value="#ff4757" title="Couleur de la sélection" style="width:30px;height:30px;border:none;padding:0;background:none;cursor:pointer;"><span class="rt-sw" style="display:flex;gap:3px;align-items:center;max-width:150px;flex-wrap:wrap;"><button type="button" data-sw="#C4FA07" title="#C4FA07" style="width:18px;height:18px;border-radius:50%;border:2px solid #fff;background:#C4FA07;padding:0;cursor:pointer;"></button><button type="button" data-sw="#FF4757" title="#FF4757" style="width:18px;height:18px;border-radius:50%;border:2px solid #fff;background:#FF4757;padding:0;cursor:pointer;"></button><button type="button" data-sw="#FFFFFF" title="#FFFFFF" style="width:18px;height:18px;border-radius:50%;border:2px solid #fff;background:#FFFFFF;padding:0;cursor:pointer;"></button><button type="button" data-sw="#1E2A4A" title="#1E2A4A" style="width:18px;height:18px;border-radius:50%;border:2px solid #fff;background:#1E2A4A;padding:0;cursor:pointer;"></button><button type="button" data-sw="#121212" title="#121212" style="width:18px;height:18px;border-radius:50%;border:2px solid #fff;background:#121212;padding:0;cursor:pointer;"></button></span><input type="text" inputmode="numeric" class="rt-size" placeholder="px" title="Taille de la sélection (px)" style="width:52px;height:30px;border-radius:7px;border:1px solid #475569;background:#fff;font-size:12px;padding:0 6px;"><span class="rt-tp" data-d="-1" title="Réduire d'1 px" style="cursor:pointer;color:#fff;padding:0 6px;font-size:16px;line-height:30px;user-select:none;">−</span><span class="rt-tp" data-d="1" title="Agrandir d'1 px" style="cursor:pointer;color:#fff;padding:0 6px;font-size:16px;line-height:30px;user-select:none;">+</span><select class="rt-font" title="Police de la sélection" style="height:30px;border-radius:7px;font-size:11px;"><option value="">Police</option><option value="Montserrat">Montserrat</option><option value="League Spartan">League Spartan</option><option value="Satisfy">Satisfy</option></select><button class="rt-nocol" data-cmd="uncolor" title="Retirer la couleur de la sélection">✕</button></div><script src="js/60-studio-layout.js"></script>
-<details class="sec" open><summary>Google Drive</summary>
+<details class="sec" open><summary>Envoyer vers Drive</summary>
 <input id="gdId" style="width:100%;font-size:11px;margin:4px 0;" placeholder="Client ID Google OAuth">
 <button class="btn btn-secondary" id="gdSave">Enregistrer le Client ID</button>
 <button class="btn btn-primary" id="gdSend" style="margin-top:4px;">☁ Envoyer la slide vers Google Drive</button>

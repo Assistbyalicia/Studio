@@ -5,11 +5,7 @@
   function srcOf(e){ return IAC_REPERES[e.src] || (/^DA\//.test(e.src)? P()+e.src : e.src); }
   function curD(){return SLIDES[cur];}
   function probe(i){
-    if(i>=PFX.length){PREFIX='';return;}
-    var im=new Image();
-    im.onload=function(){PREFIX=PFX[i]; buildSlides();};
-    im.onerror=function(){probe(i+1);};
-    im.src=PFX[i]+'DA/elements/Icone cerveau.png';
+    PREFIX='';return;
   }
   function lib(){ try{return JSON.parse(localStorage.getItem(LIBKEY)||'[]');}catch(e){return [];} }
   function saveLib(l){ try{localStorage.setItem(LIBKEY, JSON.stringify(l));}catch(e){} }
