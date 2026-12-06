@@ -54,3 +54,8 @@ body:has(.ptab.active[data-ptab="textes"]) .wrapper>.rightcol{display:none !impo
 body:has(.ptab.active[data-ptab="export"]) .wrapper>.rightcol{display:flex !important;position:static !important;left:auto !important;}
 body:has(.ptab.active[data-ptab="export"]) .rightcol>:not(#driveDroite){display:none !important;}
 body:has(.ptab.active[data-ptab="reglages"]) .rightcol>#driveDroite{display:none !important;}
+/* Colonne de droite : tous les textes clairs (sauf boutons, champs, titres verts) */
+.rightcol *:not(button):not(input):not(select):not(textarea):not(summary):not(h2):not(#gdHint){color:#e5e5e5 !important;}
+.rightcol #gdHint{color:#e5e5e5;}
+/* Boutons Drive dans la colonne : fond clair, texte foncé (contraste) */
+#driveDroite button{background:#f4f4f4 !important;color:#111 !important;border:1px solid #bbb !important;}
