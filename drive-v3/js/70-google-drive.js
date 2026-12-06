@@ -58,7 +58,7 @@ sbPdf.onclick=async function(){
         hint('PDF '+(i+1)+' / '+SLIDES.length+'…');
         var canvas=await html2canvas(document.getElementById('sl'+i),{scale:3,width:F.dw,height:F.dh,useCORS:true,allowTaint:true,backgroundColor:null,logging:false});
         if(i>0) pdf.addPage([F.w,F.h],'portrait');
-        pdf.addImage(canvas.toDataURL('image/png'),'PNG',0,0,F.w,F.h);
+        pdf.addImage(canvas.toDataURL('image/jpeg',0.92),'JPEG',0,0,F.w,F.h);
       }
       var blob=pdf.output('blob');
       var nom=prefixe()+'.pdf';
