@@ -36,3 +36,7 @@ body.planche .wrapper{justify-content:space-between !important;}
 body:has(.ptab.active[data-ptab="export"]) .wrapper>.rightcol{display:flex !important;position:static !important;left:auto !important;}
 body:has(.ptab.active[data-ptab="export"]) .rightcol>:not(#driveDroite){display:none !important;}
 body.tab-gallery .rightcol{display:none !important;}
+/* Onglet Textes : colonne de droite avec les boutons de bloc et le réglage du bloc sélectionné */
+body:has(.ptab.active[data-ptab="textes"]) .wrapper>.rightcol{display:flex !important;position:static !important;left:auto !important;}
+body:has(.ptab.active[data-ptab="textes"]) .rightcol>:not(#blkRow):not(#secBloc){display:none !important;}
+#secBloc{position:static !important;}
