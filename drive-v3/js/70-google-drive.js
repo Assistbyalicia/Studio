@@ -43,7 +43,7 @@ document.getElementById('gdSend').onclick=async function(){
   }catch(e){hint('Erreur : '+e.message,true);}
 };
 var sbPdf=document.createElement('button'); sbPdf.type='button'; sbPdf.textContent='Envoyer le carrousel en PDF vers Drive'; sbPdf.className=(sb&&sb.className)||''; sbPdf.style.cssText='width:100%;margin-bottom:6px;';
-if(sb){sb.parentNode.insertBefore(sbPdf,sb);}
+
 sbPdf.onclick=async function(){
   var orig=cur; hint('Préparation du PDF…');
   try{await document.fonts.ready;}catch(e){}
@@ -104,6 +104,7 @@ pBtn.onclick=function(){
 /* Envoyer tout le carrousel : une seule connexion Google, une slide après l'autre. */
 var sbAll=document.createElement('button'); sbAll.type='button'; sbAll.textContent='Envoyer toutes les slides en PNG vers Drive'; sbAll.className=(sb&&sb.className)||''; sbAll.style.cssText='width:100%;margin-bottom:6px;';
 if(sb){sb.parentNode.insertBefore(sbAll,sb);}
+if(sbAll.parentNode){sbAll.parentNode.insertBefore(sbPdf,sbAll.nextSibling);}
 sbAll.onclick=async function(){
   var orig=cur; hint('Préparation du carrousel…');
   try{await document.fonts.ready;}catch(e){}
