@@ -226,6 +226,7 @@ termGlobBtn.onclick = function(){
     if(post) msg += '\nPost LinkedIn :\n' + post;
   });
   msg += '\n\nProgramme chaque publication avec la date et l\'heure de Notion correspondante.';
+  msg += '\nEnsuite, vide le fichier drive-v3/livraison.json du repo assistbyalicia/Studio (publications : []) et pousse-le sur la branche claude/project-thread-8f2mgu.';
   function aprescopie(){
     /* Stocker les titres validés pour les filtrer au rechargement */
     var titresValides = pubs.map(function(p){ return p.titre||''; });
