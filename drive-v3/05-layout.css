@@ -27,3 +27,5 @@ body.tab-full .panel,body.planche .panel{width:360px !important;max-width:360px 
 body.planche .wrapper{justify-content:space-between !important;}
 /* Onglet Textes : la colonne de droite reste visible, pour garder le bouton d ajout de bloc */
 body.tab-export:has(.ptab.active[data-ptab="textes"]) .rightcol{display:flex !important;position:static !important;left:auto !important;}
+/* Vue planche : le panneau « Bloc sélectionné » (position fixe) ne recouvre plus les slides */
+body.planche #secBloc{display:none !important;}
