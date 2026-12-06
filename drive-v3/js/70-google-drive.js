@@ -102,7 +102,7 @@ pBtn.onclick=function(){
 };
 
 /* Envoyer tout le carrousel : une seule connexion Google, une slide après l'autre. */
-var sbAll=document.createElement('button'); sbAll.type='button'; sbAll.textContent='Envoyer tout le carrousel vers Drive'; sbAll.className=(sb&&sb.className)||''; sbAll.style.cssText='width:100%;margin-bottom:6px;';
+var sbAll=document.createElement('button'); sbAll.type='button'; sbAll.textContent='Envoyer toutes les slides en PNG vers Drive'; sbAll.className=(sb&&sb.className)||''; sbAll.style.cssText='width:100%;margin-bottom:6px;';
 if(sb){sb.parentNode.insertBefore(sbAll,sb);}
 sbAll.onclick=async function(){
   var orig=cur; hint('Préparation du carrousel…');
