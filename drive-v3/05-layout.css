@@ -38,7 +38,7 @@ body:has(.ptab.active[data-ptab="textes"]) .wrapper>.rightcol{display:flex !impo
 body:has(.ptab.active[data-ptab="textes"]) .rightcol>:not(#blkRow):not(#secBloc){display:none !important;}
 #secBloc{position:static !important;}
 /* Colonne de droite : lisibilité (fond sombre comme le panneau, libellés clairs, titres verts, défilement) */
-.rightcol{background:#1d1d1d !important;color:#eee !important;border:1px solid #333;border-radius:12px;padding:12px !important;box-sizing:border-box;max-height:calc(100vh - 110px);overflow-y:auto;position:sticky;top:12px;gap:10px !important;}
+.rightcol{background:#1d1d1d !important;color:#eee !important;border:1px solid #333;border-radius:12px;padding:12px !important;box-sizing:border-box;gap:10px !important;}
 .rightcol label,.rightcol .lbl,.rightcol span,.rightcol p,.rightcol .note{color:#e5e5e5 !important;opacity:1 !important;font-size:12px !important;}
 .rightcol summary,.rightcol h2{color:#CAFF00 !important;font-size:12px !important;font-weight:800 !important;letter-spacing:.04em;text-transform:uppercase;}
 .rightcol input,.rightcol select,.rightcol textarea{background:#111 !important;color:#f2f2f2 !important;border:1px solid #444 !important;border-radius:6px !important;font-size:12px !important;}
