@@ -111,19 +111,6 @@
       }
     },
     {
-      "titre": "Story repartage fiche process (9 décembre)",
-      "instagram": {
-        "slides": [
-          {
-            "type": "couverture",
-            "titre": "Quel process tu refais sans le noter ?",
-            "sub": "Commente PROCESS, je t'envoie la fiche."
-          }
-        ],
-        "legende": ""
-      }
-    },
-    {
       "titre": "Chercher une info (10 décembre) : carrousel Instagram",
       "instagram": {
         "slides": [
@@ -203,34 +190,19 @@
       }
     },
     {
-      "titre": "Story 1/3 · Chercher une info (10 déc.)",
+      "titre": "Stories 1/3 à 3/3 · Chercher une info (10 déc.)",
       "instagram": {
         "slides": [
           {
             "type": "couverture",
             "titre": "Tu as déjà passé vingt minutes à chercher un fichier ?"
-          }
-        ],
-        "legende": ""
-      }
-    },
-    {
-      "titre": "Story 2/3 · Chercher une info (10 déc.) : sondage",
-      "instagram": {
-        "slides": [
+          },
           {
             "type": "texte",
-            "titre": "Tu cherches quoi le plus souvent ?",
+            "titre": "Tu cherches quoi",
+            "titleEm": "le plus souvent ?",
             "text": "Un fichier / Un message ou une info dans tes notes"
-          }
-        ],
-        "legende": ""
-      }
-    },
-    {
-      "titre": "Story 3/3 · Chercher une info (10 déc.)",
-      "instagram": {
-        "slides": [
+          },
           {
             "type": "texte",
             "titre": "Le carrousel est ici 👇",
