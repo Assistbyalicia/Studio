@@ -33,9 +33,6 @@ body.planche .wrapper{justify-content:space-between !important;}
 /* Encadré « Mes retours pour Claude » retiré de l'éditeur (le code reste en place, rien ne casse) */
 #retours-box{display:none !important;}
 body.tab-gallery .rightcol{display:none !important;}
-/* Onglet Textes : colonne de droite avec les boutons de bloc et le réglage du bloc sélectionné */
-body:has(.ptab.active[data-ptab="textes"]) .wrapper>.rightcol{display:flex !important;position:static !important;left:auto !important;}
-body:has(.ptab.active[data-ptab="textes"]) .rightcol>:not(#blkBtns):not(#secBloc){display:none !important;}
 #secBloc{position:static !important;}
 /* Colonne de droite : lisibilité (fond sombre comme le panneau, libellés clairs, titres verts, défilement) */
 .rightcol{background:#1d1d1d !important;color:#eee !important;border:1px solid #333;border-radius:12px;padding:12px !important;box-sizing:border-box;gap:10px !important;}
@@ -52,3 +49,8 @@ body:has(.ptab.active[data-ptab="textes"]) .rightcol>:not(#blkBtns):not(#secBloc
 body:has(.ptab.active[data-ptab="reglages"]) .wrapper>.rightcol{display:flex !important;position:static !important;left:auto !important;}
 /* Réglages du texte (Bloc sélectionné) : dans la colonne de droite, visibles dans Textes et Réglages */
 html body .rightcol #secBloc{display:block !important;position:static !important;}
+/* Colonne de droite par onglet : Textes = cachée ; Réglages = réglages du bloc ; Export = section Drive */
+body:has(.ptab.active[data-ptab="textes"]) .wrapper>.rightcol{display:none !important;}
+body:has(.ptab.active[data-ptab="export"]) .wrapper>.rightcol{display:flex !important;position:static !important;left:auto !important;}
+body:has(.ptab.active[data-ptab="export"]) .rightcol>:not(#driveDroite){display:none !important;}
+body:has(.ptab.active[data-ptab="reglages"]) .rightcol>#driveDroite{display:none !important;}
