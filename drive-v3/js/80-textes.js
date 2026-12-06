@@ -260,10 +260,7 @@ loadBtn.onclick = async function(){
     if(titresValides.length){
       var avant = (d.publications||[]).length;
       d.publications = (d.publications||[]).filter(function(p){ return titresValides.indexOf(p.titre||'') === -1; });
-      /* Si de nouvelles publications sont arrivées, effacer la liste de validation */
-      if(d.publications.length > 0){
-        try{ localStorage.removeItem('studio-livraison-valides'); }catch(e){}
-      }
+      /* La liste des validées est gardée : une publication validée ne revient plus */
     }
     currentData = d;
     var nb = (d.publications||[]).length;
