@@ -3,7 +3,7 @@ var sb=document.getElementById('secBloc');if(sb){var rcol=document.querySelector
 var cb=document.querySelector('.caption-box'),ex=document.querySelector('.ptab-pane[data-pane="export"]');if(cb&&ex){ex.appendChild(cb);}
 })();
 /* Boutons de bloc (ajouter, supprimer, rétablir) : rangés dans l'onglet Réglages */
-(function(){var r=document.getElementById('blkAdd'),rc=document.querySelector('.rightcol');if(r&&rc&&r.parentElement){r.parentElement.id='blkRow';rc.insertBefore(r.parentElement,rc.firstChild);}})();
+(function(){var r=document.getElementById('blkAdd'),rc=document.querySelector('.rightcol');if(r&&rc&&r.parentElement){r.parentElement.id='blkBtns';rc.insertBefore(r.parentElement,rc.firstChild);}})();
 /* Audit : icônes retirées des boutons, slide réinitialisée déplacée dans Réglages, raccourcis, interrupteur « toutes les slides » pour les modèles */
 (function(){
   var RE=/^[\s←-⇿■-◿☀-➿⬀-⯿＋️]+|^[\u{1F300}-\u{1FAFF}️\s]+/u;
