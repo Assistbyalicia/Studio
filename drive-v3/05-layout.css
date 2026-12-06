@@ -51,3 +51,5 @@ body:has(.ptab.active[data-ptab="textes"]) .rightcol>:not(#blkRow):not(#secBloc)
 .rightcol details{border-top:1px solid #333;padding-top:8px;margin-top:4px;}
 .rightcol details>summary{cursor:pointer;padding:4px 0;}
 #blkRow button{min-height:34px;}
+/* Onglet Réglages : colonne de droite visible (bloc sélectionné, calques, légende) */
+body:has(.ptab.active[data-ptab="reglages"]) .wrapper>.rightcol{display:flex !important;position:static !important;left:auto !important;}
