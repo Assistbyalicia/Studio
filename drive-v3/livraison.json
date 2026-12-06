@@ -122,6 +122,85 @@
         ],
         "legende": ""
       }
+    },
+    {
+      "titre": "Chercher une info (10 décembre) : carrousel Instagram",
+      "instagram": {
+        "slides": [
+          {
+            "type": "couverture",
+            "titre": "Chercher une info,",
+            "titleEm": "c'est combien de minutes par semaine ?"
+          },
+          {
+            "type": "texte",
+            "titre": "Le fichier à retrouver, le message à relire,",
+            "titleEm": "le lien perdu dans les notes."
+          },
+          {
+            "type": "texte",
+            "titre": "Pris un par un, ça ne paraît rien.",
+            "titleEm": "Sur un mois, ça fait des heures."
+          },
+          {
+            "type": "texte",
+            "titre": "Une seule source,",
+            "titleEm": "un nom clair, et on ne cherche plus."
+          },
+          {
+            "type": "texte",
+            "titre": "Commence par une semaine de notes :",
+            "text": "chaque recherche, une ligne."
+          },
+          {
+            "type": "texte",
+            "titre": "Tu cherches quoi",
+            "titleEm": "le plus souvent ?",
+            "text": "Dis-le en commentaire."
+          }
+        ],
+        "legende": "Une recherche de dix minutes, ça ne se voit pas. Un relevé d'une semaine suffit à les repérer. Dis-moi en commentaire ce que tu cherches le plus souvent.\n\n#organisation #notion #productivité"
+      }
+    },
+    {
+      "titre": "Chercher une info (10 décembre) : carrousel LinkedIn",
+      "linkedin": {
+        "format": "carrousel",
+        "slides": [
+          {
+            "type": "couverture",
+            "titre": "Chercher une info,",
+            "titleEm": "c'est combien de minutes par semaine ?"
+          },
+          {
+            "type": "texte",
+            "titre": "Le fichier à retrouver, le message à relire,",
+            "titleEm": "le lien perdu dans les notes."
+          },
+          {
+            "type": "texte",
+            "titre": "Pris un par un, ça ne paraît rien.",
+            "titleEm": "Sur un mois, ça fait des heures."
+          },
+          {
+            "type": "texte",
+            "titre": "Une seule source,",
+            "titleEm": "un nom clair, et on ne cherche plus."
+          },
+          {
+            "type": "texte",
+            "titre": "Commence par une semaine de notes :",
+            "text": "chaque recherche, une ligne."
+          },
+          {
+            "type": "texte",
+            "titre": "Tu cherches quoi",
+            "titleEm": "le plus souvent ?",
+            "text": "Dis-le en commentaire."
+          }
+        ],
+        "post": "Ce matin, j'ai compté mes recherches de la semaine dernière. Un fichier retrouvé, un message relu deux fois, un lien que j'avais perdu dans mes notes.\n\nUne vingtaine de minutes, en tout. Ça ne se voit pas, et pourtant ça s'accumule.\n\nLe plus efficace reste simple : une seule source, un nom clair, et on ne cherche plus.\n\nEt toi, tu cherches quoi le plus souvent ? Dis-le en commentaire.\n\n#Notion #Organisation #Productivité"
+      }
     }
   ]
 }
