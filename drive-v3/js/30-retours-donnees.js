@@ -166,10 +166,10 @@
       var st = db.transaction('p', 'readonly').objectStore('p'), reste = places.length, remis = 0;
       places.forEach(function(pl){
         var g = st.get(pl[2]);
-        g.onsuccess = function(){ if(g.result){ IAC_REPERES[g.result] = pl[2]; pl[0][pl[1]] = g.result; remis++; } fin(); };
-        g.onerror = fin;
+        g.onsuccess = function(){ if(g.result){ IAC_REPERES[g.result] = pl[2]; pl[0][pl[1]] = g.result; remis++; } finRestaure(); };
+        g.onerror = finRestaure;
       });
-      function fin(){ if(--reste === 0 && remis){ try{ buildSlides(); save(); if(typeof syncAvatar === 'function') syncAvatar(); }catch(e){} } }
+      function finRestaure(){ if(--reste === 0 && remis){ try{ buildSlides(); save(); if(typeof syncAvatar === 'function') syncAvatar(); }catch(e){} } }
     });
   }
 
@@ -201,7 +201,7 @@
     }
     var cr = document.getElementById('edCopierRetours');
     if(cr) cr.addEventListener('click', function(){
-      copier(texteDesRetours(), 'Retours copiés ✓ Colle-les dans ta conversation Claude.');
+      copier(texteDesRetours(), 'Retours copiés Colle-les dans ta conversation Claude.');
     });
   }
   remetPhotos(); /* Photos des retours (04/11/2026) */

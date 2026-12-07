@@ -37,7 +37,7 @@ document.getElementById('gdSend').onclick=async function(){
     hint('Ouverture de la fenêtre Google…');
     jeton(async function(tok,err){
       if(!tok){hint('Connexion Google refusée : '+err,true);return;}
-      try{var fid=await envoyer(tok,blob,nom);if(fid){var urls={};try{urls=JSON.parse(localStorage.getItem('studio-gdrive-last-urls')||'{}');}catch(e){}urls[nom]='https://drive.google.com/file/d/'+fid+'/view';try{localStorage.setItem('studio-gdrive-last-urls',JSON.stringify(urls));}catch(e){}hint('Envoyée dans Drive ✓');}else{hint('Échec de l\'envoi vers Drive.',true);}}
+      try{var fid=await envoyer(tok,blob,nom);if(fid){var urls={};try{urls=JSON.parse(localStorage.getItem('studio-gdrive-last-urls')||'{}');}catch(e){}urls[nom]='https://drive.google.com/file/d/'+fid+'/view';try{localStorage.setItem('studio-gdrive-last-urls',JSON.stringify(urls));}catch(e){}hint('Envoyée dans Drive ');}else{hint('Échec de l\'envoi vers Drive.',true);}}
       catch(e){hint('Erreur : '+e.message,true);}
     });
   }catch(e){hint('Erreur : '+e.message,true);}
@@ -68,7 +68,7 @@ sbPdf.onclick=async function(){
       var urls={}; try{urls=JSON.parse(localStorage.getItem('studio-gdrive-last-urls')||'{}');}catch(e){}
       if(typeof fid==='string') urls[nom]='https://drive.google.com/file/d/'+fid+'/view';
       try{localStorage.setItem('studio-gdrive-last-urls',JSON.stringify(urls));}catch(e){}
-      hint('PDF '+SLIDES.length+' pages envoyé dans Drive ✓');
+      hint('PDF '+SLIDES.length+' pages envoyé dans Drive ');
     }catch(e){hint('Erreur : '+e.message,true);}
     go(orig);
   });
@@ -95,7 +95,7 @@ pBtn.onclick=function(){
     loadPicker(function(){
       var view=new google.picker.DocsView(google.picker.ViewId.FOLDERS).setSelectFolderEnabled(true).setIncludeFolders(true).setMimeTypes('application/vnd.google-apps.folder');
       new google.picker.PickerBuilder().addView(view).setOAuthToken(tok).setDeveloperKey(key).setCallback(function(d){
-        if(d.action===google.picker.Action.PICKED&&d.docs&&d.docs[0]){ try{localStorage.setItem(KEYF,d.docs[0].id);}catch(e){} hint('Dossier choisi : '+d.docs[0].name+' ✓'); }
+        if(d.action===google.picker.Action.PICKED&&d.docs&&d.docs[0]){ try{localStorage.setItem(KEYF,d.docs[0].id);}catch(e){} hint('Dossier choisi : '+d.docs[0].name+' '); }
       }).build().setVisible(true);
     });
   });
@@ -126,7 +126,7 @@ sbAll.onclick=async function(){
         n++;
       }
       try{localStorage.setItem('studio-gdrive-last-urls',JSON.stringify(urlMap));}catch(e){}
-      hint(n+' slides envoyées dans Drive ✓');
+      hint(n+' slides envoyées dans Drive ');
     }catch(e){hint('Erreur : '+e.message,true);}
     go(orig);
   });

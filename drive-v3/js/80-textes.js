@@ -133,7 +133,7 @@ function makeSection(label, data, reseau, pi){
         if(ce) ce.innerText = cap;
         if(typeof save === 'function') save();
       }
-      showHint('Slides ' + reseau + ' et légende appliquées ✓');
+      showHint('Slides ' + reseau + ' et légende appliquées ');
     };
     wrap.appendChild(btn);
   }
@@ -185,7 +185,7 @@ var bar = document.createElement('div');
 bar.style.cssText='display:flex;align-items:center;gap:8px;padding:8px 0 4px;';
 var loadBtn = document.createElement('button');
 loadBtn.type = 'button';
-loadBtn.textContent = '⬇ Charger la livraison Claude';
+loadBtn.textContent = 'Charger la livraison Claude';
 loadBtn.style.cssText='flex:1;font-size:12px;';
 var dateInfo = document.createElement('span');
 dateInfo.style.cssText='font-size:10px;color:#666;';
@@ -196,7 +196,7 @@ pane.appendChild(bar);
 /* ---- Bouton global Terminer ---- */
 var termGlobBtn = document.createElement('button');
 termGlobBtn.type = 'button';
-termGlobBtn.textContent = '✓ Terminer — copier le message de livraison';
+termGlobBtn.textContent = 'Terminer — copier le message de livraison';
 termGlobBtn.style.cssText='width:100%;margin:6px 0 8px;font-size:12px;background:#1a2a14;color:#a8e063;border:1px solid #3a5a24;';
 termGlobBtn.style.display = 'none';
 pane.appendChild(termGlobBtn);
@@ -234,7 +234,7 @@ termGlobBtn.onclick = function(){
     currentData.publications = [];
     pane.querySelectorAll('details.sec').forEach(function(el){ el.remove(); });
     termGlobBtn.style.display = 'none';
-    showHint('Message copié — colle-le dans Claude ✓');
+    showHint('Message copié — colle-le dans Claude ');
   }
   try{
     navigator.clipboard.writeText(msg).then(aprescopie).catch(function(){
@@ -269,12 +269,12 @@ loadBtn.onclick = async function(){
     renderPubs(d);
     termGlobBtn.style.display = nb ? '' : 'none';
     if(!nb) showHint('Livraison traitée — aucune nouvelle publication.');
-    else showHint(nb + ' publication'+(nb>1?'s':'')+' chargée'+(nb>1?'s':'')+' ✓');
+    else showHint(nb + ' publication'+(nb>1?'s':'')+' chargée'+(nb>1?'s':'')+' ');
   }catch(e){
     showHint('Erreur : '+e.message, true);
   }finally{
     loadBtn.disabled = false;
-    loadBtn.textContent = '⬇ Charger la livraison Claude';
+    loadBtn.textContent = 'Charger la livraison Claude';
   }
 };
 

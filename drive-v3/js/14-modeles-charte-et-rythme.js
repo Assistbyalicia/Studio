@@ -225,7 +225,7 @@ function rythme(){
   if(nuits>3) pb.push(`${nuits} pages sombres, 3 au maximum`);
   el.innerHTML=pb.length
     ?'<b style="color:#C26841">À corriger :</b> '+pb.join(' · ')
-    :'<b style="color:#1A8847">Rythme ✓</b> fonds alternés, '+nuits+' page'+(nuits>1?'s':'')+' sombre'+(nuits>1?'s':'');
+    :'<b style="color:#1A8847">Rythme </b> fonds alternés, '+nuits+' page'+(nuits>1?'s':'')+' sombre'+(nuits>1?'s':'');
 }
 
 /* Cartes (fond coloré arrondi contenant un seul bloc de texte) : deviennent un bloc à part entière, avec poignées. */
@@ -297,7 +297,7 @@ function syncBlk(){
       const bb=(d.blk&&d.blk[k])||{}; const hid=!!bb.hide, lk=!!bb.lock;
       const t=(hid?((d[k]||'').replace(/<[^>]*>/g,'')):((document.querySelector('#sl'+cur+' .tb[data-blk="'+k+'"]')||{}).textContent||'')).replace(/[⠿\s]+/g,' ').trim().slice(0,32)||('Texte vide · '+k);
       const dbg=!!(document.querySelector('#sl'+cur+' .tb[data-blk="'+k+'"]')||{classList:{contains:()=>false}}).classList.contains('tb-debord');
-      return head+'<div style="display:flex;gap:3px;align-items:center;"><button type="button" class="mini" data-bk="'+k+'" style="flex:1;text-align:left;font-size:12px;padding:3px 6px;'+(k===cur_k?'background:#ff3b8d;color:#fff;':(MSEL.includes(k)?'background:#ffe0ee;':''))+(dbg?'color:#d00;':'')+(hid?'opacity:.5;':'')+'">'+(dbg?'⚠ ':'')+t.replace(/</g,'&lt;')+'</button><button type="button" class="mini" data-eye="'+k+'" title="'+(hid?'Montrer':'Cacher')+'" style="flex:0 0 20px;width:20px;height:20px;min-height:0;padding:0;font-size:10px;line-height:1;">'+(hid?'⊘':'👁')+'</button><button type="button" class="mini" data-lock="'+k+'" title="'+(lk?'Déverrouiller':'Verrouiller')+'" style="flex:0 0 20px;width:20px;height:20px;min-height:0;padding:0;font-size:10px;line-height:1;'+(lk?'background:#ff3b8d;color:#fff;border-color:#ff3b8d;':'')+'">'+(lk?'🔒':'🔓')+'</button></div>';}).join('')||'<span style="font-size:12px;color:#888;">Aucun bloc</span>';
+      return head+'<div style="display:flex;gap:3px;align-items:center;"><button type="button" class="mini" data-bk="'+k+'" style="flex:1;text-align:left;font-size:12px;padding:3px 6px;'+(k===cur_k?'background:#ff3b8d;color:#fff;':(MSEL.includes(k)?'background:#ffe0ee;':''))+(dbg?'color:#d00;':'')+(hid?'opacity:.5;':'')+'">'+(dbg?'':'')+t.replace(/</g,'&lt;')+'</button><button type="button" class="mini" data-eye="'+k+'" title="'+(hid?'Montrer':'Cacher')+'" style="flex:0 0 20px;width:20px;height:20px;min-height:0;padding:0;font-size:10px;line-height:1;">'+(hid?'⊘':'')+'</button><button type="button" class="mini" data-lock="'+k+'" title="'+(lk?'Déverrouiller':'Verrouiller')+'" style="flex:0 0 20px;width:20px;height:20px;min-height:0;padding:0;font-size:10px;line-height:1;'+(lk?'background:#ff3b8d;color:#fff;border-color:#ff3b8d;':'')+'">'+(lk?'':'')+'</button></div>';}).join('')||'<span style="font-size:12px;color:#888;">Aucun bloc</span>';
   }
   r.style.display=ok?'':'none';
   if(!ok) return;

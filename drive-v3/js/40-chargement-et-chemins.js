@@ -8,7 +8,7 @@
     PREFIX='';return;
   }
   function lib(){ try{return JSON.parse(localStorage.getItem(LIBKEY)||'[]');}catch(e){return [];} }
-  function saveLib(l){ try{localStorage.setItem(LIBKEY, JSON.stringify(l));}catch(e){} }
+  function saveLibChemins(l){ try{localStorage.setItem(LIBKEY, JSON.stringify(l));}catch(e){} }
   function db(fn){ try{ var rq=indexedDB.open('iac-photos-retours',1); rq.onupgradeneeded=function(){rq.result.createObjectStore('p');}; rq.onsuccess=function(){ try{fn(rq.result);}catch(e){} }; }catch(e){} }
   function putEl(rep,v){ db(function(d){ d.transaction('p','readwrite').objectStore('p').put(v,rep); }); }
   function addEls(){
@@ -45,11 +45,11 @@
     var l=lib(); if(!l.length) return;
     db(function(d){
       var st=d.transaction('p','readonly').objectStore('p'), n=l.length;
-      function fin(){ if(--n===0){ renderGrid(); buildSlides(); } }
+      function finChargement(){ if(--n===0){ renderGrid(); buildSlides(); } }
       l.forEach(function(it){
         var g=st.get(it.rep);
-        g.onsuccess=function(){ if(g.result) IAC_REPERES[it.rep]=g.result; fin(); };
-        g.onerror=fin;
+        g.onsuccess=function(){ if(g.result) IAC_REPERES[it.rep]=g.result; finChargement(); };
+        g.onerror=finChargement;
       });
     });
   }
@@ -59,7 +59,7 @@
       var fr=new FileReader();
       fr.onload=function(){
         var v=fr.result, rep='element-editeur:'+f.name+':'+Date.now()+Math.random().toString(36).slice(2,6);
-        IAC_REPERES[rep]=v; putEl(rep,v); l.push({rep:rep,name:f.name}); saveLib(l); renderGrid();
+        IAC_REPERES[rep]=v; putEl(rep,v); l.push({rep:rep,name:f.name}); saveLibChemins(l); renderGrid();
       };
       fr.readAsDataURL(f);
     });

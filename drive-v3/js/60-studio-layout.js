@@ -7,8 +7,8 @@ var cb=document.querySelector('.caption-box'),ex=document.querySelector('.ptab-p
 /* Audit : icônes retirées des boutons, slide réinitialisée déplacée dans Réglages, raccourcis, interrupteur « toutes les slides » pour les modèles */
 (function(){
   var RE=/^[\s←-⇿■-◿☀-➿⬀-⯿＋️]+|^[\u{1F300}-\u{1FAFF}️\s]+/u;
-  function nettoie(){document.querySelectorAll('button').forEach(function(b){if(b.closest('#modelGrid')||b.children.length)return;var t=b.textContent,n=t.replace(RE,'');if(n!==t)b.textContent=n;});}
-  nettoie(); new MutationObserver(nettoie).observe(document.body,{childList:true,subtree:true,characterData:true});
+  function nettoieBoutons(){document.querySelectorAll('button').forEach(function(b){if(b.closest('#modelGrid')||b.children.length)return;var t=b.textContent,n=t.replace(RE,'');if(n!==t)b.textContent=n;});}
+  nettoieBoutons(); new MutationObserver(nettoieBoutons).observe(document.body,{childList:true,subtree:true,characterData:true});
 
   var rg=document.querySelector('.ptab-pane[data-pane="reglages"]'), sr=document.getElementById('slReset');
   if(rg&&sr) rg.insertBefore(sr,rg.firstChild);

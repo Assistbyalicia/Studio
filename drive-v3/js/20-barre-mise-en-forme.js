@@ -12,7 +12,7 @@
     +'<input type="text" inputmode="numeric" class="rt-size" placeholder="px" title="Taille de la sélection (px)" style="width:52px;height:30px;border-radius:7px;border:1px solid #475569;background:#fff;font-size:12px;padding:0 6px;">'
     +'<span class="rt-tp" data-d="-1" title="Réduire d\'1 px" style="cursor:pointer;color:#fff;padding:0 6px;font-size:16px;line-height:30px;user-select:none;">−</span><span class="rt-tp" data-d="1" title="Agrandir d\'1 px" style="cursor:pointer;color:#fff;padding:0 6px;font-size:16px;line-height:30px;user-select:none;">+</span>'
     +'<select class="rt-font" title="Police de la sélection" style="height:30px;border-radius:7px;font-size:11px;"><option value="">Police</option><option value="Montserrat">Montserrat</option><option value="League Spartan">League Spartan</option><option value="Satisfy">Satisfy</option></select>'
-    +'<button class="rt-nocol" data-cmd="uncolor" title="Retirer la couleur de la sélection">✕</button>';
+    +'<button class="rt-nocol" data-cmd="uncolor" title="Retirer la couleur de la sélection"></button>';
   document.body.appendChild(bar);
 
   function activeEditable(){

@@ -98,7 +98,7 @@ document.getElementById('blkW').addEventListener('change',e=>{if(!selBlk)return;
 document.getElementById('blkReset').addEventListener('click',()=>{if(!selBlk)return; const d=SLIDES[selBlk.si]; if(d.blk) delete d.blk[selBlk.k]; { const bs=d.baseSize&&d.baseSize[selBlk.k]; if(bs){ d.blk=d.blk||{}; d.blk[selBlk.k]=Object.assign({},bs); } } buildSlides(); save(); syncBlk();});
 document.getElementById('coverVariant').addEventListener('change',e=>{const d=SLIDES[cur];const canon=coverExtract(d);d.variant=e.target.value;coverApply(d,canon);buildSlides();save();});
 document.getElementById('checksTa').addEventListener('input',e=>{const d=SLIDES[cur]; d.checks=e.target.value.split('\n').map(x=>x.trim()).filter(Boolean); buildSlides(); save();});
-document.getElementById('planche').onclick=()=>{document.body.classList.toggle('planche');document.getElementById('planche').textContent=document.body.classList.contains('planche')?'◧ Revenir à l\'éditeur':'▦ Vue planche (toutes les slides)';};
+document.getElementById('planche').onclick=()=>{document.body.classList.toggle('planche');document.getElementById('planche').textContent=document.body.classList.contains('planche')?'◧ Revenir à l\'éditeur':'Vue planche (toutes les slides)';};
 document.getElementById('addSlide').onclick=()=>{SLIDES.splice(cur+1,0,{type:'page',variant:'tx'});cur++;buildSlides();save();};
 document.getElementById('importClear').onclick=()=>{const ta=document.getElementById('importText');ta.value='';document.getElementById('importConfirm').textContent='';ta.focus();};
 document.getElementById('importBtn').onclick=()=>{
@@ -115,7 +115,7 @@ document.getElementById('importBtn').onclick=()=>{
   cur+=1;
   buildSlides();save();
   ta.value='';
-  conf.textContent=news.length+' slide'+(news.length>1?'s':'')+' ajoutée'+(news.length>1?'s':'')+' ✓';
+  conf.textContent=news.length+' slide'+(news.length>1?'s':'')+' ajoutée'+(news.length>1?'s':'')+' ';
   setTimeout(()=>{conf.textContent='';},2800);
 };
 document.getElementById('dupSlide').onclick=()=>{SLIDES.splice(cur+1,0,JSON.parse(JSON.stringify(SLIDES[cur])));cur++;buildSlides();save();};
@@ -176,9 +176,9 @@ document.getElementById('dlPng').onclick=async()=>{
     const canvas=await html2canvas(slide,{scale:3,width:FORMATS[CONFIG.format].dw,height:FORMATS[CONFIG.format].dh,useCORS:true,allowTaint:true,backgroundColor:null,logging:false});
     var dlNom=(()=>{try{var v=document.getElementById('gdNom');return(v&&v.value.trim())||localStorage.getItem('studio-gdrive-nom')||'slide';}catch(e){return'slide';}})().replace(/[\\\/:*?"<>|]/g,'-');
     const a=document.createElement('a');a.download=dlNom+(cur>0?' & '+(cur+1):'')+'.png';a.href=canvas.toDataURL('image/png');a.click();
-    confirmEl.textContent='✓ '+canvas.width+' × '+canvas.height+' px';
+    confirmEl.textContent=''+canvas.width+' × '+canvas.height+' px';
   }catch(e){confirmEl.textContent='Erreur : '+e.message;}
-  btn.disabled=false;btn.textContent='⬇ Seulement cette slide (PNG)';
+  btn.disabled=false;btn.textContent='Seulement cette slide (PNG)';
 };
 document.getElementById('dlCover').onclick=async()=>{
   const btn=document.getElementById('dlCover'), saveCur=cur;
@@ -190,9 +190,9 @@ document.getElementById('dlCover').onclick=async()=>{
     const canvas=await html2canvas(slide,{scale:3,width:FORMATS[CONFIG.format].dw,height:FORMATS[CONFIG.format].dh,backgroundColor:null,useCORS:true,allowTaint:true,logging:false});
     slide.classList.remove('no-pagination');
     const a=document.createElement('a');a.download='cover-linkedin.png';a.href=canvas.toDataURL('image/png');a.click();
-    confirmEl.textContent='✓ Cover LinkedIn '+canvas.width+' × '+canvas.height+' px';
+    confirmEl.textContent='Cover LinkedIn '+canvas.width+' × '+canvas.height+' px';
   }catch(e){confirmEl.textContent='Erreur : '+e.message;}
-  go(saveCur); btn.disabled=false; btn.textContent='⬇ Cover LinkedIn (PNG, sans pagination)';
+  go(saveCur); btn.disabled=false; btn.textContent='Cover LinkedIn (PNG, sans pagination)';
 };
 
 /* ---------- export PNG : toutes les slides ---------- */
@@ -209,9 +209,9 @@ document.getElementById('dlAll').onclick=async()=>{
       btn.textContent='Génération '+(i+1)+'/'+SLIDES.length+'...';
       await new Promise(r=>setTimeout(r,300));
     }
-    confirmEl.textContent='✓ '+SLIDES.length+' PNG téléchargés';
+    confirmEl.textContent=''+SLIDES.length+' PNG téléchargés';
   }catch(e){confirmEl.textContent='Erreur : '+e.message;}
-  go(saveCur); btn.disabled=false; btn.textContent='⬇ Toutes les slides en PNG';
+  go(saveCur); btn.disabled=false; btn.textContent='Toutes les slides en PNG';
 };
 document.getElementById('dlPdf').onclick=async()=>{
   if(!window.jspdf||!window.jspdf.jsPDF){confirmEl.textContent='Bibliothèque PDF non chargée.';return;}
@@ -228,9 +228,9 @@ document.getElementById('dlPdf').onclick=async()=>{
       btn.textContent='PDF '+(i+1)+'/'+SLIDES.length+'...';
     }
     pdf.save('carrousel.pdf');
-    confirmEl.textContent='✓ PDF '+SLIDES.length+' pages';
+    confirmEl.textContent='PDF '+SLIDES.length+' pages';
   }catch(e){confirmEl.textContent='Erreur : '+e.message;}
-  go(saveCur); btn.disabled=false; btn.textContent='⬇ Tout le carrousel en PDF';
+  go(saveCur); btn.disabled=false; btn.textContent='Tout le carrousel en PDF';
 };
 
 /* ---------- export HTML complet (faithful : on réinjecte SLIDES + CONFIG à jour) ---------- */
@@ -289,7 +289,7 @@ document.getElementById('dlVideo').onclick=async()=>{
     const stopped=new Promise(res=>{rec.onstop=res;});
     try{vid.currentTime=0;}catch(_){}
     try{await vid.play();}catch(_){}
-    let raf;(function loop(){drawFrame();raf=requestAnimationFrame(loop);})();
+    let raf;(function loopTexte(){drawFrame();raf=requestAnimationFrame(loopTexte);})();
     btn.textContent='Enregistrement...';
     rec.start();
     const dur=Math.min((isFinite(vid.duration)&&vid.duration>0)?vid.duration:6,15);
@@ -297,9 +297,9 @@ document.getElementById('dlVideo').onclick=async()=>{
     rec.stop();cancelAnimationFrame(raf);await stopped;
     const blob=new Blob(chunks,{type:mime||'video/webm'});
     const a=document.createElement('a');a.download='carrousel-video-'+String(cur+1).padStart(2,'0')+'.'+ext;a.href=URL.createObjectURL(blob);a.click();
-    confirmEl.textContent='✓ Vidéo '+ext.toUpperCase()+' ('+Math.round(dur)+'s)';
+    confirmEl.textContent='Vidéo '+ext.toUpperCase()+' ('+Math.round(dur)+'s)';
   }catch(e){confirmEl.textContent='Erreur : '+e.message;}
-  btn.disabled=false;btn.textContent='⬇ Vidéo MP4 (slide en cours)';
+  btn.disabled=false;btn.textContent='Vidéo MP4 (slide en cours)';
 };
 
 

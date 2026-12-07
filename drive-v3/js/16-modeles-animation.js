@@ -146,10 +146,10 @@ async function recordSlide(i,preset,dur){
   const peindre=(tt)=>{ if(parMorceaux) drawParts(ctx,W,H,L,tt); else drawAnim(ctx,W,H,L,preset,tt); };
   peindre(0);
   const t0=performance.now(); let raf;
-  (function loop(){
+  (function loopAnim(){
     const t=Math.min((performance.now()-t0)/(dur*1000),1);
     peindre(t);
-    raf=requestAnimationFrame(loop);
+    raf=requestAnimationFrame(loopAnim);
   })();
   rec.start();
   await new Promise(r=>setTimeout(r,dur*1000+150));
@@ -253,11 +253,11 @@ function fitWrap(){const w=document.querySelector('.wrapper'); if(!w) return; do
 window.addEventListener('resize',fitWrap);
 
 var LIB=[];try{LIB=JSON.parse(localStorage.getItem('iac_photos_v3')||'[]')||[];}catch(e){LIB=[];}
-function saveLib(){try{localStorage.setItem('iac_photos_v3',JSON.stringify(LIB));}catch(e){console.warn('Bibliothèque pleine',e);}}
+function saveLibPhotos(){try{localStorage.setItem('iac_photos_v3',JSON.stringify(LIB));}catch(e){console.warn('Bibliothèque pleine',e);}}
 function compressImg(f){return new Promise(function(res){const r=new FileReader();r.onload=function(){const im=new Image();im.onload=function(){const m=1000,k=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.85));};im.src=r.result;};r.readAsDataURL(f);});}
-function renderLib(){const g=document.getElementById('phLib');if(!g) return;g.innerHTML='';LIB.forEach(function(src,i){const w=document.createElement('div');w.style.cssText='position:relative;border:2px solid #333;border-radius:8px;overflow:hidden;cursor:pointer;background:#111;';const im=document.createElement('img');im.src=src;im.style.cssText='width:100%;height:100px;object-fit:cover;display:block;';w.appendChild(im);const x=document.createElement('button');x.textContent='×';x.title='Supprimer';x.style.cssText='position:absolute;top:2px;right:2px;background:#000a;color:#fff;border:0;border-radius:4px;cursor:pointer;padding:0 6px;';x.addEventListener('click',function(e){e.stopPropagation();LIB.splice(i,1);saveLib();renderLib();});w.addEventListener('click',function(){const d=SLIDES[cur];if(!d) return;if(d.video){try{URL.revokeObjectURL(d.video);}catch(_){}delete d.video;}d.bg=src;buildSlides();save();});w.appendChild(x);g.appendChild(w);});}
+function renderLib(){const g=document.getElementById('phLib');if(!g) return;g.innerHTML='';LIB.forEach(function(src,i){const w=document.createElement('div');w.style.cssText='position:relative;border:2px solid #333;border-radius:8px;overflow:hidden;cursor:pointer;background:#111;';const im=document.createElement('img');im.src=src;im.style.cssText='width:100%;height:100px;object-fit:cover;display:block;';w.appendChild(im);const x=document.createElement('button');x.textContent='×';x.title='Supprimer';x.style.cssText='position:absolute;top:2px;right:2px;background:#000a;color:#fff;border:0;border-radius:4px;cursor:pointer;padding:0 6px;';x.addEventListener('click',function(e){e.stopPropagation();LIB.splice(i,1);saveLibPhotos();renderLib();});w.addEventListener('click',function(){const d=SLIDES[cur];if(!d) return;if(d.video){try{URL.revokeObjectURL(d.video);}catch(_){}delete d.video;}d.bg=src;buildSlides();save();});w.appendChild(x);g.appendChild(w);});}
 function renderCh(){const box=document.getElementById('chPrev');if(!box) return;const cs=getComputedStyle(document.getElementById('stage')||document.body);const names=['--c-fond','--c-ink','--c-acc','--c-acc2','--c-doux'];box.innerHTML='';names.forEach(function(n){const v=cs.getPropertyValue(n).trim();if(!v) return;const c=document.createElement('div');c.style.cssText='background:#111;border:1px solid #333;border-radius:8px;padding:6px;font-size:11px;color:#ccc;';c.innerHTML='<div style="height:48px;border-radius:6px;background:'+v+';border:1px solid #333;"></div><div style="margin-top:4px;">'+n+'<br>'+v+'</div>';box.appendChild(c);});const f=document.getElementById('chFonts');if(f){const t=cs.getPropertyValue('--f-txt').trim()||'Montserrat';const h=cs.getPropertyValue('--f-titre').trim()||'League Spartan';f.innerHTML='<div style="font-family:'+h+';font-weight:700;font-size:22px;color:#CAFF00;">Titre · '+h+'</div><div style="font-family:'+t+';font-size:14px;color:#ddd;margin-top:4px;">Corps · '+t+'</div>';}}
-(function(){const a=document.getElementById('phAdd');if(!a) return;a.addEventListener('change',async function(e){for(const f of Array.from(e.target.files)){if(!/^image\//.test(f.type)) continue;LIB.push(await compressImg(f));}saveLib();renderLib();e.target.value='';});})();
+(function(){const a=document.getElementById('phAdd');if(!a) return;a.addEventListener('change',async function(e){for(const f of Array.from(e.target.files)){if(!/^image\//.test(f.type)) continue;LIB.push(await compressImg(f));}saveLibPhotos();renderLib();e.target.value='';});})();
 renderLib();renderCh();
 function buildThumbs(){
   var strip=document.getElementById('slide-thumbs'); if(!strip) return;
@@ -299,14 +299,14 @@ document.addEventListener('change',e=>{ if(e.target&&e.target.id==='animAuto') p
 
 document.getElementById('apercuAnim').onclick=async()=>{
   const btn=document.getElementById('apercuAnim');
-  if(_apercuArret){ _apercuArret(); btn.textContent="▶ Voir l'animation ici"; return; }
+  if(_apercuArret){ _apercuArret(); btn.textContent="Voir l'animation ici"; return; }
   const preset=animOf(SLIDES[cur]);
   if(preset==='none'){ animConfirm.textContent='Choisis une animation au-dessus.'; return; }
   btn.disabled=true; btn.textContent='Préparation…'; animConfirm.textContent='';
   try{
     await jouerApercu(cur,preset,+animDurEl.value||4);
     btn.textContent='■ Arrêter';
-  }catch(e){ animConfirm.textContent='Erreur : '+e.message; btn.textContent="▶ Voir l'animation ici"; }
+  }catch(e){ animConfirm.textContent='Erreur : '+e.message; btn.textContent="Voir l'animation ici"; }
   btn.disabled=false;
 };
 
@@ -347,7 +347,7 @@ document.getElementById('dlAnim').onclick=async()=>{
     const dur=+animDurEl.value||4;
     const r=await recordSlide(cur,animOf(SLIDES[cur]),dur);
     _dl(r.blob,'carrousel-anime-'+String(cur+1).padStart(2,'0')+'.'+r.ext);
-    animConfirm.textContent='✓ Slide '+(cur+1)+' en '+r.ext.toUpperCase()+' ('+dur+'s)';
+    animConfirm.textContent='Slide '+(cur+1)+' en '+r.ext.toUpperCase()+' ('+dur+'s)';
   }catch(e){animConfirm.textContent='Erreur : '+e.message;}
   btn.disabled=false; btn.textContent=lb;
 };
@@ -365,7 +365,7 @@ document.getElementById('dlAnimAll').onclick=async()=>{
       _dl(r.blob,'carrousel-anime-'+String(i+1).padStart(2,'0')+'.'+r.ext);
       await new Promise(r2=>setTimeout(r2,700));
     }
-    animConfirm.textContent='✓ '+SLIDES.length+' vidéos de '+dur+'s';
+    animConfirm.textContent=''+SLIDES.length+' vidéos de '+dur+'s';
   }catch(e){animConfirm.textContent='Erreur : '+e.message;}
   cur=back; buildSlides();
   btn.disabled=false; btn.textContent=lb;
@@ -376,12 +376,12 @@ const capEl=document.getElementById('caption');
 capEl.innerText=CAPTION;
 capEl.addEventListener('input',()=>{CAPTION=capEl.innerText;save();});
 /* Copie robuste (16/10/2026) : le presse-papiers moderne échoue en silence selon le navigateur ou quand la page
-   s'ouvre depuis le disque. Repli sur une zone de texte cachée, et « copié ✓ » seulement si la copie a réussi. */
+   s'ouvre depuis le disque. Repli sur une zone de texte cachée, et « copié » seulement si la copie a réussi. */
 function copierTexte(txt){return new Promise(function(ok){
   var repli=function(){var z=document.createElement('textarea');z.value=txt;z.setAttribute('readonly','');z.style.position='fixed';z.style.top='-1000px';
     document.body.appendChild(z);z.select();z.setSelectionRange(0,txt.length);var r=false;try{r=document.execCommand('copy');}catch(e){}document.body.removeChild(z);ok(r);};
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){ok(true);},repli);}else{repli();}});}
-document.getElementById('copyCap').onclick=()=>{const b=document.getElementById('copyCap');copierTexte(capEl.innerText||CAPTION).then(r=>{b.textContent=r?'copié ✓':'sélectionne le texte et copie-le (⌘C)';setTimeout(()=>b.textContent='copier la légende',r?1200:3500);});};
+document.getElementById('copyCap').onclick=()=>{const b=document.getElementById('copyCap');copierTexte(capEl.innerText||CAPTION).then(r=>{b.textContent=r?'copié ':'sélectionne le texte et copie-le (⌘C)';setTimeout(()=>b.textContent='copier la légende',r?1200:3500);});};
 
 
 /* ---------- branding panel ---------- */
