@@ -1,4 +1,29 @@
 {
   "_note": "Claude met à jour ce fichier avec les publications à valider. Structure : tableau 'publications', chacune avec un titre, une section instagram (slides + legende) et une section linkedin (format + slides/post).",
-  "publications": []
+  "publications": [
+    {
+      "titre": "Reel 11 déc, L'IA, c'est la baguette",
+      "instagram": {
+        "slides": [
+          {
+            "type": "couverture",
+            "titre": "L'IA, c'est comme une baguette magique",
+            "sub": "Sans la bonne formule, elle ne fait rien."
+          }
+        ],
+        "legende": "Même à Poudlard, la baguette ne fait rien toute seule. L'IA, c'est pareil : ce qui compte, c'est ta demande. Tu lui demandes quoi, toi ?\n\n#IA #Notion #Productivité"
+      },
+      "linkedin": {
+        "format": "visuel-unique",
+        "slides": [
+          {
+            "type": "couverture",
+            "titre": "Ta demande, c'est la formule",
+            "sub": "Sans demande claire, l'IA ne fait rien."
+          }
+        ],
+        "post": "Même à Poudlard, la baguette ne fait rien toute seule.\n\nRon a beau la brandir, sans la bonne formule, rien ne sort. L'IA, c'est pareil. Elle ne répond bien que si ta demande est claire.\n\nFranchement, le souci vient rarement de l'outil. Il vient de la phrase qu'on lui donne. « Aide-moi à trouver des clients » ne donne rien d'utile. « Rédige trois relances pour des devis restés sans réponse », si.\n\nAvant de l'ouvrir, demande-toi ce que tu veux qu'elle fasse, concrètement, et pour qui.\n\nTu lui demandes quoi, toi ?\n\n#IA #Notion #Productivité #Entrepreneuriat"
+      }
+    }
+  ]
 }
