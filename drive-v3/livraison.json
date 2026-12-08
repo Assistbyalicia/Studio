@@ -56,6 +56,53 @@
         "format": "post-texte",
         "post": "Tu paies peut-être pour trois outils qui font la même chose ? Et tu refais à la main ce qu'un outil fait déjà ? Ce n'est pas toi le problème. C'est souvent une pile d'outils que personne n'a regardée en entier. Le diagnostic Outils & IA, c'est un petit questionnaire pour dire où tu en es, puis 45 minutes en visio avec moi, et un rapport écrit sous 48 h. 97 € TTC. Tu veux savoir où tu en es ? Envoie-moi DIAGNOSTIC en message privé, et je te dis si ça colle à ta situation.\n\n#IA #Notion #Organisation"
       }
+    },
+    {
+      "titre": "Story 1/3 · Diagnostic (12 déc.)",
+      "instagram": {
+        "slides": [
+          {
+            "type": "couverture",
+            "titre": "Combien d'outils as-tu payés le mois dernier sans les ouvrir ?"
+          }
+        ]
+      }
+    },
+    {
+      "titre": "Story 2/3 · Diagnostic (12 déc.)",
+      "instagram": {
+        "slides": [
+          {
+            "type": "couverture",
+            "titre": "Avant le diagnostic, un petit questionnaire te montre où tu en es.",
+            "sub": "Cinq minutes, pas plus."
+          }
+        ]
+      }
+    },
+    {
+      "titre": "Story 3/3 · Diagnostic (12 déc.)",
+      "instagram": {
+        "slides": [
+          {
+            "type": "couverture",
+            "titre": "Tu veux savoir si ça te concerne ?",
+            "sub": "Écris DIAG en message privé."
+          }
+        ]
+      }
+    },
+    {
+      "titre": "Story repartage · La Main du Roi (13 déc.)",
+      "instagram": {
+        "slides": [
+          {
+            "type": "couverture",
+            "titre": "Tu gardes les décisions, et le reste ?",
+            "sub": "Écris APPEL en commentaire, et on en parle."
+          }
+        ]
+      }
     }
   ]
 }
