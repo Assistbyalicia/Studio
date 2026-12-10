@@ -103,6 +103,19 @@
           }
         ]
       }
+    },
+    {
+      "titre": "Reel La Main du Roi, couverture (13 déc.)",
+      "instagram": {
+        "slides": [
+          {
+            "type": "couverture",
+            "titre": "Le roi décide.",
+            "titleEm": "Ta Main fait tourner le royaume.",
+            "sub": "Chez moi, personne ne finit sans tête."
+          }
+        ]
+      }
     }
   ]
 }
