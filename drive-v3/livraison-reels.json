@@ -29,6 +29,19 @@
           }
         ]
       }
+    },
+    {
+      "titre": "L'IA, c'est la baguette (11 déc.)",
+      "couverture": {
+        "slides": [
+          {
+            "type": "couverture",
+            "variant": "m01",
+            "titre": "L'IA, c'est comme une baguette magique",
+            "sub": "Sans la bonne formule, elle ne fait rien."
+          }
+        ]
+      }
     }
   ]
 }
