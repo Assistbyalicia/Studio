@@ -13,27 +13,22 @@
           {
             "type": "texte",
             "titre": "1. Je structure avant de toucher à un outil",
-            "texte": "On sort ton business de ta tête et on pose tout au même endroit : clients, factures, idées. Je range selon ta façon de bosser, et je ne copie aucun template sans diagnostic.",
-            "petite": "Même une sorcière n'apprend pas ses sorts par cœur. Elle a un grimoire.",
-            "pastille": "1/3"
+            "text": "On sort ton business de ta tête et on pose tout au même endroit : clients, factures, idées. Je range selon ta façon de bosser, et je ne copie aucun template sans diagnostic."
           },
           {
             "type": "texte",
             "titre": "2. J'allège ce qui t'encombre",
-            "texte": "On supprime les abonnements que tu paies sans t'en servir et les pages en double. Moi, j'ai un bureau suréquipé et je bosse dans le canapé 🤣 Parfois, on n'a pas besoin d'être suréquipé pour avancer.",
-            "pastille": "2/3"
+            "text": "On supprime les abonnements que tu paies sans t'en servir et les pages en double. Moi, j'ai un bureau suréquipé et je bosse dans le canapé 🤣 Parfois, on n'a pas besoin d'être suréquipé pour avancer."
           },
           {
             "type": "citation",
             "titre": "3. J'automatise en dernier, et c'est voulu",
-            "texte": "Rien ne s'automatise avant que le process soit clair et posé. Ensuite, tes relances, tes rappels et une partie de ta compta de fin de mois se font sans toi.",
-            "pastille": "3/3"
+            "text": "Rien ne s'automatise avant que le process soit clair et posé. Ensuite, tes relances, tes rappels et une partie de ta compta de fin de mois se font sans toi."
           },
           {
-            "type": "appel",
+            "type": "cta",
             "titre": "À la fin, tu sais où est chaque info sans la chercher",
-            "texte": "Avec mes clientes, je vise 5 à 10 h gagnées par mois, et ça dépend de ta façon de bosser. J'ai déjà accompagné 6 à 7 personnes depuis août 2025, dont une autrice de saga et une prof particulière.",
-            "bouton": "Appel gratuit 30 min"
+            "text": "Avec mes clientes, je vise 5 à 10 h gagnées par mois, et ça dépend de ta façon de bosser. J'ai déjà accompagné 6 à 7 personnes depuis août 2025, dont une autrice de saga et une prof particulière."
           }
         ],
         "legende": "Le secret derrière mes résultats se résume en trois mots, et aucun n'est Notion.\n\nQuand je commence avec une cliente, elle me parle souvent d'outils. Elle cherche le bon logiciel alors que ses infos sont déjà éparpillées entre son ordi, son téléphone et sa tête. Du coup, on prend les choses dans l'ordre : structurer, alléger, puis automatiser.\n\nJ'épingle ce post pour que tu saches comment je bosse avant même qu'on se parle.\n\nSi tu veux savoir par où commencer chez toi, réserve ton appel gratuit de 30 min, le lien est dans ma bio.\n\n#organisationentrepreneur #notion #automatisation #entrepreneurfrancais #assistantevirtuelle",
