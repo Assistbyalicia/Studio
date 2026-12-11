@@ -158,6 +158,21 @@ function makeField(label, value, onChange, tag, big){
 
 /* Traduit une slide de la livraison (couverture/titre) au format de l'éditeur (cover + variant, texte + title). */
 function versEditeur(sl){
+  if(sl.modele){
+    var m = String(sl.modele);
+    if(m.indexOf('cover|')===0){
+      var vv = m.slice(6);
+      var oc = {type:'cover', variant:vv};
+      oc[vv+'_t'] = sl.titre || sl.title || '';
+      if(sl.titleEm) oc[vv+'_acc'] = sl.titleEm;
+      if(sl.sub) oc[vv+'_sub'] = sl.sub;
+      return oc;
+    }
+    if(m.indexOf('page|')===0){
+      return {type:'page', variant:m.slice(5), title: sl.titre || sl.title || '', titleEm: sl.titleEm || '', text: sl.text || sl.body || '', sub: sl.sub || ''};
+    }
+    return {type:m, title: sl.titre || sl.title || '', titleEm: sl.titleEm || '', text: sl.text || sl.body || '', sub: sl.sub || ''};
+  }
   var t = sl.type;
   if(t==='couverture' || t==='cover'){
     var v = sl.variant || 'm01';

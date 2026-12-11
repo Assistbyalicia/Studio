@@ -105,32 +105,38 @@
         "slides": [
           {
             "type": "couverture",
-            "titre": "Tu paies pour des outils que tu n'ouvres plus ?"
+            "titre": "Tu paies pour des outils que tu n'ouvres plus ?",
+            "modele": "cover|m01"
           },
           {
             "type": "texte",
             "titre": "Trois abonnements qui font la même chose.",
-            "text": ""
+            "text": "",
+            "modele": "texte"
           },
           {
             "type": "texte",
             "titre": "Tu refais à la main ce qu'un outil sait déjà faire.",
-            "text": ""
+            "text": "",
+            "modele": "texte"
           },
           {
             "type": "texte",
             "titre": "Avant de tout changer, il faut voir où tu en es.",
-            "text": ""
+            "text": "",
+            "modele": "texte"
           },
           {
             "type": "texte",
             "titre": "Le diagnostic",
-            "text": "Un questionnaire de 5 min, 45 min en visio, un rapport écrit sous 48 h. 97 € TTC."
+            "text": "Un questionnaire de 5 min, 45 min en visio, un rapport écrit sous 48 h. 97 € TTC.",
+            "modele": "texte"
           },
           {
             "type": "cta",
             "titre": "Tu veux savoir si ça te concerne ?",
-            "text": "Commente DIAG"
+            "text": "Commente DIAG",
+            "modele": "cta"
           }
         ],
         "legende": "Une pile d'outils, ça grossit sans bruit. On ajoute un outil pour un besoin précis, à un moment précis, et personne ne revoit l'ensemble.\n\nLe diagnostic sert à ça : regarder ce que tu paies, ce que tu utilises vraiment, et ce qui se chevauche. Tu repars avec un rapport clair, pas avec une liste d'outils de plus à essayer.\n\nSi ça te parle, commente DIAG et je te réponds.\n\n#Notion #Organisation #Productivité"
