@@ -231,10 +231,6 @@ const PAGES = {
 
 /* ---------- Méthode ---------- */
 '1e':(d,v,i,t)=>{const a=ACC(d,'fuchsia');
-  /* La barre suit le texte « Étape 2 sur 5 » : pas de réglage à part à tenir à jour. */
-  const mm=/(\d+)\D+(\d+)/.exec(String(val(d,'p1e_kick','Étape 1 sur 5')).replace(/<[^>]*>/g,''));
-  const tot=mm?Math.max(1,Math.min(8,+mm[2])):5, on=mm?Math.max(1,Math.min(tot,+mm[1])):1;
-  const bar=Array.from({length:tot},(_,k)=>`<div style="flex:1;height:14px;border-radius:100px;background:${k<on?a.c:'var(--c-ligne)'};${k<on?`box-shadow:0 0 16px rgba(${a.rgb},.5);`:''}"></div>`).join('');
   return PW(DS.warm,`
   ${PHALO('top:-300px;right:-300px',`rgba(${a.rgb},.24)`)}
   ${PH(v,i,t,false)}
@@ -244,7 +240,7 @@ const PAGES = {
     <div data-titre="1" style="font:800 110px/1.05 var(--f-titre);letter-spacing:-.045em;color:${DS.ink};margin-top:24px;">${B(d,'p1e_t','Vide ta tête')}</div>
     <div style="font:400 44px/1.5 var(--f-txt);color:${DS.mid};margin-top:36px;max-width:840px;">${B(d,'p1e_txt',"Note en vrac tout ce que tu veux dire, sans filtre. Fautes comprises. L'IA fera le tri, toi tu gardes le fond.")}</div>
   </div>
-  <div style="position:absolute;left:90px;right:90px;bottom:${VY(110)}px;display:flex;gap:14px;">${bar}</div>`);},
+  `);},
 
 '2d':(d,v,i,t)=>pageStrategie(d,v,i,t,'p2d','fuchsia',DS.warm,PHALO('bottom:-300px;right:-300px','rgba(var(--c-acc-rgb),.22)'),
   {kick:'Stratégie 1',titre:"Commence au milieu de l'histoire",txt:"Ta lectrice doit avoir l'impression d'arriver <b>en pleine conversation</b>, dans le vif du sujet.",
