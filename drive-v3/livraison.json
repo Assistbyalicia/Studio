@@ -2,6 +2,54 @@
   "_note": "Claude met à jour ce fichier avec les publications à valider. Structure : tableau 'publications', chacune avec un titre, une section instagram (slides + legende) et une section linkedin (format + slides/post).",
   "publications": [
     {
+      "titre": "Carrousel épinglé Notion, 11 déc",
+      "instagram": {
+        "slides": [
+          {
+            "type": "couverture",
+            "titre": "Le secret derrière mes résultats se résume en 3 mots, et aucun n'est “Notion”.",
+            "sub": "Tes infos sont entre ton ordi, ton téléphone et ta tête."
+          },
+          {
+            "type": "texte",
+            "titre": "1. Je structure avant de toucher à un outil",
+            "texte": "On sort ton business de ta tête et on pose tout au même endroit : clients, factures, idées. Je range selon ta façon de bosser, et je ne copie aucun template sans diagnostic.",
+            "petite": "Même une sorcière n'apprend pas ses sorts par cœur. Elle a un grimoire.",
+            "pastille": "1/3"
+          },
+          {
+            "type": "texte",
+            "titre": "2. J'allège ce qui t'encombre",
+            "texte": "On supprime les abonnements que tu paies sans t'en servir et les pages en double. Moi, j'ai un bureau suréquipé et je bosse dans le canapé 🤣 Parfois, on n'a pas besoin d'être suréquipé pour avancer.",
+            "pastille": "2/3"
+          },
+          {
+            "type": "citation",
+            "titre": "3. J'automatise en dernier, et c'est voulu",
+            "texte": "Rien ne s'automatise avant que le process soit clair et posé. Ensuite, tes relances, tes rappels et une partie de ta compta de fin de mois se font sans toi.",
+            "pastille": "3/3"
+          },
+          {
+            "type": "appel",
+            "titre": "À la fin, tu sais où est chaque info sans la chercher",
+            "texte": "Avec mes clientes, je vise 5 à 10 h gagnées par mois, et ça dépend de ta façon de bosser. J'ai déjà accompagné 6 à 7 personnes depuis août 2025, dont une autrice de saga et une prof particulière.",
+            "bouton": "Appel gratuit 30 min"
+          }
+        ],
+        "legende": "Le secret derrière mes résultats se résume en trois mots, et aucun n'est Notion.\n\nQuand je commence avec une cliente, elle me parle souvent d'outils. Elle cherche le bon logiciel alors que ses infos sont déjà éparpillées entre son ordi, son téléphone et sa tête. Du coup, on prend les choses dans l'ordre : structurer, alléger, puis automatiser.\n\nJ'épingle ce post pour que tu saches comment je bosse avant même qu'on se parle.\n\nSi tu veux savoir par où commencer chez toi, réserve ton appel gratuit de 30 min, le lien est dans ma bio.\n\n#organisationentrepreneur #notion #automatisation #entrepreneurfrancais #assistantevirtuelle",
+        "controle": {
+          "calendrier": "non verifie",
+          "rendu_visuel": "non verifie",
+          "lien_bio": "a confirmer",
+          "mot_cle": "a confirmer (DIAG en option)"
+        }
+      },
+      "linkedin": {
+        "format": "texte",
+        "post": "J'ai commencé comme assistante digitale, et je faisais les tâches qu'on me confiait.\n\nChez plusieurs clientes, je retombais sur le même problème : les infos étaient éparpillées et tout reposait sur leur mémoire. J'ai compris que faire les tâches ne suffisait pas toujours.\n\nAujourd'hui, je travaille toujours dans le même ordre. D'abord je structure : on sort le business de la tête et on pose tout au même endroit. Ensuite j'allège, en supprimant les outils payés pour rien et les pages en double. J'automatise seulement à la fin, parce que rien ne s'automatise avant que le process soit clair et posé.\n\nLe repère que je vise, c'est 5 à 10 h récupérées par mois, selon la personne.\n\nEt toi, tu commencerais par laquelle de ces trois étapes ?\n\n#Organisation #Notion #Automatisation"
+      }
+    },
+    {
       "titre": "Reel 11 déc, L'IA, c'est la baguette",
       "instagram": {
         "slides": [
