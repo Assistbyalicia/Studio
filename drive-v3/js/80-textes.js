@@ -163,6 +163,8 @@ function versEditeur(sl){
     if(m.indexOf('cover|')===0){
       var vv = m.slice(6);
       var oc = {type:'cover', variant:vv};
+      /* Vide les champs du modèle que la livraison ne remplit pas, sinon le texte d'exemple du modèle reste affiché. */
+      ['_t','_acc','_fin','_sub','_pre','_tag1','_tag2','_tag3'].forEach(function(k){ oc[vv+k] = ''; });
       oc[vv+'_t'] = sl.titre || sl.title || '';
       if(sl.titleEm) oc[vv+'_acc'] = sl.titleEm;
       if(sl.sub) oc[vv+'_sub'] = sl.sub;
