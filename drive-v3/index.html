@@ -23,8 +23,10 @@
 <div class="wrapper">
 
 <div class="panel">
-  <div class="ptabs"><button class="ptab active" data-ptab="textes">Textes</button><button class="ptab" data-ptab="modeles">Modèles</button><button class="ptab" data-ptab="reglages">Réglages</button><button class="ptab" data-ptab="photos">Photos</button><button class="ptab" data-ptab="export">Export</button><button class="ptab" data-ptab="charte">Charte</button></div>
+  <div class="ptabs"><button class="ptab active" data-ptab="textes">Textes</button><button class="ptab" data-ptab="structures">Structures</button><button class="ptab" data-ptab="modeles">Modèles</button><button class="ptab" data-ptab="reglages">Réglages</button><button class="ptab" data-ptab="photos">Photos</button><button class="ptab" data-ptab="export">Export</button><button class="ptab" data-ptab="charte">Charte</button></div>
   <div class="ptab-pane" data-pane="textes" id="txtPane" style="padding:8px 0;"></div>
+  <style>.str-card{background:#1a2540;border:1px solid #334;border-radius:10px;padding:10px 12px;margin-bottom:10px;cursor:pointer;transition:border-color .15s}.str-card:hover{border-color:#C4FA07}.str-name{font-weight:700;font-size:13px;color:#C4FA07;margin-bottom:3px}.str-meta{font-size:11px;color:#aaa;margin-bottom:4px}.str-seq{font-size:10px;color:#778;line-height:1.4}</style>
+  <div class="ptab-pane" data-pane="structures" hidden><div style="padding:8px"><p style="font-size:11px;color:#aaa;margin:0 0 12px">Charge un carrousel complet. Tu peux ensuite modifier chaque slide depuis l'onglet Modèles.</p><div class="str-card" data-str="storytelling"><div class="str-name">Storytelling</div><div class="str-meta">7 slides · tofu · récit perso</div><div class="str-seq">Couverture → Intro récit → Constat → Étape → Chiffre clé → Récap → CTA</div></div><div class="str-card" data-str="expertise"><div class="str-name">Expertise</div><div class="str-meta">6 slides · mofu · méthode</div><div class="str-seq">Couverture → Liste → Process → Avant/après → Prompt → Final</div></div><div class="str-card" data-str="vente"><div class="str-name">Vente</div><div class="str-meta">6 slides · bofu · offre</div><div class="str-seq">Couverture → Constat → Étape → Avant/après → Résultat → CTA</div></div></div></div>
   <div class="ptab-pane" data-pane="modeles" hidden="">
   <h2>Format</h2>
   <div class="fmtbtns">
@@ -263,4 +265,6 @@ La 1re ligne de chaque bloc devient le titre." style="width:100%;min-height:82px
 <div id="gdHint" class="hint" style="margin-top:4px;"></div>
 </details>
 <script src="js/70-google-drive.js"></script>
-<script src="js/80-textes.js"></script></body></html>
+<script src="js/80-textes.js"></script>
+<script src="js/55-structures.js"></script>
+</body></html>
