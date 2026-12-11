@@ -43,6 +43,23 @@
           }
         ]
       }
+    },
+    {
+      "titre": "Une cliente qui découvre son espace Notion (13 déc.)",
+      "script": "1. Une cliente avait plein d'idées, qui lui échappaient.\n2. Elle les envoie maintenant depuis Claude ou ChatGPT, directement dans Notion.\n3. Plus rien ne se perd en route.\n4. Elle me dit : « Ça m'a enlevé un poids dans ma tête, un truc de fou. »\n5. Résultat : elle est beaucoup plus dans la créativité.\n6. Tu veux le même système ? Envoie EXPRESS en commentaire.",
+      "legende": "Ton cerveau n'est pas fait pour porter tout ton business. Ton système, si. Une cliente envoie ses idées de Claude ou ChatGPT directement dans Notion, et elle ne les perd plus. Si tu veux le même système, envoie EXPRESS en commentaire.\n\n#Notion #OrganisationDeTravail #Freelance #Automatisation",
+      "post": "Une cliente avait plein d'idées, qui lui échappaient.\n\nElle les envoie maintenant depuis Claude ou ChatGPT, directement dans Notion. Plus rien ne se perd en route.\n\nElle me dit : « Ça m'a enlevé un poids dans ma tête, un truc de fou. »\n\nSi tu veux le même système, dis-le-moi en commentaire.",
+      "couverture": {
+        "slides": [
+          {
+            "type": "couverture",
+            "variant": "m01",
+            "titre": "Ça m'a enlevé un poids",
+            "titleEm": "dans ma tête",
+            "sub": "Ses idées ne se perdent plus."
+          }
+        ]
+      }
     }
   ]
 }
