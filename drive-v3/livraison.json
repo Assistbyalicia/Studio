@@ -40,24 +40,6 @@
       }
     },
     {
-      "titre": "Diagnostic Outils & IA (12 déc.)",
-      "instagram": {
-        "slides": [
-          {
-            "type": "couverture",
-            "titre": "Diagnostic Outils & IA",
-            "titleEm": "97 € TTC",
-            "sub": "45 min en visio, rapport écrit sous 48 h"
-          }
-        ],
-        "legende": "Tu paies des outils que tu n'ouvres plus ? Trois abonnements qui font la même chose, et tu refais à la main ce qu'un outil sait déjà faire. Ça arrive plus souvent qu'on le croit, et rarement par manque de rigueur. Avant de tout changer, il faut voir où tu en es. Le diagnostic, c'est un petit questionnaire, 45 minutes en visio avec moi, et un rapport écrit sous 48 h. 97 € TTC. Tu veux savoir si ça te concerne ? Écris-moi DIAGNOSTIC en message privé.\n\n#Notion #Organisation #Productivité"
-      },
-      "linkedin": {
-        "format": "post-texte",
-        "post": "Tu paies peut-être pour trois outils qui font la même chose ? Et tu refais à la main ce qu'un outil fait déjà ? Ce n'est pas toi le problème. C'est souvent une pile d'outils que personne n'a regardée en entier. Le diagnostic Outils & IA, c'est un petit questionnaire pour dire où tu en es, puis 45 minutes en visio avec moi, et un rapport écrit sous 48 h. 97 € TTC. Tu veux savoir où tu en es ? Envoie-moi DIAGNOSTIC en message privé, et je te dis si ça colle à ta situation.\n\n#IA #Notion #Organisation"
-      }
-    },
-    {
       "titre": "Story 1/3 · Diagnostic (12 déc.)",
       "instagram": {
         "slides": [
@@ -115,6 +97,47 @@
             "sub": "Chez moi, personne ne finit sans tête."
           }
         ]
+      }
+    },
+    {
+      "titre": "Diagnostic Outils & IA (12 déc.)",
+      "instagram": {
+        "slides": [
+          {
+            "type": "couverture",
+            "titre": "Tu paies pour des outils que tu n'ouvres plus ?"
+          },
+          {
+            "type": "texte",
+            "titre": "Trois abonnements qui font la même chose.",
+            "text": ""
+          },
+          {
+            "type": "texte",
+            "titre": "Tu refais à la main ce qu'un outil sait déjà faire.",
+            "text": ""
+          },
+          {
+            "type": "texte",
+            "titre": "Avant de tout changer, il faut voir où tu en es.",
+            "text": ""
+          },
+          {
+            "type": "texte",
+            "titre": "Le diagnostic",
+            "text": "Un questionnaire de 5 min, 45 min en visio, un rapport écrit sous 48 h. 97 € TTC."
+          },
+          {
+            "type": "cta",
+            "titre": "Tu veux savoir si ça te concerne ?",
+            "text": "Commente DIAG"
+          }
+        ],
+        "legende": "Une pile d'outils, ça grossit sans bruit. On ajoute un outil pour un besoin précis, à un moment précis, et personne ne revoit l'ensemble.\n\nLe diagnostic sert à ça : regarder ce que tu paies, ce que tu utilises vraiment, et ce qui se chevauche. Tu repars avec un rapport clair, pas avec une liste d'outils de plus à essayer.\n\nSi ça te parle, commente DIAG et je te réponds.\n\n#Notion #Organisation #Productivité"
+      },
+      "linkedin": {
+        "format": "post-texte",
+        "post": "Tu paies peut-être pour trois outils qui font la même chose ?\n\nEt tu refais à la main ce qu'un outil fait déjà.\n\nCe n'est presque jamais un problème de rigueur. C'est une pile d'outils que personne n'a regardée en entier.\n\nAvant de tout changer, il faut voir où tu en es. Le diagnostic Outils & IA, c'est un questionnaire de cinq minutes, 45 minutes en visio avec moi, et un rapport écrit sous 48 h. 97 € TTC.\n\nTu veux savoir si ça te concerne ? Commente DIAG et je te réponds.\n\n#IA #Notion #Organisation"
       }
     }
   ]
