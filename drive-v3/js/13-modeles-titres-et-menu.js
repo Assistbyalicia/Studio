@@ -185,7 +185,7 @@ function buildHTML(d,v,i,total){
 
   if(d.type==='cta') return `${h}
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;padding:10px 28px;">
-      <p class="cta-title" style="color:${texte}"><span>${B(d,'ctaTitle','Tu veux aller plus loin')}</span> <em style="color:${acc}">?</em></p>
+      <p class="cta-title" style="color:${texte}"><span>${B(d,'ctaTitle','Tu veux aller plus loin')}</span></p>
       <p class="cta-sub" style="color:${texte}">${B(d,'ctaSub','Commente le mot ci-dessous et je t\'envoie la ressource.')}</p>
       <div class="cta-btn" style="background:${acc};color:#fff;box-shadow:0 6px 18px ${acc}4d">→ Commente <strong>${B(d,'keyword','MOT')}</strong></div>
     </div>${f}`;
