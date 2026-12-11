@@ -41,6 +41,35 @@ function renderPubs(data){
     sum.textContent = (pub.titre || 'Publication ' + (pi+1));
     block.appendChild(sum);
 
+    /* Modèle : affiché sous le titre, avec accès direct à l'onglet Modèles */
+    var mRow = document.createElement('div');
+    mRow.style.cssText='display:flex;align-items:center;gap:8px;font-size:11px;color:#aaa;padding:6px 0;';
+    var mTxt = document.createElement('span');
+    mTxt.textContent = 'Modèle : ' + (pub.modele || 'non précisé');
+    var mBtn = document.createElement('button');
+    mBtn.type = 'button';
+    mBtn.textContent = 'Choisir le modèle';
+    mBtn.style.cssText='font-size:11px;padding:4px 8px;';
+    mBtn.onclick = function(){
+      var t = document.querySelector('.ptab[data-ptab="modeles"]');
+      if(t) t.click();
+    };
+    mRow.appendChild(mTxt);
+    mRow.appendChild(mBtn);
+    block.appendChild(mRow);
+    if(pub.modele){
+      var ms = document.getElementById('model');
+      if(ms){
+        for(var k=0;k<ms.options.length;k++){
+          if(ms.options[k].value === pub.modele || ms.options[k].text === pub.modele){
+            ms.value = ms.options[k].value;
+            ms.dispatchEvent(new Event('change'));
+            break;
+          }
+        }
+      }
+    }
+
     /* Instagram */
     if(pub.instagram){
       block.appendChild(makeSection('📸 Instagram', pub.instagram, 'instagram', pi));
