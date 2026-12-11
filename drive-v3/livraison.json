@@ -6,27 +6,27 @@
       "instagram": {
         "slides": [
           {
-            "type": "couverture",
+            "modele": "cover|m01",
             "titre": "Le secret derrière mes résultats se résume en 3 mots, et aucun n'est “Notion”.",
             "sub": "Tes infos sont entre ton ordi, ton téléphone et ta tête."
           },
           {
-            "type": "texte",
+            "modele": "page|1e",
             "titre": "1. Je structure avant de toucher à un outil",
             "text": "On sort ton business de ta tête et on pose tout au même endroit : clients, factures, idées. Je range selon ta façon de bosser, et je ne copie aucun template sans diagnostic."
           },
           {
-            "type": "texte",
+            "modele": "page|1h",
             "titre": "2. J'allège ce qui t'encombre",
             "text": "On supprime les abonnements que tu paies sans t'en servir et les pages en double. Moi, j'ai un bureau suréquipé et je bosse dans le canapé 🤣 Parfois, on n'a pas besoin d'être suréquipé pour avancer."
           },
           {
-            "type": "citation",
+            "modele": "page|1c",
             "titre": "3. J'automatise en dernier, et c'est voulu",
             "text": "Rien ne s'automatise avant que le process soit clair et posé. Ensuite, tes relances, tes rappels et une partie de ta compta de fin de mois se font sans toi."
           },
           {
-            "type": "cta",
+            "modele": "page|1t",
             "titre": "À la fin, tu sais où est chaque info sans la chercher",
             "text": "Avec mes clientes, je vise 5 à 10 h gagnées par mois, et ça dépend de ta façon de bosser. J'ai déjà accompagné 6 à 7 personnes depuis août 2025, dont une autrice de saga et une prof particulière."
           }
