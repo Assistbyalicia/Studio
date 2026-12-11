@@ -106,31 +106,31 @@
           {
             "type": "couverture",
             "titre": "Tu paies pour des outils que tu n'ouvres plus ?",
-            "modele": "cover|m01"
+            "modele": "cover|m03"
           },
           {
             "type": "texte",
             "titre": "Trois abonnements qui font la même chose.",
             "text": "",
-            "modele": "texte"
+            "modele": "liste"
           },
           {
             "type": "texte",
             "titre": "Tu refais à la main ce qu'un outil sait déjà faire.",
             "text": "",
-            "modele": "texte"
+            "modele": "citation"
           },
           {
             "type": "texte",
             "titre": "Avant de tout changer, il faut voir où tu en es.",
             "text": "",
-            "modele": "texte"
+            "modele": "checklist"
           },
           {
             "type": "texte",
             "titre": "Le diagnostic",
             "text": "Un questionnaire de 5 min, 45 min en visio, un rapport écrit sous 48 h. 97 € TTC.",
-            "modele": "texte"
+            "modele": "process"
           },
           {
             "type": "cta",
