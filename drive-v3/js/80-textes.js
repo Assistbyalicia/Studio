@@ -173,7 +173,22 @@ function versEditeur(sl){
     if(m.indexOf('page|')===0){
       return {type:'page', variant:m.slice(5), title: sl.titre || sl.title || '', titleEm: sl.titleEm || '', text: sl.text || sl.body || '', sub: sl.sub || ''};
     }
-    return {type:m, title: sl.titre || sl.title || '', titleEm: sl.titleEm || '', text: sl.text || sl.body || '', sub: sl.sub || ''};
+    var tx = sl.text || sl.body || '';
+    var lines = tx.split('\n').map(function(x){ return x.trim(); }).filter(Boolean);
+    if(m==='liste'){
+      return {type:'liste', listTitle: sl.titre || sl.title || '', items: lines.map(function(x){ return x.replace(/^[•\-]\s*/,''); })};
+    }
+    if(m==='process'){
+      return {type:'process', processTitle: sl.titre || sl.title || '', steps: lines.map(function(x,i){ return ['Étape '+(i+1), x.replace(/^\d+\.\s*/,'')]; })};
+    }
+    if(m==='citation'){
+      return {type:'citation', quote: tx, author: sl.sub || ''};
+    }
+    if(m==='cta'){
+      var kw = (tx.match(/Commente\s+([A-Za-zÀ-ÿ]+)/)||[])[1] || '';
+      return {type:'cta', ctaTitle: sl.titre || sl.title || '', ctaSub: tx, keyword: kw};
+    }
+    return {type:m, title: sl.titre || sl.title || '', titleEm: sl.titleEm || '', text: tx, sub: sl.sub || ''};
   }
   var t = sl.type;
   if(t==='couverture' || t==='cover'){
