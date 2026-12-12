@@ -1,47 +1,4 @@
 {
   "_note": "Claude met à jour ce fichier avec les publications à valider. Structure : tableau 'publications', chacune avec un titre, une section instagram (slides + legende) et une section linkedin (format + slides/post).",
-  "publications": [
-    {
-      "titre": "Réel 14 déc. · Un bouton à la place de ta mémoire (couverture)",
-      "instagram": {
-        "slides": [
-          {
-            "type": "couverture",
-            "variant": "m01",
-            "titre": "Un bouton à la place de ta mémoire",
-            "sub": "Tâche, date, suivi, au même endroit"
-          }
-        ],
-        "legende": ""
-      }
-    },
-    {
-      "titre": "Story repartage · Un bouton à la place de ta mémoire (14 déc.)",
-      "instagram": {
-        "slides": [
-          {
-            "type": "couverture",
-            "variant": "m01",
-            "titre": "Un bouton à la place de ta mémoire",
-            "sub": "Regarde en 25 secondes."
-          }
-        ],
-        "legende": ""
-      }
-    },
-    {
-      "titre": "Story interaction · Ta to-do, elle est où ? (14 déc.)",
-      "instagram": {
-        "slides": [
-          {
-            "type": "couverture",
-            "variant": "m01",
-            "titre": "Ta to-do, elle est où ?",
-            "sub": "Dis-le en un mot."
-          }
-        ],
-        "legende": ""
-      }
-    }
-  ]
+  "publications": []
 }
