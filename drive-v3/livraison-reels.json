@@ -2,6 +2,19 @@
   "_note": "Claude met à jour ce fichier avec les réels à valider.",
   "reels": [
     {
+      "titre": "Un bouton à la place de ta mémoire (14 déc.)",
+      "couverture": {
+        "slides": [
+          {
+            "type": "couverture",
+            "variant": "m01",
+            "titre": "Un bouton à la place de ta mémoire",
+            "sub": "Tâche, date, suivi, au même endroit"
+          }
+        ]
+      }
+    },
+    {
       "titre": "Mon bureau suréquipé",
       "script": "Je bosse dans le canapé... avec un bureau de ministre à côté.",
       "legende": "Mon bureau suréquipé, je bosse dans le canapé 🛋️\n\nParce qu'avoir le bon setup ne veut pas dire s'en servir.\n\nToi aussi ? 👇\n\n#entrepreneuriat #organisation #freelance #travail #productivité",
