@@ -14,6 +14,34 @@
         ],
         "legende": ""
       }
+    },
+    {
+      "titre": "Story repartage · Un bouton à la place de ta mémoire (14 déc.)",
+      "instagram": {
+        "slides": [
+          {
+            "type": "couverture",
+            "variant": "m01",
+            "titre": "Un bouton à la place de ta mémoire",
+            "sub": "Regarde en 25 secondes."
+          }
+        ],
+        "legende": ""
+      }
+    },
+    {
+      "titre": "Story interaction · Ta to-do, elle est où ? (14 déc.)",
+      "instagram": {
+        "slides": [
+          {
+            "type": "couverture",
+            "variant": "m01",
+            "titre": "Ta to-do, elle est où ?",
+            "sub": "Dis-le en un mot."
+          }
+        ],
+        "legende": ""
+      }
     }
   ]
 }
