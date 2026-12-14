@@ -1,4 +1,19 @@
 {
   "_note": "Claude met à jour ce fichier avec les publications à valider. Structure : tableau 'publications', chacune avec un titre, une section instagram (slides + legende) et une section linkedin (format + slides/post).",
-  "publications": []
+  "publications": [
+    {
+      "titre": "Avant d'automatiser, trois vérifications (LinkedIn 15 déc.)",
+      "linkedin": {
+        "format": "visuel-unique",
+        "slides": [
+          {
+            "type": "titre",
+            "titre": "Avant d'automatiser, trois vérifications.",
+            "text": "1. La tâche se fait-elle toujours pareil ?\n2. Sais-tu la faire à la main ?\n3. Qui la fait, et combien de temps ça prend ?"
+          }
+        ],
+        "post": "Automatiser une tâche qui n'est pas claire, c'est automatiser le bazar. Le résultat va plus vite, mais il reste faux.\n\nAvant de brancher quoi que ce soit (un formulaire, un email, un tableur ou une base Notion), je regarde trois choses. Si la tâche change à chaque fois, je la stabilise d'abord. Si personne ne sait la faire à la main, je la fais une fois et je la note. Si elle prend deux minutes par semaine, elle ne mérite peut-être pas d'automatisation.\n\nCette étape prend du temps, mais elle évite de payer deux fois.\n\nAs-tu déjà pensé à te poser ces 3 questions ?\n\n#automatisation #Notion #organisation"
+      }
+    }
+  ]
 }
