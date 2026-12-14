@@ -73,6 +73,19 @@
           }
         ]
       }
+    },
+    {
+      "titre": "Avant d'automatiser, une question (15 déc.)",
+      "couverture": {
+        "slides": [
+          {
+            "type": "couverture",
+            "variant": "m01",
+            "titre": "Avant d'automatiser, une question",
+            "sub": "Elle t'évite d'automatiser un bazar"
+          }
+        ]
+      }
     }
   ]
 }
