@@ -86,6 +86,19 @@
           }
         ]
       }
+    },
+    {
+      "titre": "Story repartage du 15 déc. (à publier à la main)",
+      "format": "story",
+      "couverture": {
+        "slides": [
+          {
+            "type": "couverture",
+            "variant": "m01",
+            "titre": "Avant d'automatiser, pose-toi une question"
+          }
+        ]
+      }
     }
   ]
 }
