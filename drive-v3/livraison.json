@@ -14,39 +14,6 @@
         ],
         "legende": "Le petit détail d'hier, celui qu'on ne veut surtout pas oublier. Mets-le dans une liste, et ta tête peut enfin souffler. Et toi, qu'est-ce qu'elle garde en ce moment ?"
       }
-    },
-    {
-      "titre": "Ce que 2026 m'a appris sur les process (26 déc.) : carrousel Instagram",
-      "instagram": {
-        "slides": [
-          {
-            "type": "couverture",
-            "titre": "Ce que 2026 m'a appris",
-            "titleEm": "sur les process."
-          },
-          {
-            "type": "texte",
-            "titre": "Dans la tête de quelqu'un",
-            "text": "Un process qui n'est écrit nulle part finit toujours dans la tête de quelqu'un. Et quand cette personne est absente, ça part en vrille."
-          },
-          {
-            "type": "texte",
-            "titre": "Les infos au même endroit",
-            "text": "Un dossier se reprend vite quand les infos sont au même endroit. Sinon, on perd un temps fou à chercher, clairement."
-          },
-          {
-            "type": "texte",
-            "titre": "Trois choses par dossier",
-            "text": "Depuis, je note trois choses pour chaque dossier : le contexte, la dernière décision, la prochaine action. Du coup, je ne repars plus de zéro."
-          },
-          {
-            "type": "texte",
-            "titre": "Et toi ?",
-            "text": "Et toi, tu notes où, tes process ?"
-          }
-        ],
-        "legende": "Ce que 2026 m'a appris : un process pas écrit finit dans la tête de quelqu'un. Garde ça en tête pour ta nouvelle année."
-      }
     }
   ],
   "reels": [
