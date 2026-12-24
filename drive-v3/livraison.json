@@ -1,6 +1,21 @@
 {
   "_note": "Claude met à jour ce fichier avec toutes les publications à valider. Il remplace l'éditeur de carrousel. Sections : 'publications' (carrousels et posts LinkedIn/Instagram) et 'reels' (réels Instagram).",
-  "publications": [],
+  "publications": [
+    {
+      "titre": "Ta tête garde tout (28 déc.) : post Instagram",
+      "instagram": {
+        "slides": [
+          {
+            "type": "couverture",
+            "titre": "Ta tête garde tout,",
+            "titleEm": "même le petit détail d'hier.",
+            "sub": "photo conseillée : photos/hiver/02-au-travail/au-travail-pull-col-roule-bureau-ecrit-01.jpg"
+          }
+        ],
+        "legende": "Le petit détail d'hier, celui qu'on ne veut surtout pas oublier. Mets-le dans une liste, et ta tête peut enfin souffler. Et toi, qu'est-ce qu'elle garde en ce moment ?"
+      }
+    }
+  ],
   "reels": [
     {
       "titre": "Trois choses à ranger avant janvier (26 déc.)",
