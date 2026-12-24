@@ -126,6 +126,21 @@
           }
         ]
       }
+    },
+    {
+      "titre": "Trois choses à ranger avant janvier (26 déc.)",
+      "script": "Trois choses à ranger avant janvier. D'abord, la liste de tes clients actifs, pas celle de l'an dernier. Ensuite, les devis qui traînent encore. Et enfin, ce qui revient chaque mois, pour ne plus le chercher. Et toi, tu commences par laquelle ?",
+      "legende": "Trois choses à ranger dans ton Notion avant janvier. Clairement, ça évite de repartir de zéro. Et toi, tu commences par laquelle ?\n\n#Notion #Organisation #Freelance",
+      "couverture": {
+        "slides": [
+          {
+            "type": "couverture",
+            "variant": "m01",
+            "titre": "Trois choses à ranger",
+            "titleEm": "avant janvier"
+          }
+        ]
+      }
     }
   ]
 }
