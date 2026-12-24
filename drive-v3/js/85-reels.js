@@ -31,7 +31,7 @@ function renderReels(data){
   if(!reels.length){
     var empty = document.createElement('div');
     empty.style.cssText='color:#888;font-size:12px;padding:16px 8px;text-align:center;';
-    empty.textContent = 'Aucun réel dans la livraison. Claude met à jour livraison-reels.json.';
+    empty.textContent = 'Aucun réel dans la livraison. Claude met à jour livraison.json.';
     pane.appendChild(empty);
     return;
   }
@@ -233,7 +233,7 @@ loadBtn.onclick = async function(){
   loadBtn.disabled = true;
   loadBtn.textContent = 'Chargement…';
   try{
-    var r = await fetch('livraison-reels.json?_='+Date.now());
+    var r = await fetch('livraison.json?_='+Date.now());
     if(!r.ok) throw new Error('HTTP '+r.status);
     var d = await r.json();
     currentData = d;
