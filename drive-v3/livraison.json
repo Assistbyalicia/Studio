@@ -14,6 +14,20 @@
         ],
         "legende": "Le petit détail d'hier, celui qu'on ne veut surtout pas oublier. Mets-le dans une liste, et ta tête peut enfin souffler. Et toi, qu'est-ce qu'elle garde en ce moment ?"
       }
+    },
+    {
+      "titre": "Mes trois priorités pour 2027 (1er janv.) : visuel unique Instagram",
+      "instagram": {
+        "slides": [
+          {
+            "type": "couverture",
+            "titre": "Mes trois priorités",
+            "titleEm": "pour 2027.",
+            "sub": "Un système qui tient. Des process écrits pour chaque client. Un appel de 30 minutes pour qui veut savoir par où commencer."
+          }
+        ],
+        "legende": "Trois priorités pour 2027. Commente APPEL si tu veux qu'on regarde la tienne ensemble, en 30 minutes."
+      }
     }
   ],
   "reels": [
