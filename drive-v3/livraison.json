@@ -1,5 +1,5 @@
 {
-  "_note": "Claude met à jour ce fichier avec les publications à valider. Structure : tableau 'publications', chacune avec un titre, une section instagram (slides + legende) et une section linkedin (format + slides/post).",
+  "_note": "Claude met à jour ce fichier avec toutes les publications à valider. Il remplace l'éditeur de carrousel. Sections : 'publications' (carrousels et posts LinkedIn/Instagram) et 'reels' (réels Instagram).",
   "publications": [
     {
       "titre": "Reel 8 décembre : Mon bureau suréquipé",
@@ -94,6 +94,37 @@
       "linkedin": {
         "format": "post-texte",
         "post": "Mon bureau est suréquipé. Deux écrans, un bon clavier, une chaise ultra confort.\n\nEt pourtant, une bonne partie de mon travail se fait dans le canapé.\n\nCe n'est pas une question de matériel. Selon ce que je fais, je n'ai pas besoin du même endroit : réfléchir, relire et préparer se passent mieux loin de l'écran. Exécuter, lui, a besoin de la table.\n\nLe piège, c'est de croire qu'il faut tout installer au bureau pour être sérieuse.\n\nEt toi, tu travailles où ? Ton lieu correspond-il à ce que tu fais vraiment dans ta journée ?\n\n#Organisation #Productivité #Notion"
+      }
+    }
+  ],
+  "reels": [
+    {
+      "titre": "Un bouton à la place de ta mémoire (14 déc.)",
+      "couverture": {
+        "slides": [
+          {
+            "type": "couverture",
+            "variant": "m01",
+            "titre": "Un bouton à la place de ta mémoire",
+            "sub": "Tâche, date, suivi, au même endroit"
+          }
+        ]
+      }
+    },
+    {
+      "titre": "Mon bureau suréquipé",
+      "script": "Je bosse dans le canapé... avec un bureau de ministre à côté.",
+      "legende": "Mon bureau suréquipé, je bosse dans le canapé 🛋️\n\nParce qu'avoir le bon setup ne veut pas dire s'en servir.\n\nToi aussi ? 👇\n\n#entrepreneuriat #organisation #freelance #travail #productivité",
+      "post": "On investit dans le bon matériel, les bons outils, le bon setup.\n\nEt au final on bosse depuis le canapé.\n\nParce que c'est là qu'on est bien.",
+      "couverture": {
+        "slides": [
+          {
+            "type": "couverture",
+            "variant": "m01",
+            "titre": "Mon bureau suréquipé",
+            "titleEm": "je bosse dans le canapé"
+          }
+        ]
       }
     }
   ]
