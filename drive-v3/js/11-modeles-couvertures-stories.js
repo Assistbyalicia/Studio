@@ -276,7 +276,8 @@ const COVERS = {
   <div style="${mTIT}font-size:${mFit(d,124,30,['m05_t','m05_acc','m05_fin'],["L'inbox n'est pas un",'planning','.'])}px;line-height:1.08;margin-top:40px;">${B(d,'m05_t',"L'inbox n'est pas un")} ${B(d,'m05_acc','planning',null,'display:inline-block;background:var(--c-acc);color:var(--c-fond);border-radius:999px;padding:0 36px;')}${mColle(val(d,'m05_fin','.'))}${B(d,'m05_fin','.')}</div>
   ${mBas(`<div style="font-size:34px;line-height:1.4;">${B(d,'m05_sub','Bloque deux créneaux par semaine pour répondre aux messages.')}</div>`,v,d)}`)),
 
-'m06':mCadre(mNUIT,(d,v)=>mPage(mNUIT,'padding:110px 90px 60px;',`
+'m06':mCadre(mNUIT,(d,v)=>mPage(d.bg?'transparent':mNUIT,'padding:110px 90px 60px;',`
+  ${d.bg?coverPhoto(d)+'<div style="position:absolute;inset:0;background:rgba(0,0,0,.5);pointer-events:none;"></div>':''}
   <div style="${mLEG}">${B(d,'m06_pre','Signature du devis')}</div>
   <div style="${mTIT}font-size:${mFit(d,190,18,['m06_t','m06_acc','m06_fin'],['Ne démarre','pas.',''])}px;line-height:.9;margin-top:50px;">${B(d,'m06_t','Ne démarre')} <span style="color:var(--c-acc2);">${B(d,'m06_acc','pas.')}</span> ${B(d,'m06_fin','')}</div>
   <div style="font-size:38px;line-height:1.3;font-weight:700;margin-top:40px;">${B(d,'m06_sub','Tant que ces trois points ne sont pas cochés :')}</div>
