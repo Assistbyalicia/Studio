@@ -187,7 +187,7 @@ function buildHTML(d,v,i,total){
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;padding:10px 28px;">
       <p class="cta-title" style="color:${texte}"><span>${B(d,'ctaTitle','Tu veux aller plus loin ?')}</span></p>
       <p class="cta-sub" style="color:${texte}">${B(d,'ctaSub','Commente le mot ci-dessous et je t\'envoie la ressource.')}</p>
-      <div class="cta-btn" style="background:${acc};color:#fff;box-shadow:0 6px 18px ${acc}4d">${B(d,'cta_prefix','→ Commente')} <strong>${B(d,'keyword','MOT')}</strong></div>
+      <div class="cta-btn" style="background:${acc};color:#fff;box-shadow:0 6px 18px ${acc}4d">${B(d,'cta_prefix','→ Commente',null,'display:inline')} <strong>${B(d,'keyword','MOT',null,'display:inline')}</strong></div>
     </div>${f}`;
 
   if(d.type==='ctaFollow') return `${h}
