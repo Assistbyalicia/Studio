@@ -28,6 +28,124 @@
         ],
         "legende": "Trois priorités pour 2027. Commente APPEL si tu veux qu'on regarde la tienne ensemble, en 30 minutes."
       }
+    },
+    {
+      "titre": "Je me présente, version 2027 (4 janv.) : carrousel Instagram",
+      "instagram": {
+        "slides": [
+          {
+            "type": "couverture",
+            "titre": "Je me présente,",
+            "titleEm": "version 2027.",
+            "sub": "Alicia, Assist By Alicia."
+          },
+          {
+            "type": "texte",
+            "titre": "Au départ,",
+            "titleEm": "assistante digitale polyvalente.",
+            "text": "Emails, contenus, outils : toutes ces petites tâches qui font tourner une activité."
+          },
+          {
+            "type": "texte",
+            "titre": "Le même problème",
+            "titleEm": "chez presque tous mes clients.",
+            "text": "Des informations éparpillées, des suivis qui reposaient sur la mémoire, un administratif de plus en plus lourd."
+          },
+          {
+            "type": "texte",
+            "titre": "Il manquait",
+            "titleEm": "un système clair.",
+            "text": "Je me suis spécialisée dans Notion et l'automatisation."
+          },
+          {
+            "type": "texte",
+            "titre": "Je ne fais pas",
+            "titleEm": "le travail à ta place.",
+            "text": "Je mets le système en place avec toi pour que tu puisses t'en servir."
+          },
+          {
+            "type": "texte",
+            "titre": "Trois temps :",
+            "titleEm": "structurer, alléger, automatiser."
+          },
+          {
+            "type": "texte",
+            "titre": "En 2027,",
+            "titleEm": "Express Notion.",
+            "text": "Un système Notion sur mesure, livré en 7 jours, pour régler le problème qui te coûte le plus de temps."
+          },
+          {
+            "type": "texte",
+            "titre": "Par où commencer",
+            "titleEm": "chez toi ?",
+            "text": "Commente APPEL ou EXPRESS et je t'envoie le lien de l'appel gratuit de 30 minutes."
+          }
+        ],
+        "legende": "Je me présente à nouveau, pour toutes les personnes arrivées ces derniers mois. Je t'explique d'où je viens, comment je travaille et ce que je te propose cette année. J'épingle ce post. Commente APPEL ou EXPRESS pour recevoir le lien de l'appel gratuit de 30 minutes."
+      }
+    },
+    {
+      "titre": "Le bureau et le canapé (6 janv.) : post Instagram",
+      "instagram": {
+        "slides": [
+          {
+            "type": "couverture",
+            "titre": "J'ai un bureau.",
+            "titleEm": "Je bosse dans le canapé.",
+            "sub": "photo conseillée : ordinateur sur le canapé, sans visage"
+          }
+        ],
+        "legende": "J'ai un bureau, je bosse dans le canapé. Ça n'a rien de glamour, mais ça avance. Et toi, tu travailles d'où cette semaine ?"
+      }
+    },
+    {
+      "titre": "Démarrer l'année avec un système (8 janv.) : carrousel Instagram",
+      "instagram": {
+        "slides": [
+          {
+            "type": "couverture",
+            "titre": "Démarrer l'année",
+            "titleEm": "avec tout au même endroit ?"
+          },
+          {
+            "type": "texte",
+            "titre": "Un template, une appli,",
+            "titleEm": "une to-do de plus ?",
+            "text": "Tu as peut-être déjà essayé."
+          },
+          {
+            "type": "texte",
+            "titre": "Le problème vient rarement",
+            "titleEm": "de l'outil.",
+            "text": "Il vient de l'ordre dans lequel tu t'y prends."
+          },
+          {
+            "type": "texte",
+            "titre": "30 minutes",
+            "titleEm": "pour voir où ça coince.",
+            "text": "L'appel gratuit, pour regarder ça avec toi."
+          },
+          {
+            "type": "texte",
+            "titre": "Tu repars en sachant",
+            "titleEm": "par quoi commencer.",
+            "text": "Même si tu ne prends pas Express."
+          },
+          {
+            "type": "texte",
+            "titre": "Si tu veux aller plus loin,",
+            "titleEm": "Express.",
+            "text": "Un système Notion sur mesure, livré en 7 jours."
+          },
+          {
+            "type": "texte",
+            "titre": "Commente APPEL ou EXPRESS",
+            "titleEm": "pour réserver.",
+            "text": "Je t'envoie le lien pour tes 30 minutes."
+          }
+        ],
+        "legende": "Trente minutes pour savoir par quoi commencer cette année. Tu repars avec ta première étape, même si tu ne prends pas Express ensuite. Commente APPEL ou EXPRESS pour réserver ton appel gratuit."
+      }
     }
   ],
   "reels": [
@@ -72,6 +190,36 @@
             "variant": "m01",
             "titre": "Ta page du lundi",
             "titleEm": "en 30 secondes"
+          }
+        ]
+      }
+    },
+    {
+      "titre": "Gérer plus qu'exercer (5 janv.)",
+      "script": "Tu passes plus de temps à gérer ton activité qu'à exercer ton métier. Le devis est dans un mail, le contact dans ton téléphone, la relance dans ta tête. Et si tout était au même endroit ? Tu ouvres une page. Tu sais quoi faire. Tu passes combien d'heures par semaine à gérer ?",
+      "legende": "Le devis dans un mail, le contact dans ton téléphone, la relance dans ta tête. Tu passes combien d'heures par semaine à gérer plutôt qu'à travailler ? Dis-le-moi en commentaire.",
+      "couverture": {
+        "slides": [
+          {
+            "type": "couverture",
+            "variant": "m01",
+            "titre": "Gérer plus",
+            "titleEm": "qu'exercer"
+          }
+        ]
+      }
+    },
+    {
+      "titre": "Notion en 30 secondes, épisode 1 (7 janv.)",
+      "script": "Notion en 30 secondes, épisode 1. Une page d'accueil rassemble tous tes outils. En haut, je mets les liens vers les outils que j'ouvre tous les jours. En dessous, mes tâches du jour. Je n'ouvre plus dix onglets pour savoir quoi faire. Enregistre ce reel pour la créer ce week-end.",
+      "legende": "Épisode 1 de « Notion en 30 secondes » : une page d'accueil qui rassemble tes outils et tes tâches du jour. Enregistre-le pour la créer ce week-end.",
+      "couverture": {
+        "slides": [
+          {
+            "type": "couverture",
+            "variant": "m01",
+            "titre": "Notion en 30 secondes,",
+            "titleEm": "la page d'accueil"
           }
         ]
       }
