@@ -35,53 +35,53 @@
         "slides": [
           {
             "type": "couverture",
-            "titre": "Je me présente,",
-            "titleEm": "version 2027.",
-            "sub": "Alicia, Assist By Alicia."
+            "titre": "Je me présente",
+            "titleEm": "à nouveau ici.",
+            "sub": "Alicia, Assist By Alicia"
           },
           {
             "type": "texte",
-            "titre": "Au départ,",
-            "titleEm": "assistante digitale polyvalente.",
-            "text": "Emails, contenus, outils : toutes ces petites tâches qui font tourner une activité."
+            "titre": "J'ai commencé comme",
+            "titleEm": "assistante digitale polyvalente :",
+            "text": "emails, contenus, outils, toutes ces petites tâches qui font tourner une activité."
           },
           {
             "type": "texte",
-            "titre": "Le même problème",
-            "titleEm": "chez presque tous mes clients.",
-            "text": "Des informations éparpillées, des suivis qui reposaient sur la mémoire, un administratif de plus en plus lourd."
+            "titre": "Le même problème revenait chez presque tous mes clients :",
+            "titleEm": "",
+            "text": "des informations éparpillées, des suivis qui reposaient sur la mémoire, un administratif qui prenait de plus en plus de place."
           },
           {
             "type": "texte",
-            "titre": "Il manquait",
-            "titleEm": "un système clair.",
-            "text": "Je me suis spécialisée dans Notion et l'automatisation."
+            "titre": "Il manquait surtout",
+            "titleEm": "un système clair",
+            "text": "pour soutenir le quotidien. Je me suis donc spécialisée dans Notion et l'automatisation."
           },
           {
             "type": "texte",
-            "titre": "Je ne fais pas",
-            "titleEm": "le travail à ta place.",
-            "text": "Je mets le système en place avec toi pour que tu puisses t'en servir."
+            "titre": "Ma façon de faire :",
+            "titleEm": "je ne fais pas le travail à ta place.",
+            "text": "Je mets en place le système avec toi pour que tu puisses t'en servir."
           },
           {
             "type": "texte",
-            "titre": "Trois temps :",
-            "titleEm": "structurer, alléger, automatiser."
+            "titre": "Je travaille en trois temps :",
+            "titleEm": "structurer, alléger, puis automatiser."
           },
           {
             "type": "texte",
-            "titre": "En 2027,",
+            "titre": "Mon offre en 2027 :",
             "titleEm": "Express Notion.",
             "text": "Un système Notion sur mesure, livré en 7 jours, pour régler le problème qui te coûte le plus de temps."
           },
           {
             "type": "texte",
-            "titre": "Par où commencer",
-            "titleEm": "chez toi ?",
+            "titre": "Tu veux savoir par où commencer chez toi ?",
+            "titleEm": "",
             "text": "Commente APPEL ou EXPRESS et je t'envoie le lien de l'appel gratuit de 30 minutes."
           }
         ],
-        "legende": "Je me présente à nouveau, pour toutes les personnes arrivées ces derniers mois. Je t'explique d'où je viens, comment je travaille et ce que je te propose cette année. J'épingle ce post. Commente APPEL ou EXPRESS pour recevoir le lien de l'appel gratuit de 30 minutes."
+        "legende": "Je me présente à nouveau, pour toutes les personnes arrivées ces derniers mois. Je t'explique d'où je viens, comment je travaille et ce que je te propose cette année. J'épingle ce post pour que tu le retrouves facilement.\n\nCommente APPEL ou EXPRESS pour recevoir le lien de l'appel gratuit de 30 minutes."
       }
     },
     {
@@ -104,47 +104,46 @@
         "slides": [
           {
             "type": "couverture",
-            "titre": "Démarrer l'année",
+            "titre": "Tu veux démarrer l'année",
             "titleEm": "avec tout au même endroit ?"
           },
           {
             "type": "texte",
-            "titre": "Un template, une appli,",
-            "titleEm": "une to-do de plus ?",
-            "text": "Tu as peut-être déjà essayé."
+            "titre": "Tu as peut-être déjà essayé",
+            "titleEm": "un template, une nouvelle appli, une to-do de plus."
           },
           {
             "type": "texte",
-            "titre": "Le problème vient rarement",
-            "titleEm": "de l'outil.",
+            "titre": "Le problème vient rarement de l'outil.",
+            "titleEm": "",
             "text": "Il vient de l'ordre dans lequel tu t'y prends."
           },
           {
             "type": "texte",
-            "titre": "30 minutes",
-            "titleEm": "pour voir où ça coince.",
-            "text": "L'appel gratuit, pour regarder ça avec toi."
+            "titre": "Pendant l'appel gratuit de 30 minutes,",
+            "titleEm": "",
+            "text": "je regarde avec toi où ça coince."
           },
           {
             "type": "texte",
-            "titre": "Tu repars en sachant",
-            "titleEm": "par quoi commencer.",
-            "text": "Même si tu ne prends pas Express."
+            "titre": "Tu repars en sachant par quoi commencer,",
+            "titleEm": "",
+            "text": "même si tu ne prends pas Express."
           },
           {
             "type": "texte",
             "titre": "Si tu veux aller plus loin,",
-            "titleEm": "Express.",
-            "text": "Un système Notion sur mesure, livré en 7 jours."
+            "titleEm": "",
+            "text": "je te présente Express : un système Notion sur mesure, livré en 7 jours."
           },
           {
             "type": "texte",
             "titre": "Commente APPEL ou EXPRESS",
-            "titleEm": "pour réserver.",
-            "text": "Je t'envoie le lien pour tes 30 minutes."
+            "titleEm": "",
+            "text": "et je t'envoie le lien pour réserver tes 30 minutes."
           }
         ],
-        "legende": "Trente minutes pour savoir par quoi commencer cette année. Tu repars avec ta première étape, même si tu ne prends pas Express ensuite. Commente APPEL ou EXPRESS pour réserver ton appel gratuit."
+        "legende": "Trente minutes pour savoir par quoi commencer cette année. Tu repars avec ta première étape, même si tu ne prends pas Express ensuite.\n\nCommente APPEL ou EXPRESS pour réserver ton appel gratuit de 30 minutes."
       }
     }
   ],
@@ -219,7 +218,7 @@
             "type": "couverture",
             "variant": "m01",
             "titre": "Notion en 30 secondes,",
-            "titleEm": "la page d'accueil"
+            "titleEm": "épisode 1"
           }
         ]
       }
